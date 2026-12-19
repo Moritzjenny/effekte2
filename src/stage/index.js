@@ -198,6 +198,12 @@ export async function createStage(canvas, opts = {}) {
   function loop(now) {
     raf = 0;
     if (disposed || !active) return;
+    if (ctx.failed) {
+      // Ein Shader liess sich auf diesem Gerät nicht übersetzen: aufhören und Bescheid geben.
+      active = false;
+      opts.onState?.('failed');
+      return;
+    }
     const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 0.016;
     last = now;
     if (ctx.motion || dirty) {
@@ -219,14 +225,19 @@ export async function createStage(canvas, opts = {}) {
   ro?.observe(canvas);
   window.addEventListener('resize', resize, { passive: true });
 
+  // Der Grafikkontext kann verloren gehen (Handy im Hintergrund, wenig Speicher).
+  // Solange er fehlt, zeigt die Seite das Standbild.
   const onLost = (ev) => {
     ev.preventDefault();
     active = false;
+    opts.onState?.('lost');
   };
   const onRestored = () => {
+    if (ctx.failed) return;
     active = true;
     dirty = true;
     wake();
+    opts.onState?.('restored');
   };
   canvas.addEventListener('webglcontextlost', onLost);
   canvas.addEventListener('webglcontextrestored', onRestored);

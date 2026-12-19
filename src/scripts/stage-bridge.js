@@ -28,12 +28,16 @@ export function getStage() {
   return stage;
 }
 
-function markUnavailable() {
-  unavailable = true;
+/** Standbild zeigen (ein echtes Foto der Show) und die Cue-Anzeige ausblenden. */
+function showStill() {
   html.classList.add('no-stage');
-  // Ersatz: ein echtes Foto der Show
   const still = document.querySelector('.stage__still img[data-src]');
   if (still && !still.src) still.src = still.dataset.src;
+}
+
+function markUnavailable() {
+  unavailable = true;
+  showStill();
 }
 
 function params() {
@@ -69,6 +73,28 @@ export function start(app) {
         quality: q.get('q') || undefined,
         motion: !app.reduce && !paused,
         debug: q.has('debug'),
+        onState: (what) => {
+          // lost: Grafikkontext vorübergehend weg. failed: Gerät kann die Bühne nicht zeichnen.
+          if (what === 'restored') {
+            if (!unavailable) html.classList.remove('no-stage');
+            current?.refresh();
+            return;
+          }
+          if (what === 'failed') {
+            markUnavailable();
+            document.getElementById('stage')?.classList.remove('is-live');
+            try {
+              stage?.dispose();
+            } catch {
+              /* schon abgebaut */
+            }
+            stage = null;
+            window.__stage = null;
+            current?.refresh();
+            return;
+          }
+          showStill();
+        },
       });
       if (!s) {
         markUnavailable();

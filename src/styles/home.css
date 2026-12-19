@@ -228,3 +228,103 @@
     translate: 0 -36px;
   }
 }
+
+/* ---------- Niedrige Bildschirme im Querformat (Handy quer) ----------
+   Wenig Höhe, viel Breite: Text kompakt auf der linken Seite, die Show bleibt rechts frei. */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --nav-h: 56px;
+  }
+  .scene {
+    align-items: center;
+    padding-block: calc(var(--nav-h) + 8px) 62px;
+  }
+  .scene__copy,
+  .act .scene__copy,
+  .statement .scene__copy {
+    max-width: min(30rem, 54vw);
+  }
+  .scene--flow .scene__copy:not(.scene__copy--band)::before {
+    inset: -40% -34% -40% calc(-1 * var(--gutter) - 24px);
+    background: radial-gradient(
+      ellipse 62% 60% at 36% 50%,
+      rgb(var(--rgb-ink) / 0.88) 0%,
+      rgb(var(--rgb-ink) / 0.68) 46%,
+      rgb(var(--rgb-ink) / 0) 100%
+    );
+  }
+  .scene .h2 {
+    font-size: clamp(1.5rem, 9svh, 2.1rem);
+  }
+  .act__text {
+    margin-top: var(--s3);
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+  .act__more {
+    margin-top: var(--s2);
+  }
+  .act__value {
+    margin-top: 0;
+    font-size: clamp(2.2rem, 13svh, 3.1rem);
+  }
+  .act__step-title {
+    margin-top: var(--s2);
+  }
+  .act__step-title--big {
+    font-size: clamp(1.6rem, 9svh, 2.2rem);
+  }
+  .act__hint {
+    margin-top: var(--s2);
+  }
+  .statement__text {
+    margin-top: var(--s3);
+    font-size: clamp(1.1rem, 6svh, 1.45rem);
+  }
+
+  /* Auftakt: Titel, darunter Text und Knöpfe in einer Zeile */
+  .scene.hero {
+    align-items: end;
+    padding-bottom: 66px;
+  }
+  .hero .scene__copy {
+    max-width: none;
+  }
+  .hero .poster {
+    font-size: clamp(2.4rem, min(9.4vw, 21svh), 5.4rem);
+  }
+  .hero__row {
+    grid-template-columns: minmax(0, 26rem) auto;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s6);
+    margin-top: var(--s3);
+  }
+  .hero__row .lead {
+    font-size: 1rem;
+  }
+
+  /* Schlussbild und Seitenköpfe */
+  .close {
+    min-height: 100svh;
+  }
+  .close .poster--sub,
+  .head .poster {
+    font-size: clamp(2rem, min(7.4vw, 15svh), 3.6rem);
+  }
+  .close__inner {
+    gap: var(--s4);
+  }
+  .head {
+    min-height: 100svh;
+    padding-block: calc(var(--nav-h) + 12px) 66px;
+  }
+  .head--small {
+    min-height: 0;
+  }
+  .head__lead {
+    margin-top: var(--s3);
+    font-size: 1rem;
+    max-width: 34rem;
+  }
+}

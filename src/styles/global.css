@@ -47,7 +47,8 @@
   --s16: 64px;
   --s20: 80px;
   --s24: 96px;
-  --gutter: clamp(20px, 5vw, 72px);
+  /* Seitenrand. Im Querformat am Handy mindestens so breit wie die Aussparung des Bildschirms. */
+  --gutter: max(clamp(20px, 5vw, 72px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --max: 1360px;
   --section: clamp(72px, 11vw, 160px);
   --radius: 4px;
@@ -154,7 +155,7 @@ address {
   font-stretch: 75%;
   font-weight: 800;
   /* Nie grösser, als dass das längste Wort (--n Buchstaben) in eine Zeile passt */
-  font-size: min(clamp(3.1rem, 11vw, 9.5rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.58))));
+  font-size: min(clamp(3.1rem, 11vw, 9.5rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.48))));
   line-height: 0.98; /* Platz für Ä, Ö, Ü in Grossbuchstaben */
   letter-spacing: -0.012em;
   text-transform: uppercase;
@@ -164,7 +165,7 @@ address {
   overflow-wrap: break-word;
 }
 .poster--sub {
-  font-size: min(clamp(2.7rem, 8.4vw, 7rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.58))));
+  font-size: min(clamp(2.7rem, 8.4vw, 7rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.48))));
 }
 .h2 {
   font-stretch: 87.5%;

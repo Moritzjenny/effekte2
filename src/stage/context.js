@@ -17,19 +17,26 @@ function detectTier(gl) {
     renderer = '';
   }
   const software = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+  // Apple-Geräte (iPhone, iPad, Mac) melden nur «Apple GPU»; die Grafikchips sind durchwegs kräftig.
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+  const apple = ios || /apple/i.test(renderer);
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const small = Math.min(window.screen.width, window.screen.height) < 820;
   const cores = navigator.hardwareConcurrency || 4;
-  const mem = navigator.deviceMemory || 4;
+  // Den Arbeitsspeicher verraten nur Chromium-Browser. Unbekannt heisst nicht «wenig».
+  const mem = navigator.deviceMemory;
+  const phone = coarse && small;
   let tier = 'high';
   if (software) tier = 'low';
-  else if (coarse && small) tier = cores <= 4 || mem <= 3 ? 'low' : 'medium';
-  else if (cores <= 4 || mem <= 4) tier = 'medium';
-  return { tier, renderer, software };
+  else if (phone) tier = apple ? 'medium' : cores <= 4 || (mem !== undefined && mem <= 3) ? 'low' : 'medium';
+  else if (coarse) tier = 'medium'; // Tablets
+  else if (!apple && (cores <= 4 || (mem !== undefined && mem <= 4))) tier = 'medium';
+  return { tier, renderer, software, apple, phone };
 }
 
 export function createContext(canvas, opts = {}) {
   let renderer;
+  let ctx = null;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
@@ -54,6 +61,9 @@ export function createContext(canvas, opts = {}) {
   const forced = opts.quality && TIERS[opts.quality] ? opts.quality : null;
   const tierName = forced || detected.tier;
   const tier = { ...TIERS[tierName] };
+  // iPhones haben sehr dichte Bildschirme und kräftige Grafikchips: dort feiner zeichnen.
+  // Reicht die Leistung nicht, nimmt die dynamische Auflösung (ctx.scale) das von selbst zurück.
+  if (!forced && detected.apple && detected.phone) tier.dpr = 2;
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
@@ -61,10 +71,25 @@ export function createContext(canvas, opts = {}) {
   renderer.setClearColor(0x000000, 1);
   renderer.info.autoReset = false;
 
+  // Sicherheitsnetz: Kann ein Gerät einen Shader nicht übersetzen, wird die Bühne abgebaut
+  // und das Standbild gezeigt (statt eines schwarzen oder halben Bilds).
+  renderer.debug.onShaderError = (glc, program, vs, fs) => {
+    if (ctx && !ctx.failed) {
+      ctx.failed = true;
+      let log = '';
+      try {
+        log = [glc.getProgramInfoLog(program), glc.getShaderInfoLog(vs), glc.getShaderInfoLog(fs)].filter(Boolean).join(' | ');
+      } catch {
+        log = '';
+      }
+      console.warn('[effekte] Shader-Fehler, die Bühne wird durch das Standbild ersetzt.', log.slice(0, 600));
+    }
+  };
+
   const halfFloat = Boolean(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   const targetType = halfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
 
-  const ctx = {
+  ctx = {
     THREE,
     canvas,
     renderer,
@@ -76,6 +101,7 @@ export function createContext(canvas, opts = {}) {
     motion: opts.motion !== false,
     debug: Boolean(opts.debug),
     targetType,
+    failed: false, // true, sobald ein Shader nicht übersetzt werden konnte
     scale: 1, // dynamische Auflösung (1 = volle Stufe)
     width: 1,
     height: 1, // Grösse des Zeichenpuffers in Pixeln
