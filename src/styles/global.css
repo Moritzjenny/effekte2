@@ -1,62 +1,62 @@
-/* ==========================================================================
-   effekte.ch: Gestaltungsgrundlage
-   Idee: Die Seite ist eine Show. Dunkle Bühne, Gold aus dem Stern des Logos,
-   Lichtfarben aus den echten Shows. Grosse, schmale Plakatschrift links,
-   technische Angaben in Monospace wie auf einem Lichtpult (Cue-Liste).
-   ========================================================================== */
-
+/*
+  effekte.ch – Grundlagen: Farben, Schrift, Abstände, Raster.
+  Leitidee: ein Lichtpult bei Nacht. Die Seite ist dunkel und ruhig, die Farbe kommt von
+  der Bühne dahinter. Gold gibt es nur für den Stern, den aktiven Cue und den einen
+  wichtigsten Knopf.
+*/
 @import '@fontsource-variable/mona-sans/wdth.css';
 @import '@fontsource-variable/geist-mono/wght.css';
 
 :root {
-  color-scheme: dark;
+  /* Nacht */
+  --ink-0: #05070c;
+  --ink-1: #0a0d14;
+  --ink-2: #10141d;
+  --ink-3: #171c27;
+  --rgb-ink: 5 7 12;
+  /* Schrift: warmes Weiss wie eine Glühlampe */
+  --text: #f4efe4;
+  --text-2: #c2beb5;
+  --text-3: #8d8b86;
+  --line: rgb(255 255 255 / 0.09);
+  --line-2: rgb(255 255 255 / 0.2);
+  --gold: #ffcb08;
+  --gold-ink: #181300;
+  --error: #ff8a7a;
 
-  /* Farben */
-  --ink: #050608;          /* Seitenhintergrund: Nachthimmel über Wasser */
-  --ink-2: #0a0c11;        /* Flächen */
-  --ink-3: #12151c;        /* erhöhte Flächen, Karten */
-  --ink-4: #1b1f29;        /* Rahmen von Karten, Eingabefelder */
-  --paper: #f4f1ea;        /* Text, leicht warm */
-  --fog: #a3a9b8;          /* Nebentext */
-  --fog-2: #6c7282;        /* dezente Angaben */
-  --line: rgba(244, 241, 234, 0.13);
-  --line-2: rgba(244, 241, 234, 0.07);
-  --gold: #ffcb08;         /* Stern im Logo */
-  --amber: #ec9727;        /* Akzent der bisherigen Website */
-  --cyan: #3cd6ff;         /* Licht: Wasser */
-  --violet: #8a5cff;       /* Licht: Bühne */
-  --magenta: #ff3d8f;      /* Licht: Erlebnis */
-  --warm: #ffb46b;         /* Licht: Festinstallation */
-  --danger: #ff6b5e;
-
-  /* Schrift */
-  --font-sans: 'Mona Sans Variable', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-sans: 'Mona Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --step--1: clamp(0.72rem, 0.69rem + 0.14vw, 0.82rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.14rem);
-  --step-1: clamp(1.18rem, 1.08rem + 0.48vw, 1.5rem);
-  --step-2: clamp(1.5rem, 1.25rem + 1.2vw, 2.4rem);
-  --step-3: clamp(2.1rem, 1.5rem + 2.9vw, 4.4rem);
-  --step-4: clamp(2.9rem, 1.6rem + 6.2vw, 8.4rem);
-  --step-5: clamp(3.3rem, 0.6rem + 12.6vw, 15.5rem);
-
-  /* Raster und Abstände */
-  --gutter: clamp(1.1rem, 0.5rem + 3vw, 4rem);
-  --wrap: 1680px;
-  --space-1: clamp(0.5rem, 0.45rem + 0.3vw, 0.75rem);
-  --space-2: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
-  --space-3: clamp(1.75rem, 1.4rem + 1.6vw, 3rem);
-  --space-4: clamp(3rem, 2.2rem + 4vw, 6rem);
-  --space-5: clamp(5rem, 3.2rem + 9vw, 12rem);
-  --radius: 14px;
-  --radius-s: 8px;
-  --nav-h: clamp(64px, 56px + 1.6vw, 88px);
-
   /* Bewegung */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fast: 150ms;
+  --medium: 400ms;
+  --slow: 900ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
+
+  /* Abstände: Vielfache von 4 Pixeln */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  --s20: 80px;
+  --s24: 96px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --max: 1360px;
+  --section: clamp(72px, 11vw, 160px);
+  --radius: 4px;
+  --nav-h: 64px;
+}
+@media (min-width: 900px) {
+  :root {
+    --nav-h: 76px;
+  }
 }
 
 *,
@@ -64,44 +64,45 @@
 *::after {
   box-sizing: border-box;
 }
-
 html {
+  background: var(--ink-0);
+  color: var(--text-2);
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--ink);
-  scrollbar-color: #2a2f3c var(--ink);
-  scroll-padding-top: calc(var(--nav-h) + 1rem);
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-sans);
-  font-size: var(--step-0);
-  font-weight: 400;
-  font-stretch: 100%;
-  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
   overflow-x: clip;
 }
-
-/* Lenis (weiches Scrollen) */
-html.lenis,
-html.lenis body {
-  height: auto;
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-size: 1.0625rem;
+  font-optical-sizing: auto;
+  overflow-x: clip;
 }
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
 }
-.lenis.lenis-stopped {
-  overflow: hidden;
+ul,
+ol {
+  padding: 0;
+  list-style: none;
 }
-
 img,
 picture,
 video,
@@ -114,32 +115,10 @@ img,
 video {
   height: auto;
 }
-
-h1,
-h2,
-h3,
-h4,
-p,
-figure,
-blockquote,
-ul,
-ol,
-dl,
-dd {
-  margin: 0;
-}
-ul[role='list'],
-ol[role='list'] {
-  list-style: none;
-  padding: 0;
-}
-
 a {
   color: inherit;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.2em;
+  text-decoration: none;
 }
-
 button,
 input,
 select,
@@ -148,488 +127,551 @@ textarea {
   color: inherit;
 }
 button {
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
 }
-
+address {
+  font-style: normal;
+}
 ::selection {
   background: var(--gold);
-  color: var(--ink);
+  color: var(--gold-ink);
 }
-
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
+}
+[hidden] {
+  display: none !important;
 }
 
-/* --------------------------------------------------------------------------
-   Schrift
-   -------------------------------------------------------------------------- */
-
-/* Plakatschrift: schmal, fett, Versalien */
-.display {
-  font-family: var(--font-sans);
-  font-weight: 800;
+/* ---------- Schrift ---------- */
+.poster {
+  /* Die eine grosse Zeile pro Seite: schmal, fett, Grossbuchstaben wie auf einem Plakat */
   font-stretch: 75%;
-  text-transform: uppercase;
-  line-height: 0.88;
+  font-weight: 800;
+  /* Nie grösser, als dass das längste Wort (--n Buchstaben) in eine Zeile passt */
+  font-size: min(clamp(3.1rem, 11vw, 9.5rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.58))));
+  line-height: 0.9;
   letter-spacing: -0.012em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-wrap: balance;
+  hyphens: manual;
+  overflow-wrap: break-word;
+}
+.poster--sub {
+  font-size: min(clamp(2.7rem, 8.4vw, 7rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.58))));
+}
+.h2 {
+  font-stretch: 87.5%;
+  font-weight: 620;
+  font-size: clamp(1.9rem, 4.1vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.016em;
+  color: var(--text);
   text-wrap: balance;
   hyphens: manual;
 }
-.d-hero {
-  font-size: var(--step-5);
+.h3 {
+  font-weight: 620;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  color: var(--text);
+  text-wrap: balance;
 }
-.d-1 {
-  font-size: var(--step-4);
-}
-.d-2 {
-  font-size: var(--step-3);
-  line-height: 0.92;
-}
-.d-3 {
-  font-size: var(--step-2);
-  line-height: 0.98;
-  letter-spacing: 0;
-}
-
-/* Umrissschrift: lässt die Bühne durchscheinen */
-.outline {
-  color: transparent;
-  -webkit-text-stroke: 0.014em var(--paper);
-  paint-order: stroke fill;
-}
-@supports not (-webkit-text-stroke: 1px black) {
-  .outline {
-    color: var(--paper);
-    opacity: 0.55;
-  }
-}
-
-.gold {
-  color: var(--gold);
-}
-
 .lead {
-  font-size: var(--step-1);
+  font-size: clamp(1.16rem, 1.65vw, 1.45rem);
+  line-height: 1.46;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
   line-height: 1.4;
-  font-weight: 400;
-  text-wrap: pretty;
+  color: var(--text-3);
 }
-
-.body {
-  max-width: 62ch;
-  text-wrap: pretty;
-}
-.body b,
-.body strong,
-.lead b,
-.lead strong {
-  font-weight: 650;
-  color: var(--gold);
-}
-
-.muted {
-  color: var(--fog);
-}
-
-/* Pult-Beschriftung */
 .mono {
   font-family: var(--font-mono);
-  font-size: var(--step--1);
+  font-size: 0.8125rem;
   font-weight: 450;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
 }
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.7em;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: 450;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--fog);
-}
-.eyebrow::before {
-  content: '';
-  width: 0.95em;
-  height: 1.3em;
-  background: var(--gold);
-  -webkit-mask: var(--star-mask) center / contain no-repeat;
-  mask: var(--star-mask) center / contain no-repeat;
-  flex: none;
-}
-
 .num {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
-
-/* --------------------------------------------------------------------------
-   Layout
-   -------------------------------------------------------------------------- */
-
-.wrap {
-  width: 100%;
-  max-width: var(--wrap);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+.muted {
+  color: var(--text-3);
+}
+.measure {
+  max-width: 62ch;
 }
 
-.grid12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(0.75rem, 0.4rem + 1.4vw, 2rem);
-}
-
-.section {
-  position: relative;
-  padding-block: var(--space-5);
-}
-.section--tight {
-  padding-block: var(--space-4);
-}
-/* Deckende Fläche über der Bühne */
-.section--solid {
-  background: var(--ink);
-}
-.section--raised {
-  background: var(--ink-2);
-}
-
-.hairline {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 0;
-}
-
-.stack > * + * {
-  margin-top: var(--flow, 1em);
-}
-
-.vh {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.skip {
-  position: fixed;
-  left: 1rem;
-  top: 1rem;
-  z-index: 200;
-  padding: 0.7rem 1rem;
-  background: var(--gold);
-  color: var(--ink);
-  font-weight: 650;
-  border-radius: 8px;
-  transform: translateY(-200%);
-}
-.skip:focus {
-  transform: none;
-}
-
-/* --------------------------------------------------------------------------
-   Knöpfe und Links
-   -------------------------------------------------------------------------- */
-
-.btn {
-  --btn-bg: transparent;
-  --btn-fg: var(--paper);
-  --btn-bd: var(--line);
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75em;
-  min-height: 3.1em;
-  padding: 0.85em 1.5em;
-  border: 1px solid var(--btn-bd);
-  border-radius: 999px;
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  font-family: var(--font-sans);
-  font-size: var(--step-0);
-  font-weight: 620;
-  font-stretch: 96%;
-  line-height: 1;
-  letter-spacing: 0.005em;
-  text-decoration: none;
-  white-space: nowrap;
-  isolation: isolate;
-  overflow: hidden;
-  transition:
-    color 0.35s var(--ease-out),
-    border-color 0.35s var(--ease-out),
-    transform 0.5s var(--ease-out);
-  -webkit-tap-highlight-color: transparent;
-}
-.btn::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--paper);
-  transform: translateY(101%);
-  transition: transform 0.5s var(--ease-out);
-}
-.btn:hover,
-.btn:focus-visible {
-  color: var(--ink);
-  border-color: var(--paper);
-}
-.btn:hover::before,
-.btn:focus-visible::before {
-  transform: none;
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.btn .ico {
-  width: 1.05em;
-  height: 1.05em;
-  flex: none;
-  transition: transform 0.5s var(--ease-out);
-}
-.btn:hover .ico {
-  transform: translateX(0.25em);
-}
-
-.btn--gold {
-  --btn-bg: var(--gold);
-  --btn-fg: var(--ink);
-  --btn-bd: var(--gold);
-}
-.btn--gold:hover,
-.btn--gold:focus-visible {
-  border-color: var(--paper);
-}
-.btn--big {
-  font-size: var(--step-1);
-  padding: 1em 1.9em;
-}
-.btn--small {
-  min-height: 2.6em;
-  padding: 0.6em 1.15em;
-  font-size: calc(var(--step-0) * 0.92);
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--paper);
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  padding-bottom: 0.25em;
-  transition:
-    color 0.3s,
-    background-size 0.45s var(--ease-out);
-}
-.link .ico {
-  width: 1em;
-  height: 1em;
-  transition: transform 0.45s var(--ease-out);
-}
-.link:hover {
-  color: var(--gold);
-}
-.link:hover .ico {
-  transform: translateX(0.3em);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  padding: 0.5em 0.9em;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--paper);
-  background: rgba(5, 6, 8, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-}
-
-/* Häkchenliste (aus den bisherigen Aufzählungen) */
-.checks {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: 0;
-}
-.checks li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: 1em;
-  padding: 0.85em 0;
-  border-top: 1px solid var(--line);
-  font-size: var(--step-1);
-  line-height: 1.25;
-}
-.checks li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.checks li::before {
-  content: '';
-  width: 0.62em;
-  height: 0.86em;
-  background: var(--gold);
-  -webkit-mask: var(--star-mask) center / contain no-repeat;
-  mask: var(--star-mask) center / contain no-repeat;
-  transform: translateY(0.08em);
-}
-
-/* --------------------------------------------------------------------------
-   Bilder
-   -------------------------------------------------------------------------- */
-
-.media {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius);
-  background: var(--media-color, var(--ink-3));
-}
-.media img,
-.media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* --------------------------------------------------------------------------
-   Fliesstext aus dem Blog-Editor und Rechtstexte
-   -------------------------------------------------------------------------- */
-
+/* Fliesstext aus den Inhalten (Blog, Rechtliches, Beschriebe) */
 .prose {
-  font-size: var(--step-0);
-  line-height: 1.7;
-  color: #dcd9d2;
-  overflow-wrap: anywhere;
+  max-width: 68ch;
+  text-wrap: pretty;
 }
 .prose > * + * {
-  margin-top: 1.15em;
+  margin-top: 1.05em;
 }
 .prose h2,
 .prose h3,
 .prose h4 {
-  color: var(--paper);
-  font-weight: 700;
-  font-stretch: 88%;
-  line-height: 1.15;
-  margin-top: 2.2em;
+  color: var(--text);
+  font-weight: 620;
+  line-height: 1.2;
+  margin-top: 2em;
   text-wrap: balance;
-  clear: both;
 }
 .prose h2 {
-  font-size: var(--step-2);
+  font-size: 1.55rem;
+  font-stretch: 87.5%;
 }
 .prose h3 {
-  font-size: calc(var(--step-1) * 1.15);
+  font-size: 1.25rem;
 }
 .prose h4 {
-  font-size: var(--step-1);
-}
-.prose strong,
-.prose b {
-  color: var(--paper);
-  font-weight: 650;
+  font-size: 1.0625rem;
 }
 .prose a {
-  color: var(--gold);
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: text-decoration-color var(--fast) var(--ease);
+  overflow-wrap: anywhere;
 }
 .prose a:hover {
-  color: var(--paper);
+  text-decoration-color: var(--gold);
+}
+.prose b,
+.prose strong {
+  color: var(--text);
+  font-weight: 620;
 }
 .prose ul,
 .prose ol {
   padding-left: 1.2em;
 }
+.prose ul {
+  list-style: none;
+}
+.prose ul > li {
+  position: relative;
+}
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -1.1em;
+  top: 0.72em;
+  width: 0.42em;
+  height: 1px;
+  background: var(--text-3);
+}
+.prose ol {
+  list-style: decimal;
+}
 .prose li + li {
-  margin-top: 0.45em;
-}
-.prose li::marker {
-  color: var(--gold);
-}
-.prose blockquote {
-  border-left: 3px solid var(--gold);
-  padding: 0.2em 0 0.2em 1.2em;
-  color: var(--paper);
-  font-size: var(--step-1);
-  line-height: 1.4;
-}
-.prose hr {
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin-block: 2.4em;
-  clear: both;
+  margin-top: 0.4em;
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.96em;
-  clear: both;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
 }
 .prose th,
 .prose td {
   text-align: left;
   vertical-align: top;
-  padding: 0.8em 1em 0.8em 0;
-  border-top: 1px solid var(--line);
-}
-.prose tr:last-child > * {
+  padding: 10px 16px 10px 0;
   border-bottom: 1px solid var(--line);
 }
-.prose td:first-child,
-.prose th {
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fog);
+.prose blockquote {
+  padding-left: 1.2em;
+  border-left: 1px solid var(--line-2);
+  color: var(--text);
+}
+
+/* ---------- Raster ---------- */
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.wrap--narrow {
+  --max: 880px;
+}
+.section {
+  position: relative;
+  padding-block: var(--section);
+}
+.section--tight {
+  padding-block: calc(var(--section) * 0.6);
+}
+/* Deckende Fläche: hier wird gelesen, die Bühne ist verdeckt */
+.panel {
+  position: relative;
+  background: var(--ink-1);
+}
+.panel--deep {
+  background: var(--ink-0);
+}
+.panel + .panel {
+  border-top: 1px solid var(--line);
+}
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2.4vw, 32px);
+  row-gap: var(--s10);
+}
+.stack > * + * {
+  margin-top: var(--stack, var(--s6));
+}
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s5);
+}
+
+/* ---------- Bühne (3D, fest hinter der Seite) ---------- */
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: 0;
+  background: var(--ink-0);
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.stage__canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1600ms ease;
+}
+.stage.is-live .stage__canvas {
+  opacity: 1;
+}
+/* Ohne 3D (kein WebGL, Datensparmodus): ein echtes Foto der Show als ruhiger Hintergrund */
+.stage__still {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.stage__still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55) saturate(0.9);
+}
+.no-stage .stage__still,
+.no-js .stage__still {
+  opacity: 1;
+}
+.no-stage .stage__canvas {
+  display: none;
+}
+.page {
+  position: relative;
+  z-index: 1;
+}
+main:focus {
+  outline: none;
+}
+
+/* Abschnitt, hinter dem die Bühne zu sehen ist */
+.scene {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  padding-block: calc(var(--nav-h) + var(--s8)) clamp(72px, 12svh, 128px);
+}
+.scene::before {
+  /* Abdunklung auf der Textseite, damit die Schrift vor dem Licht lesbar bleibt */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(var(--rgb-ink) / 0.94) 0%, rgb(var(--rgb-ink) / 0.78) 34%, rgb(var(--rgb-ink) / 0) 70%);
+}
+.scene > * {
+  position: relative;
+}
+.scene--center {
+  align-items: center;
+}
+.scene__copy {
+  max-width: 34rem;
+}
+@media (min-width: 1024px) {
+  .scene {
+    align-items: center;
+  }
+  .scene--end {
+    align-items: end;
+  }
+  .scene::before {
+    background: linear-gradient(90deg, rgb(var(--rgb-ink) / 0.86) 0%, rgb(var(--rgb-ink) / 0.6) 30%, rgb(var(--rgb-ink) / 0) 58%);
+  }
+  .scene--bottom::before {
+    background: linear-gradient(0deg, rgb(var(--rgb-ink) / 0.9) 0%, rgb(var(--rgb-ink) / 0.5) 30%, rgb(var(--rgb-ink) / 0) 62%);
+  }
+}
+.scene--plain::before {
+  background: none;
+}
+
+/* ---------- Knöpfe und Links ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 640;
+  font-size: 1rem;
+  line-height: 1;
   white-space: nowrap;
-  padding-right: 2em;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
 }
-.prose td:first-child strong {
+.btn:hover {
+  background: #ffd83d;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn--quiet {
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.btn--quiet:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+.btn .ico {
+  width: 18px;
+  height: 18px;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 560;
+}
+.link span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size var(--medium) var(--ease);
+}
+.link .ico {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--medium) var(--ease);
+}
+.link:hover .ico {
+  transform: translateX(4px);
+}
+.link:hover span {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+/* Cue-Zeile: die wiederkehrende Signatur, wie auf einem Lichtpult */
+.cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+}
+.cue::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex: none;
+}
+.cue b {
   font-weight: 450;
-  color: inherit;
-}
-.prose img {
-  border-radius: var(--radius-s);
+  color: var(--text);
 }
 
-/* --------------------------------------------------------------------------
-   Seitenwechsel: Der Inhalt blendet per Skript aus und ein, die Bühne läuft
-   dahinter weiter (siehe scripts/app.js). Die eingebaute Überblendung des
-   Browsers ist darum abgeschaltet.
-   -------------------------------------------------------------------------- */
+/* Masse und Zahlen: immer in der Mono-Schrift */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: var(--s6) var(--s8);
+}
+.fact__value {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-weight: 420;
+  line-height: 1.1;
+  color: var(--text);
+  white-space: nowrap;
+}
+.fact__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text-3);
+}
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none !important;
+/* ---------- Hilfen ---------- */
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 640;
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+.skip:focus {
+  transform: none;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Einblenden (nur mit JavaScript; ohne ist alles sofort sichtbar) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--slow) var(--ease),
+    transform var(--slow) var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js [data-reveal='fade'] {
+  transform: none;
+}
+.js [data-reveal].is-in,
+.js.reveal-all [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+/* Überschrift, die Zeile für Zeile hinter einer Kante hochfährt (einmal pro Seite) */
+.js [data-reveal='lines'] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.js [data-reveal='lines']:not(.is-split) {
+  visibility: hidden;
+}
+.js.reveal-all [data-reveal='lines'] {
+  visibility: visible;
+}
+[data-reveal='lines'] .line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+[data-reveal='lines'] .line {
+  display: block;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .js [data-reveal='lines']:not(.is-split) {
+    visibility: visible;
+  }
+}
+
+/* Seitenwechsel ohne Neuladen: nur der Inhalt blendet, die Bühne bleibt stehen */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(page) {
+  animation: page-out 220ms var(--ease-exit) both;
+}
+::view-transition-new(page) {
+  animation: page-in 520ms var(--ease) both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media print {
+  .stage,
+  .nav,
+  .hud {
+    display: none !important;
+  }
+  html,
+  body,
+  .panel {
+    background: #fff !important;
+    color: #000 !important;
   }
 }

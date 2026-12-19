@@ -1,1 +1,51 @@
-[]
+[
+  {
+    "name": "Urs Habegger",
+    "role": "Inhaber | Geschäftsleitung",
+    "description": "Der kreative Kopf des Teams ist für jeden Kundenwunsch zu begeistern.",
+    "image": "urs1",
+    "fit": "contain"
+  },
+  {
+    "name": "Fabian Flückiger",
+    "role": "Geschäftsleitung | Lehrlingsbetreuung",
+    "description": "Unser Leader vor Ort ist für alles zu haben und löst jedes Problem.",
+    "image": "faebs",
+    "fit": "contain"
+  },
+  {
+    "name": "Kelvin Kämpf",
+    "role": "Veranstaltungsfachmann EFZ",
+    "description": "Kelvin ist das vielseitige Multitalent, das ruhig und durchdacht jede technische Herausforderung meistert – sei es Lichtdesign, Tontechnik oder Programmierung.",
+    "image": "kelvin",
+    "fit": "contain"
+  },
+  {
+    "name": "Marco Schaffner",
+    "role": "Veranstaltungsfachmann EFZ in Ausbildung",
+    "description": "Marco ist ein enthusiastisches Nachwuchstalent, das mit frischen Ideen und Eifer das Team bereichert.",
+    "image": "maro",
+    "fit": "contain"
+  },
+  {
+    "name": "Marc Freimann",
+    "role": "Lager | Logistik",
+    "description": "Marc ist der zuverlässige Organisator im Lager, der mit effizienter Planung und Übersicht die Logistik meistert.",
+    "image": "marc",
+    "fit": "contain"
+  },
+  {
+    "name": "Ben Nützi",
+    "role": "Veranstaltungsfachmann EFZ",
+    "description": "Ben, ehemaliger Auszubildender bei uns, ist ein geschätzter Freelancer und bleibt gerne Teil unseres Teams.",
+    "image": "ben",
+    "fit": "contain"
+  },
+  {
+    "name": "Mael Hermann",
+    "role": "Veranstaltungsfachmann ERZ in Ausbildung",
+    "description": "Mael Hermann ist ein wissbegieriges Nachwuchstalent in Ausbildung, das mit frischer Energie und Motivation jede Herausforderung annimmt.",
+    "image": "mael",
+    "fit": "contain"
+  }
+]

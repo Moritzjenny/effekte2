@@ -1,0 +1,123 @@
+{
+  "title": "Impressum & Datenschutz",
+  "seoTitle": "AGB und Datenschutz",
+  "seoDescription": "Allgemeine Geschäftsbedingungen, Impressum und Hinweise zum Datenschutz von effekte.ch.",
+  "headerTitle": "Impressum & AGB",
+  "headerImage": "agb",
+  "sections": [
+    {
+      "id": "kontakt-adresse",
+      "heading": "Kontakt Adresse",
+      "level": 3,
+      "html": "<address>effekte.ch AG<br>Wagistrasse 7<br>CH-8952 Schlieren</address>",
+      "number": null,
+      "headingText": "Kontakt Adresse"
+    },
+    {
+      "id": "e-mail",
+      "heading": "E-Mail:",
+      "level": 3,
+      "html": "<p>info@effekte.ch</p>",
+      "number": null,
+      "headingText": "E-Mail",
+      "image": "mail",
+      "imageAlt": "mail"
+    },
+    {
+      "id": "vertretungsberechtigte-person-en",
+      "heading": "Vertretungsberechtigte Person(en)",
+      "level": 3,
+      "html": "<p>Urs Habegger, Inhaber und Geschäftsführer</p>",
+      "number": null,
+      "headingText": "Vertretungsberechtigte Person(en)"
+    },
+    {
+      "id": "handelsregister-eintrag",
+      "heading": "Handelsregister-Eintrag",
+      "level": 3,
+      "html": "<p>Eingetragener Firmenname: effekte.ch AG<br>Handelsregister Nr: CHE-383.205.073</p>",
+      "number": null,
+      "headingText": "Handelsregister-Eintrag"
+    },
+    {
+      "id": "mehrwertsteuer-nummer",
+      "heading": "Mehrwertsteuer-Nummer",
+      "level": 3,
+      "html": "<p>CHE-383.205.073 MWST</p>",
+      "number": null,
+      "headingText": "Mehrwertsteuer-Nummer"
+    },
+    {
+      "id": "haftungsausschluss",
+      "heading": "1. Haftungsausschluss",
+      "level": 2,
+      "html": "<p>Der Autor übernimmt keinerlei Gewähr hinsichtlich der inhaltlichen Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen. Haftungsansprüche gegen den Autor wegen Schäden materieller oder immaterieller Art, welche aus dem Zugriff oder der Nutzung bzw. Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen. Alle Angebote sind unverbindlich. Der Autor behält es sich ausdrücklich vor, Teile der Seiten oder das gesamte Angebot ohne besondere Ankündigung zu verändern, zu ergänzen, zu löschen oder die Veröffentlichung zeitweise oder endgültig einzustellen.</p>",
+      "number": 1,
+      "headingText": "Haftungsausschluss"
+    },
+    {
+      "id": "haftungsausschluss-fuer-links",
+      "heading": "2. Haftungsausschluss für Links",
+      "level": 2,
+      "html": "<p>Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs. Es wird jegliche Verantwortung für solche Webseiten abgelehnt. Der Zugriff und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des jeweiligen Nutzers.</p>",
+      "number": 2,
+      "headingText": "Haftungsausschluss für Links"
+    },
+    {
+      "id": "urheberrechte",
+      "heading": "3. Urheberrechte",
+      "level": 2,
+      "html": "<p>Die Urheber- und alle anderen Rechte an Inhalten, Bildern, Fotos oder anderen Dateien auf dieser Website, gehören ausschliesslich der Firma effekte.ch AG oder den speziell genannten Rechteinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung des Urheberrechtsträgers im Voraus einzuholen.<br>Quelle: SwissAnwalt</p>",
+      "number": 3,
+      "headingText": "Urheberrechte"
+    },
+    {
+      "id": "datenschutz",
+      "heading": "4. Datenschutz",
+      "level": 2,
+      "html": "<p>Durch den Besuch der Website des Anbieters können Informationen über den Zugriff (Datum, Uhrzeit, betrachtete Seite) gespeichert werden. Diese Daten gehören nicht zu den personenbezogenen Daten, sondern sind anonymisiert. Sie werden ausschliesslich zu statistischen Zwecken ausgewertet. Eine Weitergabe an Dritte, zu kommerziellen oder nichtkommerziellen Zwecken, findet nicht statt. Der Anbieter weist ausdrücklich darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen und nicht lückenlos vor dem Zugriff durch Dritte geschützt werden kann. Die Verwendung der Kontaktdaten des Impressums zur gewerblichen Werbung ist ausdrücklich nicht erwünscht, es sei denn der Anbieter hatte zuvor seine schriftliche Einwilligung erteilt oder es besteht bereits eine Geschäftsbeziehung. Der Anbieter und alle auf dieser Website genannten Personen widersprechen hiermit jeder kommerziellen Verwendung und Weitergabe ihrer Daten.</p>",
+      "number": 4,
+      "headingText": "Datenschutz"
+    },
+    {
+      "id": "besondere-nutzungsbedingungen",
+      "heading": "5. Besondere Nutzungsbedingungen",
+      "level": 2,
+      "html": "<p>Soweit besondere Bedingungen für einzelne Nutzungen dieser Website von den vorgenannten Nummern 1. bis 4. abweichen, wird an entsprechender Stelle ausdrücklich darauf hingewiesen. In diesem Falle gelten im jeweiligen Einzelfall die besonderen Nutzungsbedingungen.</p>",
+      "number": 5,
+      "headingText": "Besondere Nutzungsbedingungen"
+    },
+    {
+      "id": "besucherstatistik-und-cookies",
+      "heading": "6. Besucherstatistik und Cookies",
+      "level": 2,
+      "html": "<p>Diese Website setzt für Besucherinnen und Besucher keine Cookies und verwendet keine Analysedienste von Dritten. Wir zählen lediglich, wie oft die einzelnen Seiten pro Tag aufgerufen werden. Dabei werden keine IP-Adressen und keine anderen Angaben gespeichert, die Rückschlüsse auf eine Person zulassen. Ein Cookie wird einzig beim Login in den internen Verwaltungsbereich gesetzt; es ist dafür technisch notwendig.</p>",
+      "number": 6,
+      "headingText": "Besucherstatistik und Cookies"
+    },
+    {
+      "id": "youtube",
+      "heading": "7. YouTube",
+      "level": 2,
+      "html": "<p>Auf einzelnen Seiten binden wir Videos der Plattform «YouTube» des Anbieters Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, ein. Wir verwenden dafür den erweiterten Datenschutzmodus (youtube-nocookie.com). Beim Aufruf einer solchen Seite wird eine Verbindung zu Servern von Google hergestellt, dabei wird insbesondere die IP-Adresse übermittelt. Die Daten können in den USA verarbeitet werden. Datenschutzerklärung: https://www.google.com/policies/privacy/</p>",
+      "number": 7,
+      "headingText": "YouTube"
+    },
+    {
+      "id": "google-maps",
+      "heading": "8. Google Maps",
+      "level": 2,
+      "html": "<p>Auf der Kontaktseite binden wir eine Landkarte des Dienstes «Google Maps» des Anbieters Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA, ein. Beim Aufruf dieser Seite wird eine Verbindung zu Servern von Google hergestellt, dabei wird insbesondere die IP-Adresse übermittelt. Die Daten können in den USA verarbeitet werden. Datenschutzerklärung: https://www.google.com/policies/privacy/</p>",
+      "number": 8,
+      "headingText": "Google Maps"
+    },
+    {
+      "id": "kontaktformular",
+      "heading": "9. Kontaktformular",
+      "level": 2,
+      "html": "<p>Wenn Sie uns über das Kontaktformular eine Anfrage senden, speichern wir Ihre Angaben (Name, E-Mail-Adresse, Telefonnummer, Nachricht) und erhalten sie per E-Mail, um Ihre Anfrage zu bearbeiten. Zum Schutz vor Missbrauch wird zusätzlich die IP-Adresse der Anfrage gespeichert. Die Daten werden nicht an Dritte weitergegeben und gelöscht, sobald sie nicht mehr benötigt werden.</p>",
+      "number": 9,
+      "headingText": "Kontaktformular"
+    }
+  ]
+}

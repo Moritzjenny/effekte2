@@ -1,0 +1,30 @@
+---
+// Kundenlogos als ruhiges Raster (kein Laufband). Farbe erst beim Überfahren.
+import images from '../data/images.json';
+import clients from '../data/clients.json';
+import { imgUrl } from '../lib/site.js';
+
+const { cols = 4 } = Astro.props;
+const list = clients.filter((c) => images[c.image]);
+---
+
+<ul class="logos" style={`--cols:${cols}`}>
+  {
+    list.map((c) => {
+      const m = images[c.image];
+      const w = m.widths[m.widths.length - 1];
+      const img = <img src={imgUrl(c.image, w, 'webp')} width={m.w} height={m.h} alt={c.name} loading="lazy" decoding="async" />;
+      return (
+        <li class:list={[m.tone === 'dark' && 'is-dark', !m.alpha && 'is-tile']}>
+          {c.href ? (
+            <a href={c.href} rel="noopener noreferrer" target="_blank">
+              {img}
+            </a>
+          ) : (
+            <span>{img}</span>
+          )}
+        </li>
+      );
+    })
+  }
+</ul>

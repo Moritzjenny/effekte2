@@ -1,323 +1,273 @@
-// Kleine Bausteine, die auf mehreren Seiten vorkommen. Alle werden über data-Attribute
-// im HTML eingeschaltet und beim Seitenwechsel wieder abgebaut.
-//   data-magnetic            Knopf wird leicht vom Zeiger angezogen
-//   data-count="60"          Zahl zählt hoch, sobald sie ins Bild kommt
-//   data-embed               YouTube / Karte: lädt erst nach Klick (kein Cookie vorher)
-//   data-slider              Bildreihe zum Wischen, mit Pfeilen
-//   data-lightbox            Bild gross ansehen (Gruppe = Wert des Attributs)
-//   data-inview-video        Video spielt nur, solange es sichtbar ist
-//   data-request-form        Anfrageformular (ohne Server: öffnet das Mailprogramm)
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// Kleine Bausteine, die auf mehreren Seiten vorkommen. Alle werden über data-Attribute im
+// HTML eingeschaltet und beim Seitenwechsel wieder abgebaut.
+//   data-embed            YouTube / Karte: lädt erst nach Klick (vorher keine Verbindung nach aussen)
+//   data-rail             Bildreihe zum Wischen: Pfeile
+//   a[data-lightbox]      Bild gross ansehen (Gruppe = Wert des Attributs)
+//   data-film             Film spielt nur, solange er sichtbar ist; Knopf zum Anhalten
+//   data-request-form     Anfrageformular (ohne Server: bereitet eine E-Mail vor)
+//   data-copy="Text"      Text in die Zwischenablage kopieren
+
+const ICON = {
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  prev: '<path d="M20 12H5M11 6l-6 6 6 6"/>',
+  next: '<path d="M4 12h15M13 6l6 6-6 6"/>',
+};
+const svg = (name) =>
+  `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 
 export function setupWidgets(app) {
   const ac = new AbortController();
   const { signal } = ac;
   const undo = [];
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ---------- Magnetische Knöpfe ---------- */
-  if (fine && !app.reduce) {
-    document.querySelectorAll('[data-magnetic]').forEach((el) => {
-      const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.45)' });
-      const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.45)' });
-      el.addEventListener(
-        'pointermove',
-        (ev) => {
-          const r = el.getBoundingClientRect();
-          xTo((ev.clientX - (r.left + r.width / 2)) * 0.28);
-          yTo((ev.clientY - (r.top + r.height / 2)) * 0.36);
-        },
-        { signal },
-      );
-      el.addEventListener(
-        'pointerleave',
-        () => {
-          xTo(0);
-          yTo(0);
-        },
-        { signal },
-      );
-    });
-  }
-
-  /* ---------- Zahlen hochzählen ---------- */
-  document.querySelectorAll('[data-count]').forEach((el) => {
-    const end = parseFloat(el.dataset.count);
-    if (!Number.isFinite(end) || app.reduce) return;
-    const decimals = (el.dataset.count.split('.')[1] || '').length;
-    const obj = { v: 0 };
-    el.textContent = (0).toFixed(decimals);
-    const tween = gsap.to(obj, {
-      v: end,
-      duration: 1.8,
-      ease: 'power2.out',
-      onUpdate: () => (el.textContent = obj.v.toFixed(decimals)),
-      scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-    });
-    undo.push(() => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-      el.textContent = end.toFixed(decimals);
-    });
-  });
-
-  /* ---------- Eingebettete Inhalte erst nach Klick laden ---------- */
+  /* ---------- Eingebettetes erst nach Klick laden ---------- */
   document.querySelectorAll('[data-embed]').forEach((box) => {
-    const btn = box.querySelector('button');
-    if (!btn) return;
-    btn.addEventListener(
+    const btn = box.querySelector('[data-embed-load]');
+    btn?.addEventListener(
       'click',
       () => {
         const frame = document.createElement('iframe');
         frame.src = box.dataset.src;
         frame.title = box.dataset.title || 'Eingebetteter Inhalt';
-        frame.loading = 'eager';
-        frame.referrerPolicy = 'strict-origin-when-cross-origin';
-        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         frame.allowFullscreen = true;
-        box.replaceChildren(frame);
-        box.classList.add('is-loaded');
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.loading = 'lazy';
+        btn.replaceWith(frame);
+        frame.focus?.();
       },
       { signal },
     );
   });
 
-  /* ---------- Bildreihe zum Wischen ---------- */
-  document.querySelectorAll('[data-slider]').forEach((slider) => {
-    const track = slider.querySelector('[data-slider-track]');
-    if (!track) return;
-    const prev = slider.querySelector('[data-slider-prev]');
-    const next = slider.querySelector('[data-slider-next]');
-    const count = slider.querySelector('[data-slider-count]');
-    const items = () => Array.from(track.children);
+  /* ---------- Bildreihe: Pfeile ---------- */
+  document.querySelectorAll('[data-rail]').forEach((rail) => {
+    const track = rail.querySelector('[data-rail-track]');
+    const prev = rail.querySelector('[data-rail-prev]');
+    const next = rail.querySelector('[data-rail-next]');
+    if (!track || !prev || !next) return;
     const step = () => {
-      const first = items()[0];
-      if (!first) return track.clientWidth;
-      const gap = parseFloat(getComputedStyle(track).columnGap || '0') || 0;
-      return first.getBoundingClientRect().width + gap;
+      const item = track.querySelector(':scope > *');
+      return item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '16') : track.clientWidth * 0.8;
     };
     const sync = () => {
-      const max = track.scrollWidth - track.clientWidth - 2;
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= max;
-      if (count) {
-        const i = Math.min(items().length, Math.round(track.scrollLeft / step()) + 1);
-        count.textContent = `${String(i).padStart(2, '0')} / ${String(items().length).padStart(2, '0')}`;
-      }
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
     };
-    const go = (dir) => track.scrollBy({ left: dir * step(), behavior: app.reduce ? 'auto' : 'smooth' });
-    prev?.addEventListener('click', () => go(-1), { signal });
-    next?.addEventListener('click', () => go(1), { signal });
-    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true, signal });
+    const smooth = app.reduce ? 'auto' : 'smooth';
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth }), { signal });
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth }), { signal });
+    track.addEventListener('scroll', sync, { passive: true, signal });
     window.addEventListener('resize', sync, { passive: true, signal });
-    track.addEventListener(
-      'keydown',
-      (ev) => {
-        if (ev.key === 'ArrowRight') go(1);
-        if (ev.key === 'ArrowLeft') go(-1);
-      },
-      { signal },
-    );
-
-    // Mit der Maus ziehen
-    let drag = null;
-    track.addEventListener(
-      'pointerdown',
-      (ev) => {
-        if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
-        drag = { x: ev.clientX, left: track.scrollLeft, moved: false };
-      },
-      { signal },
-    );
-    window.addEventListener(
-      'pointermove',
-      (ev) => {
-        if (!drag) return;
-        const dx = ev.clientX - drag.x;
-        if (Math.abs(dx) > 5 && !drag.moved) {
-          drag.moved = true;
-          track.classList.add('is-dragging');
-        }
-        if (drag.moved) track.scrollLeft = drag.left - dx;
-      },
-      { signal },
-    );
-    const endDrag = () => {
-      if (!drag) return;
-      const moved = drag.moved;
-      drag = null;
-      if (moved) {
-        // Klick nach dem Ziehen unterdrücken, dann wieder einrasten lassen.
-        track.addEventListener('click', (ev) => ev.preventDefault(), { capture: true, once: true, signal });
-        setTimeout(() => track.classList.remove('is-dragging'), 60);
-      }
-    };
-    window.addEventListener('pointerup', endDrag, { signal });
-    window.addEventListener('pointercancel', endDrag, { signal });
     sync();
   });
 
-  /* ---------- Bilder gross ansehen ---------- */
-  const lightLinks = Array.from(document.querySelectorAll('a[data-lightbox]'));
-  if (lightLinks.length) {
+  /* ---------- Bild gross ansehen ---------- */
+  const links = Array.from(document.querySelectorAll('a[data-lightbox]'));
+  if (links.length && typeof HTMLDialogElement !== 'undefined') {
     let dialog = null;
     let group = [];
     let index = 0;
+    let opener = null;
+
     const build = () => {
       dialog = document.createElement('dialog');
       dialog.className = 'lightbox';
       dialog.setAttribute('aria-label', 'Bild in gross');
       dialog.innerHTML = `
-        <div class="lightbox__stage"><img alt="" decoding="async" /></div>
-        <p class="lightbox__caption mono"><span data-lb-count></span><span data-lb-text></span></p>
-        <button class="lightbox__btn lightbox__close" type="button" aria-label="Schliessen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        <button class="lightbox__btn lightbox__prev" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button class="lightbox__btn lightbox__next" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`;
+        <div class="lightbox__stage"><img alt="" /></div>
+        <button class="iconbtn lightbox__close" type="button" data-lb-close aria-label="Schliessen">${svg('close')}</button>
+        <button class="iconbtn lightbox__prev" type="button" data-lb-prev aria-label="Vorheriges Bild">${svg('prev')}</button>
+        <button class="iconbtn lightbox__next" type="button" data-lb-next aria-label="Nächstes Bild">${svg('next')}</button>
+        <p class="lightbox__bar"><span data-lb-text></span><span class="mono" data-lb-count></span></p>`;
       document.body.append(dialog);
-      dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
-      dialog.querySelector('.lightbox__prev').addEventListener('click', () => show(index - 1));
-      dialog.querySelector('.lightbox__next').addEventListener('click', () => show(index + 1));
+      dialog.querySelector('[data-lb-close]').addEventListener('click', () => dialog.close());
+      dialog.querySelector('[data-lb-prev]').addEventListener('click', () => show(index - 1));
+      dialog.querySelector('[data-lb-next]').addEventListener('click', () => show(index + 1));
       dialog.addEventListener('click', (ev) => {
-        if (ev.target === dialog || ev.target.classList.contains('lightbox__stage')) dialog.close();
+        if (ev.target === dialog || (ev.target instanceof Element && ev.target.classList.contains('lightbox__stage'))) dialog.close();
       });
       dialog.addEventListener('keydown', (ev) => {
-        if (ev.key === 'ArrowRight') show(index + 1);
         if (ev.key === 'ArrowLeft') show(index - 1);
+        if (ev.key === 'ArrowRight') show(index + 1);
       });
-      let sx = null;
-      dialog.addEventListener('touchstart', (ev) => (sx = ev.touches[0].clientX), { passive: true });
-      dialog.addEventListener(
-        'touchend',
-        (ev) => {
-          if (sx === null) return;
-          const dx = ev.changedTouches[0].clientX - sx;
-          sx = null;
-          if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
-        },
-        { passive: true },
-      );
-      dialog.addEventListener('close', () => app.lenis?.start());
+      let startX = null;
+      dialog.addEventListener('pointerdown', (ev) => (startX = ev.clientX));
+      dialog.addEventListener('pointerup', (ev) => {
+        if (startX === null) return;
+        const dx = ev.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 56) show(index + (dx < 0 ? 1 : -1));
+      });
+      dialog.addEventListener('close', () => {
+        opener?.focus({ preventScroll: true });
+        opener = null;
+      });
     };
+
     const show = (i) => {
+      if (!group.length) return;
       index = (i + group.length) % group.length;
       const link = group[index];
       const img = dialog.querySelector('img');
+      const thumb = link.querySelector('img');
       img.src = link.href;
-      img.alt = link.dataset.alt || link.querySelector('img')?.alt || '';
-      dialog.querySelector('[data-lb-count]').textContent =
-        group.length > 1 ? `${String(index + 1).padStart(2, '0')} / ${String(group.length).padStart(2, '0')}` : '';
+      img.alt = thumb?.alt || '';
       dialog.querySelector('[data-lb-text]').textContent = link.dataset.caption || '';
-      dialog.classList.toggle('is-single', group.length < 2);
+      dialog.querySelector('[data-lb-count]').textContent = `${index + 1} / ${group.length}`;
+      const many = group.length > 1;
+      dialog.querySelector('[data-lb-prev]').hidden = !many;
+      dialog.querySelector('[data-lb-next]').hidden = !many;
     };
-    lightLinks.forEach((link) => {
+
+    links.forEach((link) =>
       link.addEventListener(
         'click',
         (ev) => {
           if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
           ev.preventDefault();
           if (!dialog) build();
-          const name = link.dataset.lightbox;
-          group = name ? lightLinks.filter((l) => l.dataset.lightbox === name) : [link];
+          group = links.filter((l) => l.dataset.lightbox === link.dataset.lightbox);
+          opener = link;
           show(group.indexOf(link));
           dialog.showModal();
-          app.lenis?.stop();
         },
         { signal },
-      );
-    });
+      ),
+    );
     undo.push(() => {
       if (dialog?.open) dialog.close();
       dialog?.remove();
     });
   }
 
-  /* ---------- Videos nur abspielen, wenn sichtbar ---------- */
-  const videos = Array.from(document.querySelectorAll('video[data-inview-video]'));
-  if (videos.length && 'IntersectionObserver' in window) {
+  /* ---------- Film ---------- */
+  document.querySelectorAll('[data-film]').forEach((film) => {
+    const video = film.querySelector('video');
+    const toggle = film.querySelector('[data-film-toggle]');
+    if (!video) return;
+    let wanted = !app.reduce && navigator.connection?.saveData !== true; // darf der Film von sich aus laufen?
+    let inView = false;
+    const sync = () => {
+      if (wanted && inView) video.play().catch(() => {});
+      else video.pause();
+      toggle?.setAttribute('aria-pressed', String(!wanted));
+    };
+    toggle?.addEventListener(
+      'click',
+      () => {
+        wanted = !wanted;
+        sync();
+      },
+      { signal },
+    );
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          const v = entry.target;
-          if (entry.isIntersecting && !app.reduce && v.dataset.userPaused !== '1') v.play().catch(() => {});
-          else v.pause();
-        });
+        inView = entries.some((e) => e.isIntersecting);
+        sync();
       },
-      { threshold: 0.2 },
+      { threshold: 0.35 },
     );
-    videos.forEach((v) => io.observe(v));
-    undo.push(() => io.disconnect());
-  }
+    io.observe(video);
+    sync();
+    undo.push(() => {
+      io.disconnect();
+      video.pause();
+    });
+  });
+
+  /* ---------- In die Zwischenablage ---------- */
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector('[data-copy-label]') || btn;
+    const before = label.textContent;
+    btn.addEventListener(
+      'click',
+      async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          label.textContent = 'Kopiert';
+        } catch {
+          label.textContent = btn.dataset.copy;
+        }
+        setTimeout(() => (label.textContent = before), 2200);
+      },
+      { signal },
+    );
+  });
 
   /* ---------- Anfrageformular ---------- */
+  // Diese Vorschau hat keinen Server. Das Formular bereitet darum eine E-Mail vor und sagt das
+  // auch so: Es gibt keine Erfolgsmeldung, bevor wirklich etwas gesendet wurde.
   document.querySelectorAll('[data-request-form]').forEach((form) => {
     const status = form.querySelector('[data-form-status]');
-    const done = form.querySelector('[data-form-done]');
+    const done = form.parentElement?.querySelector('[data-form-done]');
     const fields = Array.from(form.querySelectorAll('[data-field]'));
-    const message = (input) => {
-      const v = input.value.trim();
-      if (input.required && !v) return input.dataset.required || 'Bitte füllen Sie dieses Feld aus.';
-      if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Bitte eine gültige E-Mail-Adresse angeben.';
-      return '';
-    };
+
+    // Kommt jemand von einer Leistungsseite, ist das Interesse schon gewählt (?interesse=Wassereffekte).
+    try {
+      const want = new URLSearchParams(window.location.search).get('interesse');
+      const select = form.querySelector('select[name="type"]');
+      const match = want && select ? Array.from(select.options).find((o) => o.value.toLowerCase() === want.toLowerCase()) : null;
+      if (match) select.value = match.value;
+    } catch {
+      /* Adresse nicht lesbar: dann bleibt die Auswahl leer */
+    }
+
     const check = (wrap) => {
       const input = wrap.querySelector('input, select, textarea');
       const out = wrap.querySelector('[data-field-error]');
-      const msg = message(input);
-      wrap.classList.toggle('is-invalid', Boolean(msg));
-      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (out) out.textContent = msg;
-      return !msg;
+      if (!input) return true;
+      const empty = !input.value.trim();
+      let message = '';
+      if (input.required && empty) message = wrap.dataset.error || 'Bitte füllen Sie dieses Feld aus';
+      else if (input.type === 'email' && !empty && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim())) message = 'Bitte eine gültige E-Mail-Adresse angeben.';
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      if (out) {
+        out.textContent = message;
+        out.hidden = !message;
+      }
+      return !message;
     };
+
     fields.forEach((wrap) => {
       const input = wrap.querySelector('input, select, textarea');
-      input.addEventListener('blur', () => check(wrap), { signal });
-      input.addEventListener('input', () => wrap.classList.contains('is-invalid') && check(wrap), { signal });
-      input.addEventListener('change', () => check(wrap), { signal });
+      input?.addEventListener('blur', () => input.value.trim() && check(wrap), { signal });
+      input?.addEventListener('input', () => input.getAttribute('aria-invalid') === 'true' && check(wrap), { signal });
     });
+
     form.addEventListener(
       'submit',
       (ev) => {
         ev.preventDefault();
-        const ok = fields.map(check).every(Boolean);
-        if (!ok) {
-          if (status) status.textContent = 'Bitte füllen Sie alle Pflichtfelder aus.';
-          form.querySelector('.is-invalid input, .is-invalid select, .is-invalid textarea')?.focus();
+        const bad = fields.filter((wrap) => !check(wrap));
+        if (bad.length) {
+          if (status) status.textContent = form.dataset.missing || 'Bitte füllen Sie alle Pflichtfelder aus.';
+          bad[0].querySelector('input, select, textarea')?.focus();
           return;
         }
         if (status) status.textContent = '';
         const data = new FormData(form);
-        if (data.get('website')) return; // Spam-Falle
-        const get = (k) => String(data.get(k) || '').trim();
-        const subject = `Neue Auftragsanfrage: ${get('interest')} – ${get('firstName')} ${get('lastName')}`;
-        const body = [
-          'Neue Auftragsanfrage über effekte.ch',
-          '',
-          `Interesse: ${get('interest')}`,
-          `Name: ${get('firstName')} ${get('lastName')}`,
-          `E-Mail: ${get('email')}`,
+        if (data.get('website')) return; // Falle für automatische Einträge
+        const get = (name) => String(data.get(name) || '').trim();
+        const lines = [
+          `Interesse: ${get('type')}`,
+          `Vorname: ${get('firstName')}`,
+          `Name: ${get('name')}`,
+          `E-Mail: ${get('mail')}`,
           `Telefon: ${get('phone')}`,
           '',
-          'Nachricht:',
-          get('message') || '(keine)',
-        ].join('\n');
-        const href = `mailto:${form.dataset.mail || 'info@effekte.ch'}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        const link = done?.querySelector('[data-form-mailto]');
-        if (link) link.href = href;
-        form.classList.add('is-done');
+          get('message'),
+        ];
+        const to = form.dataset.to || 'info@effekte.ch';
+        const href = `mailto:${to}?subject=${encodeURIComponent(`Anfrage: ${get('type')}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
         if (done) {
+          const link = done.querySelector('[data-form-mailto]');
+          if (link) link.href = href;
           done.hidden = false;
-          done.focus();
+          done.focus({ preventScroll: true });
+          done.scrollIntoView({ block: 'nearest', behavior: app.reduce ? 'auto' : 'smooth' });
         }
         window.location.href = href;
-      },
-      { signal },
-    );
-    form.querySelector('[data-form-again]')?.addEventListener(
-      'click',
-      () => {
-        form.classList.remove('is-done');
-        if (done) done.hidden = true;
       },
       { signal },
     );
@@ -326,6 +276,5 @@ export function setupWidgets(app) {
   return () => {
     ac.abort();
     undo.forEach((fn) => fn());
-    ScrollTrigger.refresh();
   };
 }

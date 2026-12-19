@@ -1,0 +1,49 @@
+---
+// Bildreihe zum Wischen. Funktioniert ohne Skript (seitlich scrollen); mit Skript kommen Pfeile dazu.
+//   items: [{ image, alt, credit }]
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import images from '../data/images.json';
+import { imgUrl } from '../lib/site.js';
+
+const { items = [], group = 'reihe', caption = '', label = 'Bilder' } = Astro.props;
+const list = items.filter((it) => images[it.image]);
+const big = (key) => {
+  const m = images[key];
+  const w = m.widths.filter((x) => x <= 2000).pop() ?? m.widths[0];
+  return imgUrl(key, w, 'webp');
+};
+---
+
+<figure class="rail" data-rail>
+  <ul class="rail__track" data-rail-track tabindex="0" aria-label={label}>
+    {
+      list.map((it, i) => (
+        <li class="rail__item">
+          <Img
+            image={it.image}
+            alt={it.alt || ''}
+            ratio="4/3"
+            sizes="(min-width: 700px) 520px, 78vw"
+            href={big(it.image)}
+            data-lightbox={group}
+            data-caption={it.credit || ''}
+            aria-label={`Bild ${i + 1} von ${list.length} vergrössern`}
+          />
+          {it.credit && <p class="credit">{it.credit}</p>}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="wrap cluster" style="justify-content: space-between; margin-top: 16px">
+    <figcaption style="margin: 0; max-width: 60ch">{caption}</figcaption>
+    {
+      list.length > 1 && (
+        <div class="rail__nav">
+          <button class="rail__btn" type="button" data-rail-prev aria-label="Vorherige Bilder"><Icon name="arrow-left" /></button>
+          <button class="rail__btn" type="button" data-rail-next aria-label="Nächste Bilder"><Icon name="arrow" /></button>
+        </div>
+      )
+    }
+  </div>
+</figure>

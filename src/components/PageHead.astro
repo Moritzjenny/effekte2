@@ -1,0 +1,43 @@
+---
+// Kopf einer Unterseite: die eine grosse Zeile, dahinter das passende Bild der Bühne.
+//   cue / no / label  welches Bild die Bühne zeigt und was die Cue-Anzeige dazu schreibt
+//   crumbs            Weg zur Seite: [{ href, label }]
+//   small             niedriger Kopf ohne Bühne (für Lesetexte)
+import { url } from '../lib/site.js';
+
+const { title, lead, cue = 'outro', no = '', label = '', crumbs = [], small = false, sub = false } = Astro.props;
+// Länge des längsten Worts: Damit passt die Schrift ihre Grösse an (siehe .poster in global.css).
+const longest = Math.max(
+  1,
+  ...String(title)
+    .replace(/<[^>]+>|&shy;/g, '')
+    .replace(/&[a-z]+;/g, 'x')
+    .split(/[\s\-–]+/)
+    .map((w) => w.length),
+);
+---
+
+<header
+  class:list={['head', small && 'head--small panel']}
+  data-cue={small ? undefined : cue}
+  data-cue-no={small ? undefined : no}
+  data-cue-label={small ? undefined : label}
+>
+  <div class="wrap">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Brotkrumen">
+          {crumbs.map((c) => (
+            <>
+              <a href={url(c.href)}>{c.label}</a>
+              <span aria-hidden="true">/</span>
+            </>
+          ))}
+        </nav>
+      )
+    }
+    <h1 class:list={['poster', sub && 'poster--sub']} style={`--n:${longest}`} data-reveal="lines" set:html={title} />
+    {lead && <p class="lead head__lead" data-reveal set:html={lead} />}
+    <slot />
+  </div>
+</header>

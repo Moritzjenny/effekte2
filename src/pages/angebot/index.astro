@@ -1,0 +1,115 @@
+---
+// Angebot: die vier Bereiche, der Ablauf und die zusätzlichen Services.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import content from '../../data/site.json';
+import images from '../../data/images.json';
+import { url, services, serviceBySlug, plain } from '../../lib/site.js';
+import { altFor } from '../../lib/alt.js';
+
+const a = content.angebot;
+// Reihenfolge wie in der Show auf der Startseite
+const tiles = services.map((s) => ({ ...a.tiles.find((t) => t.service === s.slug), service: s }));
+const steps = content.ablauf.sections.filter((s) => s.title && s.html);
+const process = steps.slice(0, 5);
+const extra = steps.slice(5);
+const clean = (t) => String(t || '').replace(/:\s*$/, '');
+---
+
+<Base title={content.seo.angebot.title} description={content.seo.angebot.description} image={a.headerImage} page="angebot">
+  <PageHead title={a.headerTitle} cue="page.angebot" label="Angebot" sub />
+
+  <section class="panel section" aria-label="Einleitung">
+    <div class="wrap">
+      <div class="lead measure" data-reveal set:html={a.introHtml} />
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Die vier Bereiche">
+    <div class="wrap">
+      <ul class="srows">
+        {
+          tiles.map((t) => (
+            <li>
+              <a class="srow" href={url(t.service.href)}>
+                <span class="srow__no mono" aria-hidden="true">
+                  {t.service.no}
+                </span>
+                <div class="srow__body">
+                  <h2 class="h2">{t.title}</h2>
+                  <p class="srow__text">{t.text}</p>
+                  <span class="link">
+                    <span>{t.button}</span>
+                    <Icon name="arrow" />
+                  </span>
+                </div>
+                {images[t.image] && <Img image={t.image} alt={altFor(t.image)} ratio="4/3" sizes="(min-width: 900px) 32vw, 100vw" class="srow__img zoom" />}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel panel--deep section" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="process-title" data-reveal>{a.processTitle}</h2>
+        <a class="link" href={url('/angebot/ablauf/')} data-reveal><span>So arbeiten wir</span><Icon name="arrow" /></a>
+      </div>
+      <ol class="steps steps--row" style={`--n:${process.length}`} data-reveal-group>
+        {
+          process.map((s) => (
+            <li data-reveal>
+              <div>
+                <h3 class="steps__title">{clean(s.title)}</h3>
+                <p class="steps__text">{plain(s.html)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    images[a.band.image] && (
+      <section class="panel" aria-labelledby="band-title">
+        <figure class="band">
+          <Img image={a.band.image} alt={altFor(a.band.image)} sizes="100vw" ratio="21/9" class="band__img" />
+          <figcaption class="band__title">
+            <div class="wrap">
+              <h2 class="h2" id="band-title" data-reveal>
+                {a.band.title}
+              </h2>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+    )
+  }
+
+  <section class="panel section" aria-labelledby="extra-title">
+    <div class="wrap">
+      <div class="twocol">
+        <h2 class="h2" id="extra-title" data-reveal>{a.extraTitle}</h2>
+        <div>
+          <div class="pairs" data-reveal>
+            {
+              extra.map((s) => (
+                <div>
+                  <h3 class="steps__title">{clean(s.title)}</h3>
+                  <p class="steps__text">{plain(s.html)}</p>
+                </div>
+              ))
+            }
+          </div>
+          <div class="lead" style="margin-top: var(--s10)" data-reveal set:html={a.closingHtml} />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

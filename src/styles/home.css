@@ -1,0 +1,196 @@
+/* effekte.ch – Startseite: die Show beim Scrollen. */
+
+/* Abschnitte der Show folgen direkt aufeinander. Darum liegt die Abdunklung nicht über dem
+   ganzen Abschnitt (das gäbe zwischen zwei Abschnitten eine sichtbare Kante), sondern als
+   weicher Schatten nur hinter dem Text. */
+.scene--flow::before {
+  content: none;
+}
+.scene--flow .scene__copy {
+  position: relative;
+  isolation: isolate;
+}
+.scene--flow .scene__copy::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -96px calc((100% - 100vw) / 2) -72px;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--rgb-ink) / 0) 0,
+    rgb(var(--rgb-ink) / 0.84) 96px,
+    rgb(var(--rgb-ink) / 0.84) calc(100% - 72px),
+    rgb(var(--rgb-ink) / 0) 100%
+  );
+}
+@media (min-width: 1024px) {
+  .scene--flow .scene__copy:not(.scene__copy--band)::before {
+    inset: -34% -46% -34% calc(-1 * var(--gutter) - 48px);
+    background: radial-gradient(
+      ellipse 60% 58% at 34% 50%,
+      rgb(var(--rgb-ink) / 0.86) 0%,
+      rgb(var(--rgb-ink) / 0.66) 44%,
+      rgb(var(--rgb-ink) / 0) 100%
+    );
+  }
+}
+
+/* ---------- Auftakt ---------- */
+.hero {
+  min-height: 100svh;
+  align-items: end;
+  padding-bottom: clamp(88px, 13svh, 136px);
+}
+.hero .scene__copy {
+  max-width: none;
+}
+.hero .poster {
+  /* Auf breiten Bildschirmen eine einzige Zeile quer über das Bild, wie ein Filmtitel */
+  font-size: clamp(3.1rem, 10vw, 9.6rem);
+}
+.hero .scene__copy::before {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--rgb-ink) / 0) 0,
+    rgb(var(--rgb-ink) / 0.62) 120px,
+    rgb(var(--rgb-ink) / 0.72) calc(100% - 72px),
+    rgb(var(--rgb-ink) / 0) 100%
+  );
+  inset-block: -120px -72px;
+}
+.hero__row {
+  display: grid;
+  gap: var(--s6);
+  margin-top: var(--s6);
+}
+.hero__row .lead {
+  max-width: 34rem;
+}
+@media (min-width: 900px) {
+  .hero__row {
+    grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s8);
+    margin-top: var(--s8);
+  }
+}
+
+/* ---------- Leitsatz ---------- */
+.statement .scene__copy {
+  max-width: 44rem;
+}
+.statement__text {
+  margin-top: var(--s6);
+  font-stretch: 87.5%;
+  font-weight: 560;
+  font-size: clamp(1.4rem, 2.6vw, 2.3rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+/* ---------- Die Akte ---------- */
+.act {
+  scroll-margin-top: 0;
+}
+.act .scene__copy {
+  max-width: 35rem;
+}
+.act__text {
+  margin-top: var(--s5);
+}
+.act__more {
+  margin-top: var(--s4);
+}
+.act__value {
+  margin-top: var(--s4);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 380;
+  font-size: clamp(3.2rem, 8.4vw, 6.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.act__value small {
+  font-size: 0.42em;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+  margin-left: 0.18em;
+}
+.act__step-title {
+  margin-top: var(--s4);
+}
+.act__step-title--big {
+  font-stretch: 87.5%;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.act__hint {
+  margin-top: var(--s5);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-2);
+}
+.act__hint .ico {
+  width: 16px;
+  height: 16px;
+}
+.no-stage .act__hint {
+  display: none;
+}
+/* Kleines echtes Foto neben dem Modell (nur auf grossen Bildschirmen, dort ist Platz) */
+.act__photo {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .act__photo {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: var(--s4);
+    align-items: end;
+    margin-top: var(--s8);
+  }
+  .act__photo figcaption {
+    margin: 0;
+    max-width: 22ch;
+  }
+}
+
+/* Text fährt mit dem Scrollen durch: erscheint, bleibt stehen, verschwindet wieder.
+   So ist zwischen zwei Cues nur die Show zu sehen. Ohne Unterstützung steht der Text einfach da. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .act .scene__copy {
+      animation: act-through linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .act .scene__copy:focus-within {
+      animation: none;
+    }
+  }
+}
+@keyframes act-through {
+  0% {
+    opacity: 0;
+    translate: 0 44px;
+  }
+  24%,
+  60% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    translate: 0 -36px;
+  }
+}

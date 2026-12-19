@@ -1,0 +1,28 @@
+---
+// Inhalt von aussen (YouTube, Google Maps): lädt erst nach einem Klick. Vorher geht keine
+// Anfrage an den fremden Dienst (keine Cookies, kein Tracking).
+//   <Embed kind="youtube" id="_QHGu3gmYfI" title="…" poster="bildschluessel" />
+//   <Embed kind="map" src="https://www.google.com/maps/embed?…" title="…" link="https://…" />
+import Icon from './Icon.astro';
+import images from '../data/images.json';
+import { imgUrl } from '../lib/site.js';
+
+const { kind = 'youtube', id, src, title = '', poster, link } = Astro.props;
+const frame = kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : src;
+const outside = kind === 'youtube' ? `https://www.youtube.com/watch?v=${id}` : link;
+const service = kind === 'youtube' ? 'YouTube' : 'Google Maps';
+const pm = poster && images[poster];
+const pw = pm ? (pm.widths.find((w) => w >= 800) ?? pm.widths[pm.widths.length - 1]) : 0;
+---
+
+<div class="embed" data-embed data-src={frame} data-title={title}>
+  <button class="embed__cover" type="button" data-embed-load>
+    {pm && <img src={imgUrl(poster, pw, 'webp')} alt="" loading="lazy" decoding="async" />}
+    <span class="embed__play"><Icon name={kind === 'youtube' ? 'play' : 'pin'} /></span>
+    <span class="h3">{kind === 'youtube' ? title || 'Video abspielen' : 'Karte anzeigen'}</span>
+    <span class="embed__note">Mit dem Klick wird {service} geladen. Dabei gehen Daten an Google.</span>
+  </button>
+  <noscript>
+    {outside && <p class="embed__cover"><a class="link" href={outside} rel="noopener noreferrer"><span>Bei {service} öffnen</span></a></p>}
+  </noscript>
+</div>

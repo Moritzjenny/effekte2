@@ -1,0 +1,45 @@
+---
+// Blog: alle Beiträge, der neueste gross.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import posts from '../../data/posts.json';
+import pages from '../../data/pages.json';
+import { url, formatDate } from '../../lib/site.js';
+
+const b = pages.blog;
+const [first, ...rest] = posts;
+---
+
+<Base title={b.seoTitle} description={b.seoDescription} image={b.headerImage} page="blog">
+  <PageHead title={b.headerTitle} lead={b.intro} cue="page.blog" label="Blog" />
+
+  <section class="panel section" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="list-title">{b.listHeading}</h2>
+      {
+        first && (
+          <a class="feature-post" href={url(`/blog/${first.slug}/`)} data-reveal>
+            <Img image={first.cover} alt="" ratio="16/10" sizes="(min-width: 900px) 58vw, 100vw" eager class="zoom" />
+            <div class="feature-post__body">
+              <p class="card__meta">
+                <time datetime={first.date}>{formatDate(first.date)}</time>
+              </p>
+              <h3 class="h2">{first.title}</h3>
+              <p class="feature-post__text">{first.excerptWithoutDate || first.excerpt}</p>
+              <span class="link">
+                <span>Beitrag lesen</span>
+                <Icon name="arrow" />
+              </span>
+            </div>
+          </a>
+        )
+      }
+      <div class="cards cards--3 post-grid" data-reveal-group>
+        {rest.map((post) => <div data-reveal><PostCard post={post} /></div>)}
+      </div>
+    </div>
+  </section>
+</Base>

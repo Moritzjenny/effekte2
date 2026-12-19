@@ -296,6 +296,13 @@ export async function createStage(canvas, opts = {}) {
         raf = 0;
       }
     },
+    /** Bewegung ein oder aus (Knopf «Animation pausieren»): aus = Standbild, das nur beim Scrollen wechselt. */
+    setMotion(on) {
+      ctx.motion = Boolean(on);
+      if (!ctx.motion) pointer.sx = pointer.sy = pointer.x = pointer.y = 0;
+      dirty = true;
+      wake();
+    },
     resize,
     /** Ein einzelnes Bild zeichnen (für Tests und Standbilder). */
     renderOnce(dt = 0.016) {

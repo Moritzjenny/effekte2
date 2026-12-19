@@ -1,0 +1,167 @@
+---
+// Kontakt: Anfrageformular, Adressen, Karte.
+// Diese Vorschau hat keinen Server. Das Formular bereitet darum eine E-Mail vor und sagt das offen.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import Embed from '../components/Embed.astro';
+import content from '../data/site.json';
+import { company, plain } from '../lib/site.js';
+
+const c = content.contact;
+const r = content.request;
+const auto = { firstName: 'given-name', name: 'family-name', mail: 'email', phone: 'tel' };
+const mode = { mail: 'email', phone: 'tel' };
+const missing = r.messages.other?.[0]?.text || 'Bitte füllen Sie alle Pflichtfelder aus.';
+const mapTitle = c.other?.[0]?.text || 'Karte in Google Maps öffnen';
+const label = (f) => f.label.replace(/\*$/, '');
+const pairs = [];
+// Vorname und Name sowie E-Mail und Telefon stehen nebeneinander
+for (let i = 0; i < r.fields.length; i++) {
+  const f = r.fields[i];
+  const n = r.fields[i + 1];
+  if (n && ((f.name === 'firstName' && n.name === 'name') || (f.name === 'mail' && n.name === 'phone'))) {
+    pairs.push([f, n]);
+    i++;
+  } else pairs.push([f]);
+}
+---
+
+<Base title={content.seo.kontakt.title} description={content.seo.kontakt.description} image={c.headerImage} page="kontakt" close={false}>
+  <PageHead title={c.headerTitle} lead={plain(c.html)} cue="page.kontakt" label="Kontakt" />
+
+  <section class="panel section" aria-label="Anfrage und Adressen">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact__form" id="anfrage">
+          <h2 class="h2" data-reveal>{r.title}</h2>
+          <form
+            class="form"
+            action={company.mailHref}
+            method="post"
+            enctype="text/plain"
+            data-request-form
+            data-to={company.mail}
+            data-missing={missing}
+            novalidate
+            data-reveal
+          >
+            {
+              pairs.map((group) => {
+                const fields = group.map((f) => (
+                  <div class="field" data-field data-error={f.errors[0] || ''}>
+                    <label for={`f-${f.name}`}>
+                      {label(f)}
+                      {f.required ? (
+                        <span aria-hidden="true"> *</span>
+                      ) : (
+                        <span class="muted"> (freiwillig)</span>
+                      )}
+                    </label>
+                    {f.type === 'select' ? (
+                      <select id={`f-${f.name}`} name={f.name} required={f.required} aria-describedby={`e-${f.name}`}>
+                        <option value="" selected disabled hidden>
+                          Bitte wählen
+                        </option>
+                        {f.options.map((o) => (
+                          <option value={o}>{o}</option>
+                        ))}
+                      </select>
+                    ) : f.type === 'textarea' ? (
+                      <textarea id={`f-${f.name}`} name={f.name} rows="5" required={f.required} aria-describedby={`e-${f.name}`} />
+                    ) : (
+                      <input
+                        id={`f-${f.name}`}
+                        name={f.name}
+                        type={f.type}
+                        inputmode={mode[f.name]}
+                        autocomplete={auto[f.name]}
+                        required={f.required}
+                        aria-describedby={`e-${f.name}`}
+                      />
+                    )}
+                    <p class="field__error" id={`e-${f.name}`} data-field-error hidden />
+                  </div>
+                ));
+                return group.length > 1 ? <div class="form__pair">{fields}</div> : fields;
+              })
+            }
+            <div class="hp" aria-hidden="true">
+              <label>
+                Website
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+            <p class="form__status" data-form-status role="alert"></p>
+            <div class="cluster">
+              <button class="btn" type="submit">{r.submit} <Icon name="arrow" /></button>
+              <span class="form__note">* Pflichtfeld</span>
+            </div>
+            <p class="form__note">
+              Diese Vorschau hat keinen Server, der Formulare entgegennimmt. «{r.submit}» öffnet darum Ihr E-Mail-Programm mit der fertig ausgefüllten Nachricht an {company.mail}. Gesendet ist sie erst, wenn Sie dort auf
+              Senden drücken.
+            </p>
+          </form>
+          <div class="form__done" data-form-done hidden tabindex="-1">
+            <p class="h3">Ihr E-Mail-Programm öffnet sich.</p>
+            <p style="margin-top: 8px">
+              Die Nachricht ist vorbereitet, aber noch nicht gesendet. Öffnet sich nichts? <a class="link" data-form-mailto href={company.mailHref}><span>E-Mail von Hand öffnen</span></a> oder rufen Sie uns an:
+              <a class="mono" href={company.phoneHref}>{company.phone}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact__side" data-reveal>
+          <div class="contact__direct">
+            <a class="contact__big" href={company.phoneHref}><Icon name="phone" /><span class="mono">{c.phoneLabel}</span></a>
+            <a class="contact__big" href={company.mailHref}><Icon name="mail" /><span class="mono">{c.mailLabel}</span></a>
+          </div>
+          <dl class="contact__list">
+            {
+              c.addressTiles.map((t) => (
+                <div>
+                  <dt>{t.title}</dt>
+                  <dd>
+                    <address>
+                      {t.lines.map((line) => (
+                        <>
+                          {line}
+                          <br />
+                        </>
+                      ))}
+                    </address>
+                    {t.mapLink && (
+                      <a class="link" href={t.mapLink} rel="noopener noreferrer" target="_blank">
+                        <span>{mapTitle}</span>
+                        <Icon name="arrow-up-right" />
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <ul class="cluster contact__social" aria-label="effekte.ch in sozialen Netzwerken">
+            {
+              company.social.map((s) => (
+                <li>
+                  <a class="link" href={s.href} rel="noopener noreferrer" target="_blank">
+                    <Icon name={s.name.toLowerCase()} />
+                    <span>{s.name}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--deep section section--tight" aria-labelledby="map-title">
+    <div class="wrap">
+      <h2 class="h3" id="map-title" style="margin-bottom: var(--s5)">So finden Sie uns</h2>
+      <Embed kind="map" src={c.mapEmbedUrl} title={`Karte: ${company.name}, ${company.street}, ${company.city}`} link={company.mapLink} />
+    </div>
+  </section>
+</Base>

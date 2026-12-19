@@ -1,136 +1,859 @@
 [
-  {"key": "25jahreeffekte-1", "src": "old:backend/static/25JahreEffekte/1.png", "kind": "photo"},
-  {"key": "25jahreeffekte-header-2", "src": "old:backend/static/25JahreEffekte/header.png", "kind": "photo"},
-  {"key": "agb", "src": "portal:frontend/public/agb.jpg", "kind": "photo"},
-  {"key": "atrium", "src": "old:backend/static/atrium.jpg", "kind": "photo"},
-  {"key": "aufbau", "src": "old:backend/static/aufbau.jpg", "kind": "photo"},
-  {"key": "autodecke", "src": "old:backend/static/autoDecke.jpg", "kind": "photo"},
-  {"key": "ben", "src": "old:backend/static/ben.png", "kind": "cutout"},
-  {"key": "buehne", "src": "portal:frontend/public/buehne.jpeg", "kind": "photo"},
-  {"key": "buildup", "src": "old:backend/static/buildup.jpg", "kind": "photo"},
-  {"key": "car", "src": "old:backend/static/car.png", "kind": "cutout"},
-  {"key": "car-presentation", "src": "portal:frontend/public/car_presentation.jpg", "kind": "photo"},
-  {"key": "car-presentation2", "src": "portal:frontend/public/car_presentation2.jpg", "kind": "photo"},
-  {"key": "church", "src": "old:backend/static/church.jpg", "kind": "photo"},
-  {"key": "church-2", "src": "old:backend/static/church.png", "kind": "photo"},
-  {"key": "dinner", "src": "portal:frontend/public/dinner.jpg", "kind": "photo"},
-  {"key": "dinner2", "src": "old:backend/static/dinner2.png", "kind": "cutout"},
-  {"key": "dinosaur", "src": "old:backend/static/img/dinosaur.7ec492fd.jpg", "kind": "photo"},
-  {"key": "dj", "src": "old:backend/static/dj.png", "kind": "cutout"},
-  {"key": "djpult", "src": "old:backend/static/djPult.jpg", "kind": "photo"},
-  {"key": "dots", "src": "portal:frontend/public/dots.png", "kind": "cutout"},
-  {"key": "earth", "src": "old:backend/static/earth.JPEG", "kind": "photo"},
-  {"key": "effektethumb", "src": "old:backend/static/img/effekteThumb.2319959f.png", "kind": "photo"},
-  {"key": "erlebnistechnikthumb1", "src": "old:backend/static/erlebnisTechnikThumb1.png", "kind": "photo"},
-  {"key": "erlebnistechnikthumb1-2", "src": "old:backend/static/erlebnisTechnikThumb1.png", "kind": "photo"},
-  {"key": "eventtechnologie-1", "src": "portal:frontend/public/eventTechnologie/1.jpg", "kind": "photo"},
-  {"key": "eventtechnologie-2", "src": "portal:frontend/public/eventTechnologie/2.png", "kind": "photo"},
-  {"key": "eventtechnologie-3", "src": "old:backend/static/eventTechnologie/3.png", "kind": "photo"},
-  {"key": "eventtechnologie-4", "src": "old:backend/static/eventTechnologie/4.png", "kind": "photo", "credit": "© Daniel Santschi danielsa.ch"},
-  {"key": "eventtechnologie-5", "src": "old:backend/static/eventTechnologie/5.JPG", "kind": "photo"},
-  {"key": "example", "src": "portal:frontend/public/example.jpg", "kind": "photo"},
-  {"key": "faebs", "src": "old:backend/static/faebs.png", "kind": "cutout"},
-  {"key": "fassadenlicht", "src": "portal:frontend/public/fassadenlicht.jpg", "kind": "photo"},
-  {"key": "festinstallationthumb", "src": "old:backend/static/festInstallationThumb.png", "kind": "photo"},
-  {"key": "festinstallationthumb-2", "src": "old:backend/static/festInstallationThumb.png", "kind": "photo"},
-  {"key": "gehweg-titel", "src": "old:backend/static/gehweg_titel.jpg", "kind": "photo"},
-  {"key": "grossmuenster2", "src": "old:backend/static/grossmuenster2.png", "kind": "cutout"},
-  {"key": "gubrist-1", "src": "old:backend/static/gubrist/1.jpg", "kind": "photo"},
-  {"key": "gubrist-2", "src": "old:backend/static/gubrist/2.jpg", "kind": "photo"},
-  {"key": "gubrist-3", "src": "old:backend/static/gubrist/3.jpg", "kind": "photo"},
-  {"key": "gubrist-buzzer", "src": "old:backend/static/gubrist/buzzer.jpg", "kind": "photo"},
-  {"key": "gubrist-rauch", "src": "portal:frontend/public/gubrist/rauch.jpg", "kind": "photo"},
-  {"key": "header", "src": "old:backend/static/header.jpg", "kind": "photo"},
-  {"key": "header-about-us", "src": "old:backend/static/header_about_us.jpg", "kind": "photo"},
-  {"key": "header-blog", "src": "old:backend/static/header_blog.png", "kind": "photo"},
-  {"key": "header-contact", "src": "old:backend/static/header_contact.png", "kind": "photo"},
-  {"key": "header-erlebnistechnik", "src": "old:backend/static/header_erlebnistechnik.png", "kind": "photo"},
-  {"key": "header-festinstallationen", "src": "old:backend/static/header_festinstallationen.png", "kind": "photo"},
-  {"key": "header-service", "src": "old:backend/static/header_service.jpg", "kind": "photo"},
-  {"key": "header-team", "src": "old:backend/static/header_team.png", "kind": "photo"},
-  {"key": "header-team1", "src": "old:backend/static/header_team1.png", "kind": "photo"},
-  {"key": "header-veranstaltungstechnik", "src": "old:backend/static/header_veranstaltungstechnik.png", "kind": "photo"},
-  {"key": "header-wassereffekte", "src": "old:backend/static/header_wassereffekte.png", "kind": "photo"},
-  {"key": "header2", "src": "portal:frontend/public/header2.JPG", "kind": "photo"},
-  {"key": "kelvin", "src": "old:backend/static/kelvin.png", "kind": "cutout"},
-  {"key": "laendiweg-1", "src": "portal:frontend/public/laendiweg/1.jpg", "kind": "photo"},
-  {"key": "laendiweg-2", "src": "portal:frontend/public/laendiweg/2.jpg", "kind": "photo"},
-  {"key": "laendiweg-3", "src": "portal:frontend/public/laendiweg/3.jpg", "kind": "photo"},
-  {"key": "laendiweg-4", "src": "portal:frontend/public/laendiweg/4.jpg", "kind": "photo"},
-  {"key": "laendiweg-5", "src": "portal:frontend/public/laendiweg/5.jpg", "kind": "photo"},
-  {"key": "laendiweg-6", "src": "portal:frontend/public/laendiweg/6.jpg", "kind": "photo"},
-  {"key": "lange-nacht", "src": "old:backend/static/erlebnisTechnikThumb1.png", "kind": "photo"},
-  {"key": "langenachtderkirche-1", "src": "old:backend/static/langeNachtDerKirche/1.jpg", "kind": "photo"},
-  {"key": "langenachtderkirche-2", "src": "old:backend/static/langeNachtDerKirche/2.jpg", "kind": "photo"},
-  {"key": "langenachtderkirche-3", "src": "old:backend/static/langeNachtDerKirche/3.jpg", "kind": "photo"},
-  {"key": "lightinstallation", "src": "portal:frontend/public/lightinstallation.jpg", "kind": "photo"},
-  {"key": "live", "src": "portal:frontend/public/live.png", "kind": "cutout"},
-  {"key": "logos-chmedia", "src": "portal:frontend/public/logos/chmedia.png", "kind": "logo"},
-  {"key": "logos-coop", "src": "portal:frontend/public/logos/coop.png", "kind": "logo"},
-  {"key": "logos-hotellerie", "src": "portal:frontend/public/logos/hotellerie.png", "kind": "logo"},
-  {"key": "logos-limmattal", "src": "portal:frontend/public/logos/limmattal.png", "kind": "logo"},
-  {"key": "logos-schauspielhaus", "src": "portal:frontend/public/logos/schauspielhaus.png", "kind": "logo"},
-  {"key": "logos-schlieren", "src": "portal:frontend/public/logos/schlieren.png", "kind": "logo"},
-  {"key": "logos-siemens", "src": "portal:frontend/public/logos/siemens.png", "kind": "logo"},
-  {"key": "logos-ubs", "src": "portal:frontend/public/logos/ubs.png", "kind": "logo"},
-  {"key": "logos-unispital", "src": "portal:frontend/public/logos/unispital.png", "kind": "logo"},
-  {"key": "logos-weltklasse", "src": "portal:frontend/public/logos/weltklasse.png", "kind": "logo"},
-  {"key": "logos-zh", "src": "portal:frontend/public/logos/zh.png", "kind": "logo"},
-  {"key": "mael", "src": "old:backend/static/mael.png", "kind": "cutout"},
-  {"key": "mail", "src": "old:backend/static/mail.jpg", "kind": "photo"},
-  {"key": "main-arrow2", "src": "portal:frontend/public/main_arrow2.png", "kind": "cutout"},
-  {"key": "marc", "src": "old:backend/static/marc.png", "kind": "cutout"},
-  {"key": "maro", "src": "old:backend/static/maro.png", "kind": "cutout"},
-  {"key": "musikveranstaltung", "src": "old:backend/static/img/musikVeranstaltung.d0968f50.jpg", "kind": "photo"},
-  {"key": "og-default", "src": "portal:frontend/public/og-default.jpg", "kind": "photo", "jpg": true},
-  {"key": "portfolio", "src": "old:backend/static/portfolio.png", "kind": "photo"},
-  {"key": "pressure2", "src": "portal:frontend/public/pressure2.png", "kind": "cutout"},
-  {"key": "projector", "src": "old:backend/static/projector.png", "kind": "cutout"},
-  {"key": "prozess", "src": "old:backend/static/prozess.png", "kind": "photo"},
-  {"key": "render2nobackground", "src": "old:backend/static/render2NoBackground.png", "kind": "cutout"},
-  {"key": "robot-yellow", "src": "old:backend/static/robot_yellow.png", "kind": "cutout"},
-  {"key": "schliere1", "src": "old:backend/static/schliere1.JPEG", "kind": "photo"},
-  {"key": "schliere2", "src": "old:backend/static/schliere2.jpg", "kind": "photo", "credit": "© Daniel Santschi danielsa.ch"},
-  {"key": "schliere3", "src": "old:backend/static/schliere3.jpg", "kind": "photo", "credit": "© Daniel Santschi danielsa.ch"},
-  {"key": "schliere4", "src": "old:backend/static/schliere4.jpg", "kind": "photo", "credit": "© Hans Peter Stemmler"},
-  {"key": "schliere6", "src": "portal:frontend/public/schliere6.jpg", "kind": "photo", "credit": "© Annemarie Stemmler"},
-  {"key": "schlierefest23-titel", "src": "portal:frontend/public/schlierefest23_titel.jpg", "kind": "photo"},
-  {"key": "schlierenfest23-aufbau", "src": "old:backend/static/schlierenfest23/aufbau.jpg", "kind": "photo"},
-  {"key": "schlierenfest23-schliere10", "src": "portal:frontend/public/schlierenfest23/schliere10.jpg", "kind": "photo", "credit": "© Mettier Werbung+Kommunikation"},
-  {"key": "schlierenfest23-schliere3", "src": "old:backend/static/schlierenfest23/schliere3.jpg", "kind": "photo", "credit": "© Mettier Werbung+Kommunikation"},
-  {"key": "schlierenfest23-schliere7", "src": "old:backend/static/schlierenfest23/schliere7.jpg", "kind": "photo", "credit": "© Mettier Werbung+Kommunikation"},
-  {"key": "schlierenfest23-schliere8", "src": "old:backend/static/schlierenfest23/schliere8.jpg", "kind": "photo", "credit": "© Mettier Werbung+Kommunikation & danielsa.ch"},
-  {"key": "schlierenfest23-schliere9", "src": "portal:frontend/public/schlierenfest23/schliere9.jpg", "kind": "photo", "credit": "© Mettier Werbung+Kommunikation"},
-  {"key": "schlierenfest23-wasserspiele4", "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg", "kind": "photo"},
-  {"key": "sechselaeuten", "src": "old:backend/static/sechselaeuten.jpeg", "kind": "photo"},
-  {"key": "setdesign", "src": "old:backend/static/setDesign.jpeg", "kind": "photo"},
-  {"key": "sommer25-1", "src": "old:backend/static/sommer25/1.png", "kind": "photo"},
-  {"key": "sommer25-2", "src": "old:backend/static/sommer25/2.png", "kind": "photo"},
-  {"key": "sommer25-3", "src": "old:backend/static/sommer25/3.jpg", "kind": "photo"},
-  {"key": "sommer25-4", "src": "old:backend/static/sommer25/4.jpg", "kind": "photo"},
-  {"key": "sommer25-5", "src": "old:backend/static/sommer25/5.jpg", "kind": "photo"},
-  {"key": "sommer25-6", "src": "old:backend/static/sommer25/6.png", "kind": "photo"},
-  {"key": "sommer25-wide-1", "src": "portal:frontend/public/sommer25/wide_1.jpg", "kind": "photo"},
-  {"key": "sound-stage", "src": "old:backend/static/sound_stage.png", "kind": "cutout"},
-  {"key": "stage", "src": "old:backend/static/stage.png", "kind": "cutout", "referenced": false},
-  {"key": "stage-lights", "src": "old:backend/static/stage_lights.png", "kind": "cutout"},
-  {"key": "team", "src": "portal:frontend/src/assets/team.jpg", "kind": "photo"},
-  {"key": "tivoli", "src": "old:backend/static/img/tivoli.27772e91.jpg", "kind": "photo"},
-  {"key": "tube", "src": "portal:frontend/public/tube.png", "kind": "cutout"},
-  {"key": "upscaledinner", "src": "portal:frontend/public/upscaleDinner.jpeg", "kind": "photo"},
-  {"key": "urs1", "src": "old:backend/static/urs1.png", "kind": "cutout"},
-  {"key": "veranstaltungstechnik1", "src": "portal:frontend/src/assets/veranstaltungstechnik1.jpg", "kind": "photo"},
-  {"key": "veranstaltungstechnik2", "src": "portal:frontend/public/veranstaltungstechnik2.jpg", "kind": "photo"},
-  {"key": "veranstaltungstechnik3", "src": "portal:frontend/public/veranstaltungstechnik3.jpg", "kind": "photo"},
-  {"key": "veranstaltungstechnikthumb1", "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png", "kind": "photo"},
-  {"key": "veranstaltungstechnikthumb1-2", "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png", "kind": "photo"},
-  {"key": "walkstage", "src": "old:backend/static/walkstage.jpeg", "kind": "photo"},
-  {"key": "walllights", "src": "portal:frontend/public/wallLights.jpeg", "kind": "photo"},
-  {"key": "wassereffektethumb1", "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png", "kind": "photo"},
-  {"key": "wassereffektethumb1-2", "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png", "kind": "photo"},
-  {"key": "wasserspiele", "src": "old:backend/static/img/wasserspiele.7d233656.jpg", "kind": "photo"},
-  {"key": "wasserspiele2", "src": "old:backend/static/img/wasserspiele2.3642a6fb.jpg", "kind": "photo"},
-  {"key": "wasserspiele3", "src": "portal:frontend/public/wasserspiele3.jpg", "kind": "photo"},
-  {"key": "wasserspiele4", "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg", "kind": "photo"},
-  {"key": "watterwall-yellow-beamer", "src": "old:backend/static/watterwall_yellow_beamer.png", "kind": "cutout"}
+  {
+    "key": "25jahreeffekte-1",
+    "src": "old:backend/static/25JahreEffekte/1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "25jahreeffekte-header-2",
+    "src": "old:backend/static/25JahreEffekte/header.png",
+    "kind": "photo"
+  },
+  {
+    "key": "agb",
+    "src": "portal:frontend/public/agb.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "atrium",
+    "src": "old:backend/static/atrium.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "aufbau",
+    "src": "old:backend/static/aufbau.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "autodecke",
+    "src": "old:backend/static/autoDecke.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "ben",
+    "src": "old:backend/static/ben.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "buehne",
+    "src": "portal:frontend/public/buehne.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "buildup",
+    "src": "old:backend/static/buildup.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "car",
+    "src": "old:backend/static/car.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "car-presentation",
+    "src": "portal:frontend/public/car_presentation.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "car-presentation2",
+    "src": "portal:frontend/public/car_presentation2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "church",
+    "src": "old:backend/static/church.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "church-2",
+    "src": "old:backend/static/church.png",
+    "kind": "photo"
+  },
+  {
+    "key": "dinner",
+    "src": "portal:frontend/public/dinner.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "dinner2",
+    "src": "old:backend/static/dinner2.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "dinosaur",
+    "src": "old:backend/static/img/dinosaur.7ec492fd.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "dj",
+    "src": "old:backend/static/dj.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "djpult",
+    "src": "old:backend/static/djPult.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "dots",
+    "src": "portal:frontend/public/dots.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "earth",
+    "src": "old:backend/static/earth.JPEG",
+    "kind": "photo"
+  },
+  {
+    "key": "effektethumb",
+    "src": "old:backend/static/img/effekteThumb.2319959f.png",
+    "kind": "photo"
+  },
+  {
+    "key": "erlebnistechnikthumb1",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "erlebnistechnikthumb1-2",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "eventtechnologie-1",
+    "src": "portal:frontend/public/eventTechnologie/1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "eventtechnologie-2",
+    "src": "portal:frontend/public/eventTechnologie/2.png",
+    "kind": "photo"
+  },
+  {
+    "key": "eventtechnologie-3",
+    "src": "old:backend/static/eventTechnologie/3.png",
+    "kind": "photo"
+  },
+  {
+    "key": "eventtechnologie-4",
+    "src": "old:backend/static/eventTechnologie/4.png",
+    "kind": "photo",
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  {
+    "key": "eventtechnologie-5",
+    "src": "old:backend/static/eventTechnologie/5.JPG",
+    "kind": "photo"
+  },
+  {
+    "key": "example",
+    "src": "portal:frontend/public/example.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "faebs",
+    "src": "old:backend/static/faebs.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "fassadenlicht",
+    "src": "portal:frontend/public/fassadenlicht.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "festinstallationthumb",
+    "src": "old:backend/static/festInstallationThumb.png",
+    "kind": "photo"
+  },
+  {
+    "key": "festinstallationthumb-2",
+    "src": "old:backend/static/festInstallationThumb.png",
+    "kind": "photo"
+  },
+  {
+    "key": "gehweg-titel",
+    "src": "old:backend/static/gehweg_titel.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "grossmuenster2",
+    "src": "old:backend/static/grossmuenster2.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "gubrist-1",
+    "src": "old:backend/static/gubrist/1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "gubrist-2",
+    "src": "old:backend/static/gubrist/2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "gubrist-3",
+    "src": "old:backend/static/gubrist/3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "gubrist-buzzer",
+    "src": "old:backend/static/gubrist/buzzer.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "gubrist-rauch",
+    "src": "portal:frontend/public/gubrist/rauch.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "header",
+    "src": "old:backend/static/header.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "header-about-us",
+    "src": "old:backend/static/header_about_us.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "header-blog",
+    "src": "old:backend/static/header_blog.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-contact",
+    "src": "old:backend/static/header_contact.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-erlebnistechnik",
+    "src": "old:backend/static/header_erlebnistechnik.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-festinstallationen",
+    "src": "old:backend/static/header_festinstallationen.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-service",
+    "src": "old:backend/static/header_service.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "header-team",
+    "src": "old:backend/static/header_team.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-team1",
+    "src": "old:backend/static/header_team1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-veranstaltungstechnik",
+    "src": "old:backend/static/header_veranstaltungstechnik.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header-wassereffekte",
+    "src": "old:backend/static/header_wassereffekte.png",
+    "kind": "photo"
+  },
+  {
+    "key": "header2",
+    "src": "portal:frontend/public/header2.JPG",
+    "kind": "photo"
+  },
+  {
+    "key": "kelvin",
+    "src": "old:backend/static/kelvin.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "laendiweg-1",
+    "src": "portal:frontend/public/laendiweg/1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "laendiweg-2",
+    "src": "portal:frontend/public/laendiweg/2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "laendiweg-3",
+    "src": "portal:frontend/public/laendiweg/3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "laendiweg-4",
+    "src": "portal:frontend/public/laendiweg/4.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "laendiweg-5",
+    "src": "portal:frontend/public/laendiweg/5.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "laendiweg-6",
+    "src": "portal:frontend/public/laendiweg/6.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "lange-nacht",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "langenachtderkirche-1",
+    "src": "old:backend/static/langeNachtDerKirche/1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "langenachtderkirche-2",
+    "src": "old:backend/static/langeNachtDerKirche/2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "langenachtderkirche-3",
+    "src": "old:backend/static/langeNachtDerKirche/3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "lightinstallation",
+    "src": "portal:frontend/public/lightinstallation.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "live",
+    "src": "portal:frontend/public/live.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "logos-chmedia",
+    "src": "portal:frontend/public/logos/chmedia.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-coop",
+    "src": "portal:frontend/public/logos/coop.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-hotellerie",
+    "src": "portal:frontend/public/logos/hotellerie.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-limmattal",
+    "src": "portal:frontend/public/logos/limmattal.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-schauspielhaus",
+    "src": "portal:frontend/public/logos/schauspielhaus.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-schlieren",
+    "src": "portal:frontend/public/logos/schlieren.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-siemens",
+    "src": "portal:frontend/public/logos/siemens.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-ubs",
+    "src": "portal:frontend/public/logos/ubs.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-unispital",
+    "src": "portal:frontend/public/logos/unispital.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-weltklasse",
+    "src": "portal:frontend/public/logos/weltklasse.png",
+    "kind": "logo"
+  },
+  {
+    "key": "logos-zh",
+    "src": "portal:frontend/public/logos/zh.png",
+    "kind": "logo"
+  },
+  {
+    "key": "mael",
+    "src": "old:backend/static/mael.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "mail",
+    "src": "old:backend/static/mail.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "main-arrow2",
+    "src": "portal:frontend/public/main_arrow2.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "marc",
+    "src": "old:backend/static/marc.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "maro",
+    "src": "old:backend/static/maro.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "musikveranstaltung",
+    "src": "old:backend/static/img/musikVeranstaltung.d0968f50.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "og-default",
+    "src": "portal:frontend/public/og-default.jpg",
+    "kind": "photo",
+    "jpg": true
+  },
+  {
+    "key": "portfolio",
+    "src": "old:backend/static/portfolio.png",
+    "kind": "photo"
+  },
+  {
+    "key": "pressure2",
+    "src": "portal:frontend/public/pressure2.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "projector",
+    "src": "old:backend/static/projector.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "prozess",
+    "src": "old:backend/static/prozess.png",
+    "kind": "photo"
+  },
+  {
+    "key": "render2nobackground",
+    "src": "old:backend/static/render2NoBackground.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "robot-yellow",
+    "src": "old:backend/static/robot_yellow.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "schliere1",
+    "src": "old:backend/static/schliere1.JPEG",
+    "kind": "photo"
+  },
+  {
+    "key": "schliere2",
+    "src": "old:backend/static/schliere2.jpg",
+    "kind": "photo",
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  {
+    "key": "schliere3",
+    "src": "old:backend/static/schliere3.jpg",
+    "kind": "photo",
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  {
+    "key": "schliere4",
+    "src": "old:backend/static/schliere4.jpg",
+    "kind": "photo",
+    "credit": "© Hans Peter Stemmler"
+  },
+  {
+    "key": "schliere6",
+    "src": "portal:frontend/public/schliere6.jpg",
+    "kind": "photo",
+    "credit": "© Annemarie Stemmler"
+  },
+  {
+    "key": "schlierefest23-titel",
+    "src": "portal:frontend/public/schlierefest23_titel.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "schlierenfest23-aufbau",
+    "src": "old:backend/static/schlierenfest23/aufbau.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "schlierenfest23-schliere10",
+    "src": "portal:frontend/public/schlierenfest23/schliere10.jpg",
+    "kind": "photo",
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  {
+    "key": "schlierenfest23-schliere3",
+    "src": "old:backend/static/schlierenfest23/schliere3.jpg",
+    "kind": "photo",
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  {
+    "key": "schlierenfest23-schliere7",
+    "src": "old:backend/static/schlierenfest23/schliere7.jpg",
+    "kind": "photo",
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  {
+    "key": "schlierenfest23-schliere8",
+    "src": "old:backend/static/schlierenfest23/schliere8.jpg",
+    "kind": "photo",
+    "credit": "© Mettier Werbung+Kommunikation & danielsa.ch"
+  },
+  {
+    "key": "schlierenfest23-schliere9",
+    "src": "portal:frontend/public/schlierenfest23/schliere9.jpg",
+    "kind": "photo",
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  {
+    "key": "schlierenfest23-wasserspiele4",
+    "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "sechselaeuten",
+    "src": "old:backend/static/sechselaeuten.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "setdesign",
+    "src": "old:backend/static/setDesign.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "show-poster",
+    "src": "local:tools/frames/show-poster.png",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-1",
+    "src": "old:backend/static/sommer25/1.png",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-2",
+    "src": "old:backend/static/sommer25/2.png",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-3",
+    "src": "old:backend/static/sommer25/3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-4",
+    "src": "old:backend/static/sommer25/4.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-5",
+    "src": "old:backend/static/sommer25/5.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-6",
+    "src": "old:backend/static/sommer25/6.png",
+    "kind": "photo"
+  },
+  {
+    "key": "sommer25-wide-1",
+    "src": "portal:frontend/public/sommer25/wide_1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "sound-stage",
+    "src": "old:backend/static/sound_stage.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "stage",
+    "src": "old:backend/static/stage.png",
+    "kind": "cutout",
+    "referenced": false
+  },
+  {
+    "key": "stage-lights",
+    "src": "old:backend/static/stage_lights.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "team",
+    "src": "portal:frontend/src/assets/team.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "tivoli",
+    "src": "old:backend/static/img/tivoli.27772e91.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "tube",
+    "src": "portal:frontend/public/tube.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "uploads-2026-12-20261112-172755-6556d56e",
+    "src": "live:uploads/2026/12/20261112-172755-6556d56e.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-20261112-172755-7cdbfba5",
+    "src": "live:uploads/2026/12/20261112-172755-7cdbfba5.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-20261112-173013-a3f501ea",
+    "src": "live:uploads/2026/12/20261112-173013-a3f501ea.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-20261112-173013-b0e812f2",
+    "src": "live:uploads/2026/12/20261112-173013-b0e812f2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-20261112-173337-2ee9aee0",
+    "src": "live:uploads/2026/12/20261112-173337-2ee9aee0.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag-4-da58addc",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag-4-da58addc.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag-c72821be",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag-c72821be.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag2-f9ebb395",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag2-f9ebb395.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-bunter-wasserzauber-park-im-grunen-urs-df8acac0",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-urs-df8acac0.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-bunter-wasserzauber-park-im-grunen-vorbereitung-0c99074d",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-vorbereitung-0c99074d.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-deko-shoppi-tivoli-953acd9e",
+    "src": "live:uploads/2026/12/deko-shoppi-tivoli-953acd9e.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-elfen-mit-effekte-ch-shirt-shoppi-tivoli-7e9189df",
+    "src": "live:uploads/2026/12/elfen-mit-effekte-ch-shirt-shoppi-tivoli-7e9189df.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-kirchenbeleuchtung-oberengstringen-2-f9c020bc",
+    "src": "live:uploads/2026/12/kirchenbeleuchtung-oberengstringen-2-f9c020bc.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-kirchenbeleuchtung-oberengstringen-50037817",
+    "src": "live:uploads/2026/12/kirchenbeleuchtung-oberengstringen-50037817.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-lichtinstallation-advent-urdorf-64eb9700",
+    "src": "live:uploads/2026/12/lichtinstallation-advent-urdorf-64eb9700.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-04-17-c34c880a",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-17-c34c880a.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-04-32-580b316b",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-32-580b316b.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-04-43-017ea21c",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-43-017ea21c.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-05-04-81f4bf9c",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-04-81f4bf9c.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-05-28-6f455982",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-28-6f455982.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-05-41-901609ce",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-41-901609ce.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-05-52-a092ac87",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-52-a092ac87.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-06-18-2dca226f",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-18-2dca226f.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-06-32-10bf0472",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-32-10bf0472.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-06-44-5e1d82ed",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-44-5e1d82ed.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-06-59-d49b4dfa",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-59-d49b4dfa.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-screenshot-2026-10-23-at-13-06-59-f4955983",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-59-f4955983.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weichnachtsmann-87f2a2a4",
+    "src": "live:uploads/2026/12/weichnachtsmann-87f2a2a4.webp",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-3257c312",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-3257c312.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-4352d74c",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-4352d74c.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-6f39b086",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-6f39b086.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-2-1166cb86",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-2-1166cb86.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-20e6aba4",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-20e6aba4.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-3-0a4dac76",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-3-0a4dac76.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "upscaledinner",
+    "src": "portal:frontend/public/upscaleDinner.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "urs1",
+    "src": "old:backend/static/urs1.png",
+    "kind": "cutout"
+  },
+  {
+    "key": "veranstaltungstechnik1",
+    "src": "portal:frontend/src/assets/veranstaltungstechnik1.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "veranstaltungstechnik2",
+    "src": "portal:frontend/public/veranstaltungstechnik2.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "veranstaltungstechnik3",
+    "src": "portal:frontend/public/veranstaltungstechnik3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "veranstaltungstechnikthumb1",
+    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
+    "kind": "photo"
+  },
+  {
+    "key": "veranstaltungstechnikthumb1-2",
+    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
+    "kind": "photo"
+  },
+  {
+    "key": "walkstage",
+    "src": "old:backend/static/walkstage.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "walllights",
+    "src": "portal:frontend/public/wallLights.jpeg",
+    "kind": "photo"
+  },
+  {
+    "key": "wassereffektethumb1",
+    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
+    "kind": "photo"
+  },
+  {
+    "key": "wassereffektethumb1-2",
+    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
+    "kind": "photo"
+  },
+  {
+    "key": "wasserspiele",
+    "src": "old:backend/static/img/wasserspiele.7d233656.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "wasserspiele2",
+    "src": "old:backend/static/img/wasserspiele2.3642a6fb.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "wasserspiele3",
+    "src": "portal:frontend/public/wasserspiele3.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "wasserspiele4",
+    "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg",
+    "kind": "photo"
+  },
+  {
+    "key": "watterwall-yellow-beamer",
+    "src": "old:backend/static/watterwall_yellow_beamer.png",
+    "kind": "cutout"
+  }
 ]

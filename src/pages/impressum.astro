@@ -1,0 +1,55 @@
+---
+// Impressum und Datenschutz: ruhige Leseseite mit Inhaltsverzeichnis.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import legal from '../data/legal.json';
+import content from '../data/site.json';
+import { postHtml } from '../lib/html.js';
+
+const facts = legal.sections.filter((s) => s.level === 3);
+const chapters = legal.sections.filter((s) => s.level !== 3);
+const clean = (t) => String(t || '').replace(/:\s*$/, '');
+---
+
+<Base title={legal.title} description={legal.seoDescription || content.seo.impressum.description} image={legal.headerImage} page="legal" closeCue="page.legal">
+  <PageHead title={legal.title} small sub />
+
+  <div class="panel section section--tight">
+    <div class="wrap">
+      <div class="legal">
+        <nav class="legal__toc" aria-label="Inhalt dieser Seite">
+          <p class="label">Inhalt</p>
+          <ol>
+            <li><a href="#impressum">Impressum</a></li>
+            {chapters.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+          </ol>
+        </nav>
+        <div class="legal__body">
+          <section aria-labelledby="impressum">
+            <h2 class="h2" id="impressum">Impressum</h2>
+            <dl class="legal__facts">
+              {
+                facts.map((s) => (
+                  <div id={s.id}>
+                    <dt>{clean(s.heading)}</dt>
+                    <dd class="prose" set:html={postHtml(s.html)} />
+                  </div>
+                ))
+              }
+            </dl>
+          </section>
+          {
+            chapters.map((s) => (
+              <section aria-labelledby={s.id}>
+                <h2 class="h3 legal__h" id={s.id}>
+                  {s.heading}
+                </h2>
+                <div class="prose" set:html={postHtml(s.html)} />
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

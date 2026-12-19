@@ -1,20 +1,331 @@
 ---
+// Startseite: Die Bühne spielt beim Scrollen eine Show in sechs Cues (Auftakt, Wasser, Technik,
+// Erlebnis, Festinstallation, Finale). Danach folgen ruhige, deckende Abschnitte mit echten
+// Bildern, Blog, Ablauf und den Menschen dahinter.
+import '../styles/home.css';
 import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Film from '../components/Film.astro';
+import Rail from '../components/Rail.astro';
+import PostCard from '../components/PostCard.astro';
+import LogoGrid from '../components/LogoGrid.astro';
+import Close from '../components/Close.astro';
+import content from '../data/site.json';
+import posts from '../data/posts.json';
+import team from '../data/team.json';
+import images from '../data/images.json';
+import { url, imgUrl, serviceBySlug, plain } from '../lib/site.js';
+import { altFor } from '../lib/alt.js';
+
+const S = content.services;
+const water = S.wassereffekte;
+const tech = S.veranstaltungstechnik;
+
+// Willkommenstext der bisherigen Website: die ersten Sätze als Leitsatz, der Aufruf zum Schluss.
+const sentences = plain(content.home.welcomeHtml).split(/(?<=[.!?])\s+/);
+const statement = sentences.length >= 4 ? sentences.slice(0, 2).join(' ') : sentences.join(' ');
+const invitation = sentences.length >= 4 ? sentences[2] : '';
+
+const firstSentence = (html) => plain(html).split(/(?<=[.!?])\s+/)[0];
+const big = (key) => {
+  const m = images[key];
+  if (!m) return undefined;
+  return imgUrl(key, m.widths.filter((x) => x <= 2000).pop() ?? m.widths[0], 'webp');
+};
+
+// Die vier Akte. Texte stammen wörtlich aus den Leistungsseiten.
+const acts = [
+  {
+    id: 'wasser',
+    cue: 'wasser',
+    no: '02',
+    label: 'Wasser',
+    service: serviceBySlug.wassereffekte,
+    photo: { image: 'wasserspiele2', caption: 'In echt: Wasserspiele bei Nacht' },
+    steps: [
+      {
+        cue: 'wasser.duesen',
+        no: '02.1',
+        label: 'Düsen',
+        value: '50',
+        unit: '+',
+        title: 'Über 50 individuell ansteuerbare Düsen',
+        text: firstSentence(water.introHtml),
+      },
+      {
+        cue: 'wasser.swing',
+        no: '02.2',
+        label: 'Schwenkdüse',
+        value: '360',
+        unit: '°',
+        title: 'Bewegliche Druckdüse',
+        html: water.features[0].html,
+      },
+      {
+        cue: 'wasser.wand',
+        no: '02.3',
+        label: 'Wasserwand',
+        value: '15×30',
+        unit: 'm',
+        title: 'Wasserwand als Leinwand',
+        html: water.features[2].html,
+      },
+      {
+        cue: 'wasser.haupt',
+        no: '02.4',
+        label: 'Hauptdüse',
+        value: '40',
+        unit: 'm',
+        title: 'Hauptdüse',
+        html: water.features[3].html,
+      },
+      {
+        cue: 'wasser.kanonen',
+        no: '02.5',
+        label: 'Kanonen',
+        value: '60',
+        unit: 'm',
+        title: '6 Hochdruck-Kanonen',
+        html: water.features[1].html,
+        hint: true,
+      },
+    ],
+  },
+  {
+    id: 'technik',
+    cue: 'technik',
+    no: '03',
+    label: 'Technik',
+    service: serviceBySlug.veranstaltungstechnik,
+    photo: { image: 'buehne', caption: 'In echt: Bühne mit Licht und Ton' },
+    steps: [
+      { cue: 'technik.ton', no: '03.1', label: 'Ton', title: 'Ton', html: tech.features[0].html },
+      { cue: 'technik.licht', no: '03.2', label: 'Licht', title: 'Licht', html: tech.features[1].html },
+      { cue: 'technik.video', no: '03.3', label: 'Bild', title: 'Bild und Live-Streaming', html: tech.features[3].html },
+    ],
+  },
+  {
+    id: 'erlebnis',
+    cue: 'erlebnis',
+    no: '04',
+    label: 'Erlebnis',
+    service: serviceBySlug.erlebnistechnik,
+    photo: { image: 'langenachtderkirche-2', caption: 'In echt: Rundumprojektion in einer Zürcher Kirche' },
+    steps: [],
+  },
+  {
+    id: 'fest',
+    cue: 'fest',
+    no: '05',
+    label: 'Festinstallation',
+    service: serviceBySlug.festinstallationen,
+    photo: { image: 'car-presentation2', caption: 'In echt: Lichtdecke in einem Ausstellungsraum' },
+    steps: [],
+  },
+];
+
+// Echte Bilder aus allen vier Bereichen
+const real = [
+  { image: 'schliere2', credit: '© Daniel Santschi, danielsa.ch' },
+  { image: 'buehne' },
+  { image: 'langenachtderkirche-2' },
+  { image: 'eventtechnologie-5' },
+  { image: 'car-presentation2' },
+  { image: 'earth' },
+  { image: 'upscaledinner' },
+  { image: 'walllights' },
+].map((it) => ({ ...it, alt: altFor(it.image) }));
+
+const latest = posts.slice(0, 3);
+const steps = content.ablauf.sections.filter((s) => s.title && s.html);
+const process = steps.slice(0, 5);
+const extra = steps.slice(5);
+const urs = team[0];
+const others = team.slice(1);
+const clean = (t) => String(t || '').replace(/:\s*$/, '');
 ---
 
-<Base page="home">
-  <section class="phero" data-cue="hero" data-cue-no="01" data-cue-label="Showtime">
-    <div class="wrap phero__inner">
-      <p class="eyebrow" data-reveal>effekte.ch AG · Schlieren</p>
-      <h1 class="display d-hero phero__title" data-reveal="lines">Erlebnistechnik für Ihren Event!</h1>
-    </div>
-  </section>
-  <section class="section section--solid">
+<Base title="" description={content.seo.home.description} page="home" close={false}>
+  <!-- 1 · Auftakt -->
+  <section class="scene scene--flow hero" data-cue="hero" data-cue-no="01" data-cue-label="Auftakt" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="lead" data-reveal="words">
-        Willkommen in der faszinierenden Welt der Erlebnistechnik! Wir bieten massgeschneiderte Lösungen für unvergessliche
-        Events, von atemberaubenden Wasserspielen bis hin zu professioneller Lichttechnik und Sound.
-      </p>
+      <div class="scene__copy scene__copy--band">
+        <h1 class="poster" id="hero-title" data-reveal="lines">Because it’s your show.</h1>
+        <div class="hero__row">
+          <p class="lead" data-reveal>Erlebnistechnik für Ihren Event: Wassereffekte, Veranstaltungstechnik und Festinstallationen aus Schlieren bei Zürich.</p>
+          <div class="cluster" data-reveal style="--i:1">
+            <a class="btn" href={url('/kontakt/#anfrage')}>Anfrage stellen <Icon name="arrow" /></a>
+            <a class="link" href="#show" data-scroll-to><span>Zur Show</span><Icon name="arrow-down" /></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- 2 · Leitsatz -->
+  <section class="scene scene--flow scene--center statement" id="show" data-cue="intro" data-cue-no="01" data-cue-label="Auftakt" aria-labelledby="statement-title">
+    <div class="wrap">
+      <div class="scene__copy">
+        <h2 class="h3" id="statement-title" data-reveal>{content.home.welcomeTitle}</h2>
+        <p class="statement__text" data-reveal="words">{statement}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Die vier Akte -->
+  {
+    acts.map((act) => (
+      <>
+        <section class="scene scene--flow act" id={act.id} data-cue={act.cue} data-cue-no={act.no} data-cue-label={act.label} aria-labelledby={`${act.id}-title`}>
+          <div class="wrap">
+            <div class="scene__copy">
+              <h2 class="h2 act__title" id={`${act.id}-title`}>
+                {act.service.title}
+              </h2>
+              <p class="act__text">{act.service.teaser}</p>
+              <a class="link act__more" href={url(act.service.href)}>
+                <span>Mehr zu {act.service.title}</span>
+                <Icon name="arrow" />
+              </a>
+              {images[act.photo.image] && (
+                <figure class="act__photo">
+                  <Img image={act.photo.image} alt="" ratio="4/3" sizes="168px" maxWidth={800} href={big(act.photo.image)} data-lightbox={`akt-${act.id}`} aria-label={`Foto vergrössern: ${act.photo.caption}`} />
+                  <figcaption>{act.photo.caption}</figcaption>
+                </figure>
+              )}
+            </div>
+          </div>
+        </section>
+        {act.steps.map((step) => (
+          <section class="scene scene--flow act act--step" data-cue={step.cue} data-cue-no={step.no} data-cue-label={step.label} aria-label={`${act.service.title}: ${step.title}`}>
+            <div class="wrap">
+              <div class="scene__copy">
+                {step.value && <p class="act__value" aria-hidden="true" set:html={`${step.value}<small>${step.unit}</small>`} />}
+                <h3 class:list={['h3 act__step-title', !step.value && 'act__step-title--big']}>{step.title}</h3>
+                {step.html ? <div class="act__text prose" set:html={step.html} /> : <p class="act__text">{step.text}</p>}
+                {step.hint && (
+                  <p class="act__hint">
+                    <Icon name="drop" />
+                    Klicken oder tippen Sie ins Bild: Die Kanonen feuern.
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        ))}
+      </>
+    ))
+  }
+
+  <!-- 4 · In echt: Film und Fotos -->
+  <section class="panel panel--lip section" id="in-echt" aria-labelledby="real-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="real-title" data-reveal>Und so sieht es in echt aus</h2>
+        <p data-reveal>Oben läuft ein Modell. Hier ist die Wassershow «Dancing Fountains» bei Nacht, aus der Luft gefilmt.</p>
+      </div>
+      <div class="real__film" data-reveal="fade">
+        <Film />
+      </div>
+    </div>
+    <div class="real__rail" data-reveal="fade">
+      <Rail items={real} group="in-echt" label="Fotos von Einsätzen" caption="Fotos aus allen vier Bereichen. Ein Klick öffnet das Bild gross." />
+    </div>
+  </section>
+
+  <!-- 5 · Blog und Kunden -->
+  <section class="panel section" aria-labelledby="journal-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="journal-title" data-reveal>Aus dem Blog</h2>
+        <a class="link" href={url('/blog/')} data-reveal><span>Alle Beiträge</span><Icon name="arrow" /></a>
+      </div>
+      <div class="cards cards--3" data-reveal-group>
+        {latest.map((post) => <div data-reveal><PostCard post={post} /></div>)}
+      </div>
+      <div class="clients">
+        <h2 class="label clients__title">Kunden</h2>
+        <LogoGrid />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Ablauf -->
+  <section class="panel panel--deep section" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="process-title" data-reveal>{content.angebot.processTitle}</h2>
+        <a class="link" href={url('/angebot/ablauf/')} data-reveal><span>So arbeiten wir</span><Icon name="arrow" /></a>
+      </div>
+      <ol class="steps steps--row" style={`--n:${process.length}`} data-reveal-group>
+        {
+          process.map((s) => (
+            <li data-reveal>
+              <div>
+                <h3 class="steps__title">{clean(s.title)}</h3>
+                <p class="steps__text">{plain(s.html)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      {
+        extra.length > 0 && (
+          <div class="process__extra">
+            <h3 class="h3" data-reveal>{content.angebot.extraTitle}</h3>
+            <div class="process__pair" data-reveal>
+              {extra.map((s) => (
+                <div>
+                  <h4 class="steps__title">{clean(s.title)}</h4>
+                  <p class="steps__text">{plain(s.html)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 7 · Die Menschen -->
+  <section class="panel panel--lip-end section" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="people__grid">
+        <figure class="people__portrait" data-reveal="fade">
+          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" sizes="(min-width: 900px) 420px, 80vw" />
+          <figcaption>
+            <b>{urs.name}</b>
+            <span>{urs.role.replace(' | ', ', ')}</span>
+          </figcaption>
+        </figure>
+        <div>
+          <h2 class="h2" id="people-title" data-reveal>Der Künstler und die Techniker</h2>
+          <p class="people__quote" style="margin-top: var(--s6)" data-reveal>Kunst braucht Technik: Gemeinsam machen ArtUrs und effekte.ch aus Ideen spektakuläre Shows.</p>
+          <p class="people__source" data-reveal>So steht es bei ArtUrs, der Kunst von Urs Habegger.</p>
+          <div class="prose" style="margin-top: var(--s6)" data-reveal set:html={content.about.html} />
+          <div class="people__links" data-reveal>
+            <a class="link" href={url('/ueber-uns/')}><span>Über uns</span><Icon name="arrow" /></a>
+            <a class="link" href={url('/team/')}><span>Das Team</span><Icon name="arrow" /></a>
+            <a class="link" href="https://www.arturs.ch" rel="noopener noreferrer" target="_blank"><span>ArtUrs: arturs.ch</span><Icon name="arrow-up-right" /></a>
+          </div>
+        </div>
+      </div>
+      <ul class="people__team" data-reveal-group>
+        {
+          others.map((m) => (
+            <li data-reveal>
+              <Img image={m.image} alt="" fit="contain" sizes="(min-width: 700px) 15vw, 30vw" maxWidth={800} />
+              <p>{m.name}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 · Finale -->
+  <Close cue="finale" no="06" label="Finale">
+    {invitation && <p class="lead measure">{invitation}</p>}
+  </Close>
 </Base>

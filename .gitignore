@@ -5,3 +5,6 @@ dist/
 *.log
 .env
 .env.*
+
+# Zwischenspeicher der Bildaufbereitung (Originale von der bisherigen Website)
+tools/.cache/

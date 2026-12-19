@@ -2,21 +2,28 @@
 // beim Seitenwechsel bestehen. Jede Seite sagt über data-cue="name" an ihren Abschnitten,
 // welches Bild die Bühne dort zeigen soll; zwischen den Abschnitten wird überblendet.
 //
-//   <section data-cue="wasser" data-cue-no="02" data-cue-label="Wassereffekte">
+//   <section data-cue="wasser" data-cue-no="02" data-cue-label="Wasser">
 //
-// Abschnitte ohne data-cue decken die Bühne mit einem festen Hintergrund ab.
+// Abschnitte ohne data-cue sind deckend (class="panel"): Dort ruht die Bühne.
 
 let stage = null;
 let stagePromise = null;
 let unavailable = false;
+let paused = false;
 let current = null; // Bindung der aktuellen Seite
 
 const html = document.documentElement;
+const PAUSE_KEY = 'effekte:pause';
+
+try {
+  paused = sessionStorage.getItem(PAUSE_KEY) === '1';
+} catch {
+  paused = false;
+}
 
 export function isUnavailable() {
   return unavailable;
 }
-
 export function getStage() {
   return stage;
 }
@@ -24,6 +31,9 @@ export function getStage() {
 function markUnavailable() {
   unavailable = true;
   html.classList.add('no-stage');
+  // Ersatz: ein echtes Foto der Show
+  const still = document.querySelector('.stage__still img[data-src]');
+  if (still && !still.src) still.src = still.dataset.src;
 }
 
 function params() {
@@ -32,6 +42,14 @@ function params() {
   } catch {
     return new URLSearchParams();
   }
+}
+
+function paintPause() {
+  const btn = document.querySelector('[data-stage-pause]');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(paused));
+  const label = btn.querySelector('[data-pause-label]');
+  if (label) label.textContent = paused ? 'Animation fortsetzen' : 'Animation pausieren';
 }
 
 /** Bühne laden und starten. Gibt ein Versprechen zurück, das beim ersten Bild erfüllt ist. */
@@ -49,7 +67,7 @@ export function start(app) {
     .then(async (mod) => {
       const s = await mod.createStage(canvas, {
         quality: q.get('q') || undefined,
-        motion: !app.reduce,
+        motion: !app.reduce && !paused,
         debug: q.has('debug'),
       });
       if (!s) {
@@ -58,6 +76,7 @@ export function start(app) {
       }
       stage = s;
       window.__stage = s;
+      current?.refresh();
       document.getElementById('stage')?.classList.add('is-live');
       return s;
     })
@@ -66,6 +85,21 @@ export function start(app) {
       markUnavailable();
       return null;
     });
+
+  // Knopf «Animation pausieren» (bleibt beim Seitenwechsel bestehen, darum nur einmal verbinden)
+  const btn = document.querySelector('[data-stage-pause]');
+  paintPause();
+  btn?.addEventListener('click', () => {
+    paused = !paused;
+    try {
+      sessionStorage.setItem(PAUSE_KEY, paused ? '1' : '0');
+    } catch {
+      /* Speicher gesperrt: gilt dann nur für diese Seite */
+    }
+    paintPause();
+    stage?.setMotion(!paused && !app.reduce);
+    current?.refresh();
+  });
   return stagePromise;
 }
 
@@ -82,7 +116,7 @@ export function bind(app) {
   const hudName = hud?.querySelector('[data-hud-name]');
   const ac = new AbortController();
   const { signal } = ac;
-  const state = { marks: [], visible: false, hudKey: '', raf: 0, disposed: false };
+  const state = { marks: [], visible: false, hudKey: '', raf: 0, disposed: false, refresh: () => {} };
   current = state;
 
   const measure = () => {
@@ -95,25 +129,24 @@ export function bind(app) {
       const h = bottom - top;
       // Haltebereich: Hier gilt der Cue voll. Davor und danach wird überblendet.
       const m = Math.min(vh * 0.42, h * 0.46);
-      return {
-        el,
-        cue: el.dataset.cue,
-        no: el.dataset.cueNo || '',
-        label: el.dataset.cueLabel || '',
-        top,
-        bottom,
-        a: top + m,
-        b: bottom - m,
-      };
+      return { el, cue: el.dataset.cue, no: el.dataset.cueNo || '', label: el.dataset.cueLabel || '', top, bottom, a: top + m, b: bottom - m };
     });
   };
 
   const update = () => {
     state.raf = 0;
-    if (state.disposed || !state.marks.length) return;
+    if (state.disposed) return;
+    const marks = state.marks;
+    if (!marks.length) {
+      if (state.visible) {
+        state.visible = false;
+        stage?.setActive(false);
+      }
+      hud?.classList.remove('is-on');
+      return;
+    }
     const vh = window.innerHeight;
     const mid = window.scrollY + vh * 0.5;
-    const marks = state.marks;
     let from = marks[0];
     let to = marks[0];
     let t = 0;
@@ -137,9 +170,12 @@ export function bind(app) {
         }
       }
     }
-    // Anteil innerhalb des aktiven Abschnitts (0 = oben, 1 = unten) für feine Bewegungen.
+    // Ohne Bewegung (pausiert oder vom System reduziert): Standbilder, harter Wechsel statt Fahrt
+    const still = paused || app.reduce;
+    if (still) t = t < 0.5 ? 0 : 1;
+    // Anteil innerhalb des aktiven Abschnitts (0 = oben, 1 = unten) für feine Bewegungen
     const active = t < 0.5 ? from : to;
-    const local = Math.min(1, Math.max(0, (mid - active.top) / Math.max(1, active.bottom - active.top)));
+    const local = still ? 0.5 : Math.min(1, Math.max(0, (mid - active.top) / Math.max(1, active.bottom - active.top)));
     stage?.setCue(from.cue, to.cue, t, local);
 
     // Ist gerade ein Abschnitt mit Bühne im Bild?
@@ -148,15 +184,15 @@ export function bind(app) {
     const visible = marks.some((m) => m.bottom > top + 8 && m.top < bottom - 8);
     if (visible !== state.visible) {
       state.visible = visible;
-      stage?.setActive(visible);
+      stage?.setActive(visible && !document.hidden);
     }
     if (hud) {
-      const showHud = visible && active.label !== '' && mid > active.top - vh * 0.2 && mid < active.bottom + vh * 0.2;
-      hud.classList.toggle('is-on', Boolean(showHud && stage));
+      const near = marks.some((m) => m.bottom > top + vh * 0.35 && m.top < bottom - vh * 0.35);
+      hud.classList.toggle('is-on', Boolean(near && stage));
       const key = `${active.no}|${active.label}`;
       if (key !== state.hudKey) {
         state.hudKey = key;
-        if (hudNo) hudNo.textContent = active.no || '00';
+        if (hudNo) hudNo.textContent = active.no || '–';
         if (hudName) hudName.textContent = active.label || '';
       }
     }
@@ -169,55 +205,53 @@ export function bind(app) {
     measure();
     request();
   };
+  state.refresh = () => {
+    measure();
+    update();
+    stage?.setActive(state.visible && !document.hidden);
+  };
 
   measure();
   update();
-  // Beim Seitenwechsel sofort auf das neue Bild zielen (die Kamera fliegt weich hin).
-  if (stagePromise) stagePromise.then(() => !state.disposed && (measure(), update(), stage?.setActive(state.visible)));
 
   window.addEventListener('scroll', request, { passive: true, signal });
   window.addEventListener('resize', remeasure, { passive: true, signal });
-  app.ScrollTrigger?.addEventListener('refresh', remeasure);
+  window.addEventListener('load', remeasure, { once: true, signal });
   const ro = 'ResizeObserver' in window ? new ResizeObserver(remeasure) : null;
   ro?.observe(document.body);
 
-  // Zeiger: Die Bühne reagiert (Fontänen neigen sich, Licht folgt). Klick = Wasserkanone.
+  // Zeiger: Die Bühne reagiert (Fontänen neigen sich, Licht folgt). Klick oder Tipp = Wasserkanone.
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (fine) {
     window.addEventListener(
       'pointermove',
       (ev) => {
-        if (!stage || !state.visible) return;
+        if (!stage || !state.visible || paused) return;
         stage.setPointer((ev.clientX / window.innerWidth) * 2 - 1, -((ev.clientY / window.innerHeight) * 2 - 1));
       },
       { passive: true, signal },
     );
   }
-  window.addEventListener(
-    'pointerdown',
+  document.addEventListener(
+    'click',
     (ev) => {
-      if (!stage || !state.visible || ev.button !== 0) return;
+      if (!stage || !state.visible || paused || app.reduce || ev.button !== 0) return;
       const target = ev.target instanceof Element ? ev.target : null;
-      if (!target || target.closest('a, button, input, select, textarea, summary, label, dialog, [data-no-burst], .embed, video')) return;
+      if (!target || target.closest('a, button, input, select, textarea, summary, label, dialog, video, .embed, .panel, [data-no-burst]')) return;
       if (!target.closest('[data-cue]')) return;
+      if (String(window.getSelection?.() || '').length) return;
       stage.burst((ev.clientX / window.innerWidth) * 2 - 1, -((ev.clientY / window.innerHeight) * 2 - 1));
     },
-    { passive: true, signal },
-  );
-
-  document.addEventListener(
-    'visibilitychange',
-    () => stage?.setActive(!document.hidden && state.visible),
     { signal },
   );
+
+  document.addEventListener('visibilitychange', () => stage?.setActive(!document.hidden && state.visible), { signal });
 
   return () => {
     state.disposed = true;
     ac.abort();
     ro?.disconnect();
-    app.ScrollTrigger?.removeEventListener('refresh', remeasure);
     if (state.raf) cancelAnimationFrame(state.raf);
-    hud?.classList.remove('is-on');
     if (current === state) current = null;
   };
 }

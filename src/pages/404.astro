@@ -1,0 +1,24 @@
+---
+// Seite nicht gefunden. Die Bühne spielt dazu ein eigenes Bild.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import content from '../data/site.json';
+import { url } from '../lib/site.js';
+
+const n = content.notFound;
+---
+
+<Base title="Seite nicht gefunden" page="404" close={false}>
+  <section class="scene scene--center notfound" data-cue="page.404" data-cue-label="Seite nicht gefunden" aria-labelledby="nf-title">
+    <div class="wrap">
+      <div class="scene__copy">
+        <h1 class="poster" id="nf-title" data-reveal="lines">{n.title}</h1>
+        <p class="lead" style="margin-top: var(--s5)" data-reveal>{n.text}</p>
+        <div class="cluster" style="margin-top: var(--s8)" data-reveal>
+          <a class="btn" href={url('/')}><Icon name="arrow-left" /> {n.button}</a>
+          <a class="link" href={url('/angebot/')}><span>Zum Angebot</span><Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

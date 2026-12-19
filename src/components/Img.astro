@@ -1,0 +1,62 @@
+---
+// Bild aus der Bildaufbereitung (tools/build-images.mjs): AVIF und WebP in mehreren Breiten,
+// feste Masse (nichts springt beim Laden), dunkle Platzhalterfarbe.
+//
+//   <Img image="gubrist-1" alt="…" sizes="(min-width: 900px) 50vw, 100vw" />
+//   ratio="4/3"   Rahmen mit festem Seitenverhältnis (Bild wird eingepasst und beschnitten)
+//   fit="contain" Bild ganz zeigen (z. B. Freisteller)
+//   eager         sofort laden (nur für das erste grosse Bild einer Seite)
+//   href          macht das Bild zum Link (z. B. für die Grossansicht)
+import images from '../data/images.json';
+import { imgUrl } from '../lib/site.js';
+
+const {
+  image,
+  alt = '',
+  sizes = '100vw',
+  ratio,
+  fit,
+  eager = false,
+  plain = false,
+  class: cls,
+  href,
+  maxWidth = 2400,
+  ...rest
+} = Astro.props;
+
+const m = images[image];
+if (!m) console.warn(`[effekte] Bild fehlt in images.json: ${image}`);
+const widths = m ? m.widths.filter((w) => w <= maxWidth) : [];
+const list = widths.length ? widths : m ? [m.widths[0]] : [];
+const set = (fmt) => list.map((w) => `${imgUrl(image, w, fmt)} ${w}w`).join(', ');
+const fallbackFmt = m ? (m.formats.includes('webp') ? 'webp' : m.formats[0]) : 'webp';
+const mid = list.find((w) => w >= 800) ?? list[list.length - 1];
+const Tag = href ? 'a' : 'span';
+const style = [
+  ratio ? `--ratio:${ratio}` : !plain && m ? `--ratio:${m.w}/${m.h}` : '',
+  m && m.color && !m.alpha && !plain ? `--ph:${m.color}` : '',
+]
+  .filter(Boolean)
+  .join(';');
+---
+
+{
+  m && (
+    <Tag class:list={['media', fit === 'contain' && 'media--contain', (plain || m.alpha) && 'media--plain', cls]} style={style || undefined} href={href} {...rest}>
+      <picture>
+        {m.formats.includes('avif') && <source type="image/avif" srcset={set('avif')} sizes={sizes} />}
+        <img
+          src={imgUrl(image, mid, fallbackFmt)}
+          srcset={set(fallbackFmt)}
+          sizes={sizes}
+          width={m.w}
+          height={m.h}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchpriority={eager ? 'high' : undefined}
+        />
+      </picture>
+    </Tag>
+  )
+}

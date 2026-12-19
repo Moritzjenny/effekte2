@@ -1,0 +1,112 @@
+---
+// Ein Blogbeitrag: ruhige, deckende Leseseite. Die Bühne meldet sich erst am Schluss wieder.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Rail from '../../components/Rail.astro';
+import PostCard from '../../components/PostCard.astro';
+import posts from '../../data/posts.json';
+import pages from '../../data/pages.json';
+import images from '../../data/images.json';
+import { url, formatDate, company } from '../../lib/site.js';
+import { postHtml } from '../../lib/html.js';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const p = pages.post;
+const i = posts.findIndex((x) => x.slug === post.slug);
+const more = [posts[(i + 1) % posts.length], posts[(i + 2) % posts.length], posts[(i + 3) % posts.length]].filter((x, n, all) => x.slug !== post.slug && all.findIndex((y) => y.slug === x.slug) === n);
+const gallery = post.gallery.filter((key) => images[key]).map((key, n, all) => ({ image: key, alt: p.lightbox.imageAlt.replace('{n}', n + 1).replace('{total}', all.length) }));
+const head = images[post.head] ? post.head : images[post.cover] ? post.cover : null;
+const html = post.blocks.filter((b) => b.type === 'html').map((b) => postHtml(b.html));
+const description = post.seoDescription || post.excerptWithoutDate || post.excerpt;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': p.structuredData.type,
+  headline: post.title,
+  datePublished: post.date,
+  description,
+  author: { '@type': p.structuredData.authorType, name: p.structuredData.authorName },
+};
+---
+
+<Base title={post.title} description={description} image={post.cover} type={p.ogType} page="post">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article>
+    <PageHead title={post.title} crumbs={[{ href: '/blog/', label: 'Blog' }]} small sub>
+      {
+        post.date && (
+          <p class="post__date mono" data-reveal>
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+          </p>
+        )
+      }
+    </PageHead>
+
+    {
+      head && (
+        <div class="panel post__banner">
+          <div class="wrap" data-reveal="fade">
+            <Img image={head} alt="" ratio="21/9" sizes="(min-width: 1500px) 1360px, 92vw" eager />
+          </div>
+        </div>
+      )
+    }
+
+    {
+      gallery.length > 0 && post.galleryPosition !== 'bottom' && (
+        <div class="panel post__gallery">
+          <Rail items={gallery} group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
+        </div>
+      )
+    }
+
+    <div class="panel section section--tight post__body">
+      <div class="wrap wrap--narrow">
+        {html.map((block) => <div class="prose" set:html={block} />)}
+      </div>
+    </div>
+
+    {
+      gallery.length > 0 && post.galleryPosition === 'bottom' && (
+        <div class="panel post__gallery post__gallery--end">
+          <Rail items={gallery} group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
+        </div>
+      )
+    }
+
+    <footer class="panel post__foot">
+      <div class="wrap wrap--narrow cluster" style="justify-content: space-between">
+        <a class="link" href={url('/blog/')}><Icon name="arrow-left" /><span>{p.back}</span></a>
+        <ul class="cluster" aria-label="effekte.ch in sozialen Netzwerken">
+          {
+            company.social.map((s) => (
+              <li>
+                <a class="link" href={s.href} rel="noopener noreferrer" target="_blank">
+                  <Icon name={s.name.toLowerCase()} />
+                  <span>{s.name}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </footer>
+  </article>
+
+  <section class="panel panel--deep section" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" id="more-title">Weitere Beiträge</h2>
+        <a class="link" href={url('/blog/')}><span>{p.back}</span><Icon name="arrow" /></a>
+      </div>
+      <div class="cards cards--3">
+        {more.map((x) => <PostCard post={x} excerpt={false} />)}
+      </div>
+    </div>
+  </section>
+</Base>

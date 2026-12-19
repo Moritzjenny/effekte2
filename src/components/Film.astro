@@ -1,0 +1,30 @@
+---
+// Der Film der Wassershow. Spielt stumm, solange er im Bild ist, und lässt sich anhalten.
+import Icon from './Icon.astro';
+import video from '../data/video.json';
+import images from '../data/images.json';
+import { url, imgUrl } from '../lib/site.js';
+
+const { name = 'show', label = 'Film: Wassershow bei Nacht, aus der Luft gefilmt' } = Astro.props;
+const v = video[name];
+const pm = v && images[v.poster];
+const poster = pm ? imgUrl(v.poster, pm.widths.filter((w) => w <= 1600).pop() ?? pm.widths[0], 'webp') : undefined;
+// Kleine Fassung zuerst für schmale Bildschirme, grosse für breite.
+const small = v ? v.sources.filter((s) => s.height <= 720) : [];
+const large = v ? v.sources.filter((s) => s.height > 720) : [];
+---
+
+{
+  v && (
+    <div class="film" data-film>
+      <video muted loop playsinline preload="none" poster={poster} width={v.width} height={v.height} aria-label={label} data-inview-video>
+        {large.map((s) => <source src={url('/' + s.src)} type={s.type} media="(min-width: 1000px)" />)}
+        {small.map((s) => <source src={url('/' + s.src)} type={s.type} />)}
+      </video>
+      <button class="film__toggle" type="button" data-film-toggle aria-pressed="false">
+        <span data-when="playing"><Icon name="pause" />Film anhalten</span>
+        <span data-when="paused"><Icon name="play" />Film abspielen</span>
+      </button>
+    </div>
+  )
+}

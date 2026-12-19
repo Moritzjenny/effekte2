@@ -53,40 +53,36 @@ export const company = {
 export const services = [
   {
     slug: 'wassereffekte',
-    no: '01',
+    no: '02',
     title: 'Wassereffekte',
     cue: 'wasser',
-    accent: 'cyan',
     href: '/angebot/wassereffekte/',
     teaser:
       'Entdecken Sie die Magie des Wassers! Unsere beeindruckenden Wassereffekte, wie Fontänen, wassersynchrones Licht und Musikshows, verwandeln jeden Ort in eine faszinierende Kulisse und schaffen eine einzigartige Atmosphäre.',
   },
   {
     slug: 'veranstaltungstechnik',
-    no: '02',
+    no: '03',
     title: 'Veranstaltungstechnik',
     cue: 'technik',
-    accent: 'violet',
     href: '/angebot/veranstaltungstechnik/',
     teaser:
       'Von Bühnenbeleuchtung über Tontechnik bis hin zur Visualisierungstechnik bieten wir Ihnen erstklassige technische Lösungen, die Ihre Veranstaltung in Szene setzen und für beeindruckende Effekte sorgen.',
   },
   {
     slug: 'erlebnistechnik',
-    no: '03',
+    no: '04',
     title: 'Erlebnistechnik',
     cue: 'erlebnis',
-    accent: 'magenta',
     href: '/angebot/erlebnistechnik/',
     teaser:
       'Tauchen Sie ein in die faszinierende Welt der interaktiven Erlebnisse. Mit innovativen Technologien wie interaktiven Displays, Virtual Reality und multisensorischen Erlebnissen schaffen wir unvergessliche Momente für Ihre Gäste.',
   },
   {
     slug: 'festinstallationen',
-    no: '04',
+    no: '05',
     title: 'Festinstallationen',
     cue: 'fest',
-    accent: 'warm',
     href: '/angebot/festinstallationen/',
     teaser:
       'Massgeschneiderte Festinstallationen setzen bleibende Akzente. Von architektonischen Illuminationen über Klanglandschaften bis hin zu interaktiven Kunstwerken bieten wir Ihnen eine Vielzahl von Installationen, die Ihren Veranstaltungsort dauerhaft mit Effekten schmücken.',
@@ -103,6 +99,21 @@ export const nav = [
   { href: '/blog/', label: 'Blog' },
   { href: '/kontakt/', label: 'Kontakt' },
 ];
+
+/** Adresse einer Bilddatei aus der Bildaufbereitung (public/img/<Schlüssel>-<Breite>.<Format>). */
+export function imgUrl(key, width, format = 'webp') {
+  return url(`/img/${key}-${width}.${format}`);
+}
+
+/** Text ohne HTML (für Beschreibungen und Kurzfassungen). */
+export function plain(html = '') {
+  return String(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 /** Datum im Format «12. März 2025». */
 export function formatDate(iso) {

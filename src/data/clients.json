@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "name": "Siemens",
+    "href": "https://www.siemens.com/ch/de.html",
+    "image": "logos-siemens"
+  },
+  {
+    "name": "CH Media",
+    "href": "https://chmedia.ch/",
+    "image": "logos-chmedia"
+  },
+  {
+    "name": "Stadt Zürich",
+    "href": "https://www.stadt-zuerich.ch/",
+    "image": "logos-zh"
+  },
+  {
+    "name": "Coop",
+    "href": "https://www.coop.ch/de/",
+    "image": "logos-coop"
+  },
+  {
+    "name": "UBS",
+    "href": "https://www.ubs.com/ch/de.html",
+    "image": "logos-ubs"
+  },
+  {
+    "name": "Stadt Schlieren",
+    "href": "https://www.schlieren.ch/",
+    "image": "logos-schlieren"
+  },
+  {
+    "name": "Schauspielhaus Zürich",
+    "href": "https://www.schauspielhaus.ch/de/",
+    "image": "logos-schauspielhaus"
+  },
+  {
+    "name": "HotellerieSuisse",
+    "href": "https://www.hotelleriesuisse.ch/de/",
+    "image": "logos-hotellerie"
+  },
+  {
+    "name": "Universitätsspital Zürich",
+    "href": "https://www.usz.ch/",
+    "image": "logos-unispital"
+  },
+  {
+    "name": "Limmattalbahn",
+    "href": "https://www.aargauverkehr.ch/limmattalbahn",
+    "image": "logos-limmattal"
+  },
+  {
+    "name": "Weltklasse Zürich",
+    "href": "https://zurich.diamondleague.com/home/",
+    "image": "logos-weltklasse"
+  }
+]

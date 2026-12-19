@@ -1,0 +1,39 @@
+---
+// Bildergalerie: ruhiges Raster. Ein Klick öffnet das Bild gross (mit Skript als Überlagerung,
+// ohne Skript als Bilddatei).
+//   items: [{ image, alt, credit }]   group: Name der Gruppe für die Grossansicht
+import Img from './Img.astro';
+import images from '../data/images.json';
+import { imgUrl } from '../lib/site.js';
+
+const { items = [], group = 'galerie', cols = 3, caption = '', sizes = '(min-width: 760px) 33vw, 50vw' } = Astro.props;
+const list = items.filter((it) => images[it.image]);
+const big = (key) => {
+  const m = images[key];
+  const w = m.widths.filter((x) => x <= 2000).pop() ?? m.widths[0];
+  return imgUrl(key, w, 'webp');
+};
+---
+
+<figure>
+  <ul class:list={['gallery', cols === 2 && 'gallery--2']}>
+    {
+      list.map((it, i) => (
+        <li>
+          <Img
+            image={it.image}
+            alt={it.alt || ''}
+            ratio="4/3"
+            sizes={sizes}
+            href={big(it.image)}
+            data-lightbox={group}
+            data-caption={it.credit || it.caption || ''}
+            aria-label={`Bild ${i + 1} von ${list.length} vergrössern`}
+          />
+          {it.credit && <p class="credit">{it.credit}</p>}
+        </li>
+      ))
+    }
+  </ul>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

@@ -1,0 +1,51 @@
+---
+// Team: die Menschen hinter effekte.ch.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import content from '../data/site.json';
+import team from '../data/team.json';
+import jobs from '../data/jobs.json';
+import images from '../data/images.json';
+import { url } from '../lib/site.js';
+
+const t = content.team;
+const teaser = t.jobsTeaser;
+const many = t.other?.[0]?.text || 'offene Stellen';
+---
+
+<Base title={content.seo.team.title} description={content.seo.team.description} image={t.headerImage} page="team">
+  <PageHead title={t.headerTitle} cue="page.team" label="Team" sub />
+
+  <section class="panel section" aria-label="Das Team">
+    <div class="wrap">
+      <div class="lead measure" data-reveal set:html={t.introHtml} />
+      <ul class="members" data-reveal-group>
+        {
+          team.map((m) => (
+            <li class="member" data-reveal>
+              {images[m.image] && <Img image={m.image} alt={`Porträt von ${m.name}`} fit="contain" sizes="(min-width: 1100px) 300px, (min-width: 700px) 30vw, 46vw" class="member__img" />}
+              <div class="member__body">
+                <h2 class="member__name">{m.name}</h2>
+                <p class="member__role">{m.role.replace(/\s*\|\s*/g, ' · ')}</p>
+                <p class="member__text">{m.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        jobs.length > 0 && (
+          <p class="lead" style="margin-top: var(--s16)" data-reveal>
+            {teaser.title} {jobs.length === 1 ? teaser.text : `${jobs.length} ${many}`}.{' '}
+            <a class="link" href={url('/jobs/')}>
+              <span>{teaser.button}</span>
+              <Icon name="arrow" />
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Base>

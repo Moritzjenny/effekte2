@@ -1,0 +1,24 @@
+---
+// Abschluss jeder Seite: noch einmal die Show, dazu der Weg zur Anfrage.
+import Icon from './Icon.astro';
+import { company, url } from '../lib/site.js';
+import content from '../data/site.json';
+
+const { cue = 'outro', no = '', label = 'Schlussbild' } = Astro.props;
+---
+
+<section class="scene scene--bottom close" data-cue={cue} data-cue-no={no} data-cue-label={label} aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close__inner">
+      <h2 class="poster poster--sub" id="close-title" data-reveal>{content.request.title}</h2>
+      {Astro.slots.has('default') && <div data-reveal><slot /></div>}
+      <div class="cluster" data-reveal>
+        <a class="btn" href={url('/kontakt/#anfrage')}>Anfrage stellen <Icon name="arrow" /></a>
+        <div class="close__ways">
+          <a href={company.phoneHref}><Icon name="phone" />{company.phone}</a>
+          <a href={company.mailHref}><Icon name="mail" />{company.mail}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

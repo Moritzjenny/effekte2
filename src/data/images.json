@@ -1,1 +1,3135 @@
-{}
+{
+  "25jahreeffekte-1": {
+    "w": 1254,
+    "h": 1253,
+    "widths": [
+      480,
+      800,
+      1200,
+      1254
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#0f0c00",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/25JahreEffekte/1.png",
+    "referenced": true
+  },
+  "25jahreeffekte-header-2": {
+    "w": 3554,
+    "h": 1254,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#050400",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/25JahreEffekte/header.png",
+    "referenced": true
+  },
+  "agb": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#16292d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/agb.jpg",
+    "referenced": true
+  },
+  "atrium": {
+    "w": 335,
+    "h": 430,
+    "widths": [
+      335
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d3122",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/atrium.jpg",
+    "referenced": true
+  },
+  "aufbau": {
+    "w": 671,
+    "h": 394,
+    "widths": [
+      480,
+      671
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#535b5f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/aufbau.jpg",
+    "referenced": true
+  },
+  "autodecke": {
+    "w": 419,
+    "h": 531,
+    "widths": [
+      419
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5f5a54",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/autoDecke.jpg",
+    "referenced": true
+  },
+  "ben": {
+    "w": 700,
+    "h": 933,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2d2017",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/ben.png",
+    "referenced": true
+  },
+  "buehne": {
+    "w": 1024,
+    "h": 473,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#474960",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/buehne.jpeg",
+    "referenced": true
+  },
+  "buildup": {
+    "w": 1664,
+    "h": 2912,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1664
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#0f1321",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/buildup.jpg",
+    "referenced": true
+  },
+  "car": {
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d5b55",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/car.png",
+    "referenced": true
+  },
+  "car-presentation": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#534f64",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/car_presentation.jpg",
+    "referenced": true
+  },
+  "car-presentation2": {
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#565c5c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/car_presentation2.jpg",
+    "referenced": true
+  },
+  "church": {
+    "w": 4032,
+    "h": 2430,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#333038",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/church.jpg",
+    "referenced": true
+  },
+  "church-2": {
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5a5a59",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/church.png",
+    "referenced": true
+  },
+  "dinner": {
+    "w": 495,
+    "h": 640,
+    "widths": [
+      480,
+      495
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#542a4d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/dinner.jpg",
+    "referenced": true
+  },
+  "dinner2": {
+    "w": 1000,
+    "h": 563,
+    "widths": [
+      480,
+      800,
+      1000
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5c5a56",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/dinner2.png",
+    "referenced": true
+  },
+  "dinosaur": {
+    "w": 590,
+    "h": 691,
+    "widths": [
+      480,
+      590
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5f5654",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/dinosaur.7ec492fd.jpg",
+    "referenced": true
+  },
+  "dj": {
+    "w": 1344,
+    "h": 756,
+    "widths": [
+      480,
+      800,
+      1200,
+      1344
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5c5a56",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/dj.png",
+    "referenced": true
+  },
+  "djpult": {
+    "w": 687,
+    "h": 859,
+    "widths": [
+      480,
+      687
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3d6327",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/djPult.jpg",
+    "referenced": true
+  },
+  "dots": {
+    "w": 771,
+    "h": 451,
+    "widths": [
+      480,
+      771
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "portal:frontend/public/dots.png",
+    "referenced": true
+  },
+  "earth": {
+    "w": 1500,
+    "h": 1125,
+    "widths": [
+      480,
+      800,
+      1200,
+      1500
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4d4139",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/earth.JPEG",
+    "referenced": true
+  },
+  "effektethumb": {
+    "w": 763,
+    "h": 786,
+    "widths": [
+      480,
+      763
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#473716",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/effekteThumb.2319959f.png",
+    "referenced": true
+  },
+  "erlebnistechnikthumb1": {
+    "w": 570,
+    "h": 682,
+    "widths": [
+      480,
+      570
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#625450",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "referenced": true
+  },
+  "erlebnistechnikthumb1-2": {
+    "w": 570,
+    "h": 682,
+    "widths": [
+      480,
+      570
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#625450",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "referenced": true
+  },
+  "eventtechnologie-1": {
+    "w": 497,
+    "h": 280,
+    "widths": [
+      480,
+      497
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4c3e75",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/eventTechnologie/1.jpg",
+    "referenced": true
+  },
+  "eventtechnologie-2": {
+    "w": 942,
+    "h": 600,
+    "widths": [
+      480,
+      800,
+      942
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#56476c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/eventTechnologie/2.png",
+    "referenced": true
+  },
+  "eventtechnologie-3": {
+    "w": 1536,
+    "h": 1024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3a3f43",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/eventTechnologie/3.png",
+    "referenced": true
+  },
+  "eventtechnologie-4": {
+    "w": 896,
+    "h": 598,
+    "widths": [
+      480,
+      800,
+      896
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2d1564",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/eventTechnologie/4.png",
+    "referenced": true,
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  "eventtechnologie-5": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#11210d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/eventTechnologie/5.JPG",
+    "referenced": true
+  },
+  "example": {
+    "w": 582,
+    "h": 333,
+    "widths": [
+      480,
+      582
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1f1f20",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/example.jpg",
+    "referenced": true
+  },
+  "faebs": {
+    "w": 700,
+    "h": 794,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3e3026",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/faebs.png",
+    "referenced": true
+  },
+  "fassadenlicht": {
+    "w": 755,
+    "h": 878,
+    "widths": [
+      480,
+      755
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#370e9f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/fassadenlicht.jpg",
+    "referenced": true
+  },
+  "festinstallationthumb": {
+    "w": 738,
+    "h": 906,
+    "widths": [
+      480,
+      738
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b466d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/festInstallationThumb.png",
+    "referenced": true
+  },
+  "festinstallationthumb-2": {
+    "w": 738,
+    "h": 906,
+    "widths": [
+      480,
+      738
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b466d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/festInstallationThumb.png",
+    "referenced": true
+  },
+  "gehweg-titel": {
+    "w": 708,
+    "h": 933,
+    "widths": [
+      480,
+      708
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#565a5d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/gehweg_titel.jpg",
+    "referenced": true
+  },
+  "grossmuenster2": {
+    "w": 887,
+    "h": 864,
+    "widths": [
+      480,
+      800,
+      887
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5a5a58",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/grossmuenster2.png",
+    "referenced": true
+  },
+  "gubrist-1": {
+    "w": 4032,
+    "h": 2303,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#555b5d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/gubrist/1.jpg",
+    "referenced": true
+  },
+  "gubrist-2": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#645e4e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/gubrist/2.jpg",
+    "referenced": true
+  },
+  "gubrist-3": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#605d53",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/gubrist/3.jpg",
+    "referenced": true
+  },
+  "gubrist-buzzer": {
+    "w": 1024,
+    "h": 640,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5f5554",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/gubrist/buzzer.jpg",
+    "referenced": true
+  },
+  "gubrist-rauch": {
+    "w": 1072,
+    "h": 827,
+    "widths": [
+      480,
+      800,
+      1072
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b5f54",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/gubrist/rauch.jpg",
+    "referenced": true
+  },
+  "header": {
+    "w": 2048,
+    "h": 933,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#555c5d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header.jpg",
+    "referenced": true
+  },
+  "header-about-us": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#372f3e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_about_us.jpg",
+    "referenced": true
+  },
+  "header-blog": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#793f39",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_blog.png",
+    "referenced": true
+  },
+  "header-contact": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#724064",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_contact.png",
+    "referenced": true
+  },
+  "header-erlebnistechnik": {
+    "w": 1456,
+    "h": 686,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1c283b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_erlebnistechnik.png",
+    "referenced": true
+  },
+  "header-festinstallationen": {
+    "w": 1456,
+    "h": 672,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#341611",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_festinstallationen.png",
+    "referenced": true
+  },
+  "header-service": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#64554e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_service.jpg",
+    "referenced": true
+  },
+  "header-team": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#40566a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_team.png",
+    "referenced": true
+  },
+  "header-team1": {
+    "w": 1024,
+    "h": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1c2131",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_team1.png",
+    "referenced": true
+  },
+  "header-veranstaltungstechnik": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2f3a52",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_veranstaltungstechnik.png",
+    "referenced": true
+  },
+  "header-wassereffekte": {
+    "w": 1456,
+    "h": 670,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3f3e52",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/header_wassereffekte.png",
+    "referenced": true
+  },
+  "header2": {
+    "w": 800,
+    "h": 600,
+    "widths": [
+      480,
+      800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1d0c2c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/header2.JPG",
+    "referenced": true
+  },
+  "kelvin": {
+    "w": 700,
+    "h": 794,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#382a1f",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/kelvin.png",
+    "referenced": true
+  },
+  "laendiweg-1": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#615f51",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/1.jpg",
+    "referenced": true
+  },
+  "laendiweg-2": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#49596a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/2.jpg",
+    "referenced": true
+  },
+  "laendiweg-3": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#474c52",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/3.jpg",
+    "referenced": true
+  },
+  "laendiweg-4": {
+    "w": 768,
+    "h": 1024,
+    "widths": [
+      480,
+      768
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2f2e23",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/4.jpg",
+    "referenced": true
+  },
+  "laendiweg-5": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5f5e54",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/5.jpg",
+    "referenced": true
+  },
+  "laendiweg-6": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2f2723",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/laendiweg/6.jpg",
+    "referenced": true
+  },
+  "lange-nacht": {
+    "w": 570,
+    "h": 682,
+    "widths": [
+      480,
+      570
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#625450",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/erlebnisTechnikThumb1.png",
+    "referenced": true
+  },
+  "langenachtderkirche-1": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#312b30",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/langeNachtDerKirche/1.jpg",
+    "referenced": true
+  },
+  "langenachtderkirche-2": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#66534d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/langeNachtDerKirche/2.jpg",
+    "referenced": true
+  },
+  "langenachtderkirche-3": {
+    "w": 4032,
+    "h": 3024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#433a3c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/langeNachtDerKirche/3.jpg",
+    "referenced": true
+  },
+  "lightinstallation": {
+    "w": 768,
+    "h": 1024,
+    "widths": [
+      480,
+      768
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4b2a44",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/lightinstallation.jpg",
+    "referenced": true
+  },
+  "live": {
+    "w": 1344,
+    "h": 756,
+    "widths": [
+      480,
+      800,
+      1200,
+      1344
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5c5a56",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "portal:frontend/public/live.png",
+    "referenced": true
+  },
+  "logos-chmedia": {
+    "w": 500,
+    "h": 98,
+    "widths": [
+      500
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/chmedia.png",
+    "referenced": true
+  },
+  "logos-coop": {
+    "w": 472,
+    "h": 142,
+    "widths": [
+      472
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/coop.png",
+    "referenced": true
+  },
+  "logos-hotellerie": {
+    "w": 834,
+    "h": 293,
+    "widths": [
+      600
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/hotellerie.png",
+    "referenced": true
+  },
+  "logos-limmattal": {
+    "w": 500,
+    "h": 130,
+    "widths": [
+      500
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/limmattal.png",
+    "referenced": true
+  },
+  "logos-schauspielhaus": {
+    "w": 274,
+    "h": 60,
+    "widths": [
+      274
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/schauspielhaus.png",
+    "referenced": true
+  },
+  "logos-schlieren": {
+    "w": 800,
+    "h": 284,
+    "widths": [
+      600
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/schlieren.png",
+    "referenced": true
+  },
+  "logos-siemens": {
+    "w": 483,
+    "h": 77,
+    "widths": [
+      483
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/siemens.png",
+    "referenced": true
+  },
+  "logos-ubs": {
+    "w": 500,
+    "h": 181,
+    "widths": [
+      500
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/ubs.png",
+    "referenced": true
+  },
+  "logos-unispital": {
+    "w": 440,
+    "h": 81,
+    "widths": [
+      440
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/unispital.png",
+    "referenced": true
+  },
+  "logos-weltklasse": {
+    "w": 272,
+    "h": 68,
+    "widths": [
+      272
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/weltklasse.png",
+    "referenced": true
+  },
+  "logos-zh": {
+    "w": 400,
+    "h": 94,
+    "widths": [
+      400
+    ],
+    "formats": [
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": true,
+    "kind": "logo",
+    "src": "portal:frontend/public/logos/zh.png",
+    "referenced": true
+  },
+  "mael": {
+    "w": 928,
+    "h": 1024,
+    "widths": [
+      480,
+      800,
+      928
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5c4d42",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/mael.png",
+    "referenced": true
+  },
+  "mail": {
+    "w": 214,
+    "h": 31,
+    "widths": [
+      214
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#595959",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/mail.jpg",
+    "referenced": true
+  },
+  "main-arrow2": {
+    "w": 684,
+    "h": 638,
+    "widths": [
+      480,
+      684
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#706242",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "portal:frontend/public/main_arrow2.png",
+    "referenced": true
+  },
+  "marc": {
+    "w": 700,
+    "h": 794,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3b352c",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/marc.png",
+    "referenced": true
+  },
+  "maro": {
+    "w": 464,
+    "h": 550,
+    "widths": [
+      464
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#443126",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/maro.png",
+    "referenced": true
+  },
+  "musikveranstaltung": {
+    "w": 485,
+    "h": 650,
+    "widths": [
+      480,
+      485
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#431a44",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/musikVeranstaltung.d0968f50.jpg",
+    "referenced": true
+  },
+  "og-default": {
+    "w": 1200,
+    "h": 630,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#555c5e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/og-default.jpg",
+    "referenced": true,
+    "jpg": 1200
+  },
+  "portfolio": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2b2d5b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/portfolio.png",
+    "referenced": true
+  },
+  "pressure2": {
+    "w": 612,
+    "h": 522,
+    "widths": [
+      480,
+      612
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#645d4f",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "portal:frontend/public/pressure2.png",
+    "referenced": true
+  },
+  "projector": {
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#6d6545",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/projector.png",
+    "referenced": true
+  },
+  "prozess": {
+    "w": 1456,
+    "h": 832,
+    "widths": [
+      480,
+      800,
+      1200,
+      1456
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#27363f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/prozess.png",
+    "referenced": true
+  },
+  "render2nobackground": {
+    "w": 972,
+    "h": 684,
+    "widths": [
+      480,
+      800,
+      972
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#625d50",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/render2NoBackground.png",
+    "referenced": true
+  },
+  "robot-yellow": {
+    "w": 1218,
+    "h": 864,
+    "widths": [
+      480,
+      800,
+      1200,
+      1218
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5e5b55",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/robot_yellow.png",
+    "referenced": true
+  },
+  "schliere1": {
+    "w": 1500,
+    "h": 1120,
+    "widths": [
+      480,
+      800,
+      1200,
+      1500
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2a2422",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schliere1.JPEG",
+    "referenced": true
+  },
+  "schliere2": {
+    "w": 1279,
+    "h": 853,
+    "widths": [
+      480,
+      800,
+      1200,
+      1279
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2d1564",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schliere2.jpg",
+    "referenced": true,
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  "schliere3": {
+    "w": 1024,
+    "h": 683,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d5657",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schliere3.jpg",
+    "referenced": true,
+    "credit": "© Daniel Santschi danielsa.ch"
+  },
+  "schliere4": {
+    "w": 895,
+    "h": 683,
+    "widths": [
+      480,
+      800,
+      895
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4c5967",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schliere4.jpg",
+    "referenced": true,
+    "credit": "© Hans Peter Stemmler"
+  },
+  "schliere6": {
+    "w": 1190,
+    "h": 904,
+    "widths": [
+      480,
+      800,
+      1190
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#401f5b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/schliere6.jpg",
+    "referenced": true,
+    "credit": "© Annemarie Stemmler"
+  },
+  "schlierefest23-titel": {
+    "w": 631,
+    "h": 828,
+    "widths": [
+      480,
+      631
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1a438f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/schlierefest23_titel.jpg",
+    "referenced": true
+  },
+  "schlierenfest23-aufbau": {
+    "w": 1150,
+    "h": 1021,
+    "widths": [
+      480,
+      800,
+      1150
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#545d5f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/aufbau.jpg",
+    "referenced": true
+  },
+  "schlierenfest23-schliere10": {
+    "w": 1279,
+    "h": 853,
+    "widths": [
+      480,
+      800,
+      1200,
+      1279
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#16356d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/schlierenfest23/schliere10.jpg",
+    "referenced": true,
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  "schlierenfest23-schliere3": {
+    "w": 1024,
+    "h": 683,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d5657",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/schliere3.jpg",
+    "referenced": true,
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  "schlierenfest23-schliere7": {
+    "w": 1024,
+    "h": 684,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#57595b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/schliere7.jpg",
+    "referenced": true,
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  "schlierenfest23-schliere8": {
+    "w": 1024,
+    "h": 683,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#694945",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/schliere8.jpg",
+    "referenced": true,
+    "credit": "© Mettier Werbung+Kommunikation & danielsa.ch"
+  },
+  "schlierenfest23-schliere9": {
+    "w": 1024,
+    "h": 683,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#35437e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/schlierenfest23/schliere9.jpg",
+    "referenced": true,
+    "credit": "© Mettier Werbung+Kommunikation"
+  },
+  "schlierenfest23-wasserspiele4": {
+    "w": 1059,
+    "h": 714,
+    "widths": [
+      480,
+      800,
+      1059
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4a6168",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg",
+    "referenced": true
+  },
+  "sechselaeuten": {
+    "w": 1200,
+    "h": 900,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4a5769",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sechselaeuten.jpeg",
+    "referenced": true
+  },
+  "setdesign": {
+    "w": 1000,
+    "h": 750,
+    "widths": [
+      480,
+      800,
+      1000
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#664c5c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/setDesign.jpeg",
+    "referenced": true
+  },
+  "show-poster": {
+    "w": 1920,
+    "h": 1068,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#231e1b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "local:tools/frames/show-poster.png",
+    "referenced": true
+  },
+  "sommer25-1": {
+    "w": 898,
+    "h": 867,
+    "widths": [
+      480,
+      800,
+      898
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#415362",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/1.png",
+    "referenced": true
+  },
+  "sommer25-2": {
+    "w": 905,
+    "h": 579,
+    "widths": [
+      480,
+      800,
+      905
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#8b410d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/2.png",
+    "referenced": true
+  },
+  "sommer25-3": {
+    "w": 4032,
+    "h": 2065,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d5555",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/3.jpg",
+    "referenced": true
+  },
+  "sommer25-4": {
+    "w": 4032,
+    "h": 2204,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5a5053",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/4.jpg",
+    "referenced": true
+  },
+  "sommer25-5": {
+    "w": 4032,
+    "h": 2358,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#53505a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/5.jpg",
+    "referenced": true
+  },
+  "sommer25-6": {
+    "w": 771,
+    "h": 297,
+    "widths": [
+      480,
+      771
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#514943",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/sommer25/6.png",
+    "referenced": true
+  },
+  "sommer25-wide-1": {
+    "w": 1228,
+    "h": 690,
+    "widths": [
+      480,
+      800,
+      1200,
+      1228
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4e4e3e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/sommer25/wide_1.jpg",
+    "referenced": true
+  },
+  "sound-stage": {
+    "w": 1344,
+    "h": 756,
+    "widths": [
+      480,
+      800,
+      1200,
+      1344
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#7d6836",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/sound_stage.png",
+    "referenced": true
+  },
+  "stage": {
+    "w": 784,
+    "h": 849,
+    "widths": [
+      480,
+      784
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#59595a",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/stage.png",
+    "referenced": false
+  },
+  "stage-lights": {
+    "w": 1344,
+    "h": 756,
+    "widths": [
+      480,
+      800,
+      1200,
+      1344
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#74643f",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/stage_lights.png",
+    "referenced": true
+  },
+  "team": {
+    "w": 995,
+    "h": 1147,
+    "widths": [
+      480,
+      800,
+      995
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#424242",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/src/assets/team.jpg",
+    "referenced": true
+  },
+  "tivoli": {
+    "w": 786,
+    "h": 900,
+    "widths": [
+      480,
+      786
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#65544e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/tivoli.27772e91.jpg",
+    "referenced": true
+  },
+  "tube": {
+    "w": 1134,
+    "h": 864,
+    "widths": [
+      480,
+      800,
+      1134
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5a5959",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "portal:frontend/public/tube.png",
+    "referenced": true
+  },
+  "uploads-2026-12-20261112-172755-6556d56e": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4d4341",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/20261112-172755-6556d56e.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-20261112-172755-7cdbfba5": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4d4341",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/20261112-172755-7cdbfba5.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-20261112-173013-a3f501ea": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3e3b43",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/20261112-173013-a3f501ea.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-20261112-173013-b0e812f2": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3e3b43",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/20261112-173013-b0e812f2.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-20261112-173337-2ee9aee0": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#2e2933",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/20261112-173337-2ee9aee0.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag-4-da58addc": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5a5b58",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag-4-da58addc.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag-c72821be": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5d5b56",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag-c72821be.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-bunter-wasserzauber-park-im-grunen-bei-tag2-f9ebb395": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5f5e53",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-bei-tag2-f9ebb395.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-bunter-wasserzauber-park-im-grunen-urs-df8acac0": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b5b57",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-urs-df8acac0.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-bunter-wasserzauber-park-im-grunen-vorbereitung-0c99074d": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#605c53",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/bunter-wasserzauber-park-im-grunen-vorbereitung-0c99074d.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-deko-shoppi-tivoli-953acd9e": {
+    "w": 1600,
+    "h": 739,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#665445",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/deko-shoppi-tivoli-953acd9e.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-elfen-mit-effekte-ch-shirt-shoppi-tivoli-7e9189df": {
+    "w": 1536,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#625450",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/elfen-mit-effekte-ch-shirt-shoppi-tivoli-7e9189df.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-kirchenbeleuchtung-oberengstringen-2-f9c020bc": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3b2b3f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/kirchenbeleuchtung-oberengstringen-2-f9c020bc.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-kirchenbeleuchtung-oberengstringen-50037817": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#1f132a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/kirchenbeleuchtung-oberengstringen-50037817.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-lichtinstallation-advent-urdorf-64eb9700": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#635150",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/lichtinstallation-advent-urdorf-64eb9700.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-04-17-c34c880a": {
+    "w": 1254,
+    "h": 1496,
+    "widths": [
+      480,
+      800,
+      1200,
+      1254
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#683c36",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-17-c34c880a.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-04-32-580b316b": {
+    "w": 1668,
+    "h": 1672,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1668
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#783e2d",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-32-580b316b.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-04-43-017ea21c": {
+    "w": 1634,
+    "h": 1682,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1634
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#704542",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-04-43-017ea21c.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-05-04-81f4bf9c": {
+    "w": 2222,
+    "h": 1640,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2222
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#714b41",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-04-81f4bf9c.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-05-28-6f455982": {
+    "w": 1472,
+    "h": 1604,
+    "widths": [
+      480,
+      800,
+      1200,
+      1472
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#78563b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-28-6f455982.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-05-41-901609ce": {
+    "w": 2222,
+    "h": 1678,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2222
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#6f4451",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-41-901609ce.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-05-52-a092ac87": {
+    "w": 1400,
+    "h": 1696,
+    "widths": [
+      480,
+      800,
+      1200,
+      1400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#69544a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-05-52-a092ac87.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-06-18-2dca226f": {
+    "w": 1258,
+    "h": 1694,
+    "widths": [
+      480,
+      800,
+      1200,
+      1258
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#554769",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-18-2dca226f.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-06-32-10bf0472": {
+    "w": 2216,
+    "h": 1560,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2216
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#3b2080",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-32-10bf0472.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-06-44-5e1d82ed": {
+    "w": 1260,
+    "h": 1680,
+    "widths": [
+      480,
+      800,
+      1200,
+      1260
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#605f52",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-44-5e1d82ed.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-06-59-d49b4dfa": {
+    "w": 2228,
+    "h": 1640,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2228
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b544a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-59-d49b4dfa.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-screenshot-2026-10-23-at-13-06-59-f4955983": {
+    "w": 2228,
+    "h": 1640,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2228
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5b544a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/screenshot-2026-10-23-at-13-06-59-f4955983.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-weichnachtsmann-87f2a2a4": {
+    "w": 1061,
+    "h": 945,
+    "widths": [
+      480,
+      800,
+      1061
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#645a4e",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weichnachtsmann-87f2a2a4.webp",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-3257c312": {
+    "w": 1920,
+    "h": 773,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#64544f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-3257c312.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-4352d74c": {
+    "w": 1920,
+    "h": 773,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#64544f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-4352d74c.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachts-deko-shoppi-tivoli-gesamt-6f39b086": {
+    "w": 1920,
+    "h": 773,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#64544f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachts-deko-shoppi-tivoli-gesamt-6f39b086.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-2-1166cb86": {
+    "w": 1800,
+    "h": 2400,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1800
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#674f44",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-2-1166cb86.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-20e6aba4": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#53442f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-20e6aba4.jpg",
+    "referenced": true
+  },
+  "uploads-2026-12-weihnachtsmarkt-shoppi-tivoli-3-0a4dac76": {
+    "w": 2400,
+    "h": 1800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2400
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#705b42",
+    "alpha": false,
+    "kind": "photo",
+    "src": "live:uploads/2026/12/weihnachtsmarkt-shoppi-tivoli-3-0a4dac76.jpg",
+    "referenced": true
+  },
+  "upscaledinner": {
+    "w": 1000,
+    "h": 605,
+    "widths": [
+      480,
+      800,
+      1000
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#241f65",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/upscaleDinner.jpeg",
+    "referenced": true
+  },
+  "urs1": {
+    "w": 700,
+    "h": 795,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#403428",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/urs1.png",
+    "referenced": true
+  },
+  "veranstaltungstechnik1": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#68594a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/src/assets/veranstaltungstechnik1.jpg",
+    "referenced": true
+  },
+  "veranstaltungstechnik2": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#5e2d50",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/veranstaltungstechnik2.jpg",
+    "referenced": true
+  },
+  "veranstaltungstechnik3": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#6c464b",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/veranstaltungstechnik3.jpg",
+    "referenced": true
+  },
+  "veranstaltungstechnikthumb1": {
+    "w": 593,
+    "h": 827,
+    "widths": [
+      480,
+      593
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#53367c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
+    "referenced": true
+  },
+  "veranstaltungstechnikthumb1-2": {
+    "w": 593,
+    "h": 827,
+    "widths": [
+      480,
+      593
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#53367c",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
+    "referenced": true
+  },
+  "walkstage": {
+    "w": 700,
+    "h": 1185,
+    "widths": [
+      480,
+      700
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#64594f",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/walkstage.jpeg",
+    "referenced": true
+  },
+  "walllights": {
+    "w": 1024,
+    "h": 768,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#076662",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/wallLights.jpeg",
+    "referenced": true
+  },
+  "wassereffektethumb1": {
+    "w": 1128,
+    "h": 1433,
+    "widths": [
+      480,
+      800,
+      1128
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#413a34",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
+    "referenced": true
+  },
+  "wassereffektethumb1-2": {
+    "w": 1128,
+    "h": 1433,
+    "widths": [
+      480,
+      800,
+      1128
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#413a34",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
+    "referenced": true
+  },
+  "wasserspiele": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000,
+      2048
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4f5a64",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/wasserspiele.7d233656.jpg",
+    "referenced": true
+  },
+  "wasserspiele2": {
+    "w": 1536,
+    "h": 2048,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#21112a",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/img/wasserspiele2.3642a6fb.jpg",
+    "referenced": true
+  },
+  "wasserspiele3": {
+    "w": 503,
+    "h": 547,
+    "widths": [
+      480,
+      503
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#594969",
+    "alpha": false,
+    "kind": "photo",
+    "src": "portal:frontend/public/wasserspiele3.jpg",
+    "referenced": true
+  },
+  "wasserspiele4": {
+    "w": 1059,
+    "h": 714,
+    "widths": [
+      480,
+      800,
+      1059
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#4a6168",
+    "alpha": false,
+    "kind": "photo",
+    "src": "old:backend/static/schlierenfest23/wasserspiele4.jpg",
+    "referenced": true
+  },
+  "watterwall-yellow-beamer": {
+    "w": 1332,
+    "h": 864,
+    "widths": [
+      480,
+      800,
+      1200,
+      1332
+    ],
+    "formats": [
+      "avif",
+      "webp"
+    ],
+    "color": "#76653d",
+    "alpha": true,
+    "kind": "cutout",
+    "src": "old:backend/static/watterwall_yellow_beamer.png",
+    "referenced": true
+  }
+}

@@ -1,0 +1,141 @@
+---
+// Eine der vier Leistungen: Kopf mit dem passenden Bild der Bühne, Einleitung, Besonderheiten,
+// Überblick als Liste, Eindrücke (Fotos und Filme).
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import Icon from '../../components/Icon.astro';
+import Rail from '../../components/Rail.astro';
+import Gallery from '../../components/Gallery.astro';
+import Embed from '../../components/Embed.astro';
+import content from '../../data/site.json';
+import images from '../../data/images.json';
+import { url, services, serviceBySlug } from '../../lib/site.js';
+import { altFor } from '../../lib/alt.js';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }));
+}
+
+const { slug } = Astro.params;
+const service = serviceBySlug[slug];
+const data = content.services[slug];
+const seo = content.seo[slug];
+const stage = {
+  wassereffekte: { cue: 'page.wasser', label: 'Wasser' },
+  veranstaltungstechnik: { cue: 'page.technik', label: 'Technik' },
+  erlebnistechnik: { cue: 'page.erlebnis', label: 'Erlebnis' },
+  festinstallationen: { cue: 'page.fest', label: 'Festinstallation' },
+}[slug];
+
+const carousel = data.carousel.filter((c) => images[c.image]).map((c) => ({ image: c.image, alt: altFor(c.image) }));
+const features = data.features.filter((f) => f.html);
+const photos = data.gallery.filter((g) => g.type === 'image' && images[g.image]).map((g) => ({ image: g.image, alt: altFor(g.image), credit: g.credit || '' }));
+const videos = data.gallery.filter((g) => g.type === 'youtube');
+const index = services.indexOf(service);
+const next = services[(index + 1) % services.length];
+---
+
+<Base title={seo.title} description={seo.description} image={data.headerImage} page="service">
+  <PageHead title={data.headerTitle} cue={stage.cue} no={service.no} label={stage.label} crumbs={[{ href: '/angebot/', label: 'Angebot' }]} />
+
+  <section class="panel section" aria-label="Einleitung">
+    <div class="wrap">
+      <div class="intro">
+        <div class="lead intro__text" data-reveal set:html={data.introHtml} />
+        <div data-reveal>
+          <a class="btn" href={url(`/kontakt/?interesse=${encodeURIComponent(data.name)}#anfrage`)}>{data.requestButton} <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+    {
+      carousel.length > 0 && (
+        <div class="intro__rail" data-reveal="fade">
+          <Rail items={carousel} group="einleitung" label={`Bilder: ${data.name}`} />
+        </div>
+      )
+    }
+  </section>
+
+  {
+    features.length > 0 && (
+      <section class="panel section" aria-labelledby="features-title">
+        <div class="wrap">
+          <h2 class="h2 measure" id="features-title" data-reveal>
+            {data.featuresTitle}
+          </h2>
+          <div class="features">
+            {features.map((f, i) => {
+              const m = images[f.image];
+              return (
+                <div class:list={['split', 'feature', i % 2 === 1 && 'split--flip']}>
+                  {m && (
+                    <div data-reveal="fade">
+                      <Img image={f.image} alt={altFor(f.image)} sizes="(min-width: 900px) 46vw, 100vw" ratio={m.alpha ? undefined : '4/3'} fit={m.alpha ? 'contain' : undefined} class={m.alpha ? 'feature__cutout' : undefined} />
+                    </div>
+                  )}
+                  <div class="prose feature__text" data-reveal set:html={f.html} />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.checklist.length > 0 && (
+      <section class="panel panel--deep section section--tight" aria-labelledby="checks-title">
+        <div class="wrap">
+          <div class="overview">
+            <h2 class="h3" id="checks-title" data-reveal>
+              {data.name} im Überblick
+            </h2>
+            <ul class="checks checks--2" data-reveal>
+              {data.checklist.map((item) => (
+                <li>
+                  <Icon name="check" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (photos.length > 0 || videos.length > 0) && (
+      <section class="panel section" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <h2 class="h2" id="gallery-title" data-reveal>
+            {data.galleryTitle}
+          </h2>
+          {photos.length > 0 && (
+            <div class="impressions" data-reveal="fade">
+              <Gallery items={photos} group="eindruecke" cols={photos.length % 3 === 0 || photos.length > 4 ? 3 : 2} />
+            </div>
+          )}
+          {videos.length > 0 && (
+            <div class="videos" data-reveal="fade">
+              {videos.map((v, i) => (
+                <Embed kind="youtube" id={v.id} title={`${data.name}: Film ${videos.length > 1 ? i + 1 : ''} auf YouTube`.replace('  ', ' ')} poster={data.headerImage} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="panel panel--deep" aria-label="Weitere Leistung">
+    <a class="nextlink" href={url(next.href)}>
+      <div class="wrap nextlink__inner">
+        <span class="label">Weiter im Angebot</span>
+        <span class="h2 nextlink__title">{next.title}<Icon name="arrow" /></span>
+      </div>
+    </a>
+  </section>
+</Base>

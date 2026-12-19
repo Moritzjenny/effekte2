@@ -1,0 +1,16 @@
+---
+// Karte für einen Blogbeitrag (Bild, Datum, Titel, Kurztext).
+import Img from './Img.astro';
+import { url, formatDate } from '../lib/site.js';
+
+const { post, sizes = '(min-width: 1100px) 33vw, (min-width: 700px) 50vw, 100vw', excerpt = true, eager = false } = Astro.props;
+---
+
+<a class="card" href={url(`/blog/${post.slug}/`)}>
+  <Img image={post.cover} alt="" ratio="3/2" sizes={sizes} eager={eager} class="zoom" />
+  <div class="stack" style="--stack: 8px">
+    {post.date && <p class="card__meta"><time datetime={post.date}>{formatDate(post.date)}</time></p>}
+    <h3 class="card__title"><span>{post.title}</span></h3>
+    {excerpt && <p class="card__text">{post.excerptWithoutDate || post.excerpt}</p>}
+  </div>
+</a>

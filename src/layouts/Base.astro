@@ -1,35 +1,42 @@
 ---
 // Seitengerüst für alle Seiten: Kopfbereich, Bühne (3D, bleibt beim Seitenwechsel bestehen),
-// Navigation, Inhalt, Fusszeile.
+// Navigation, Inhalt, Abschluss und Fusszeile.
 import '../styles/global.css';
 import '../styles/components.css';
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Star from '../components/Star.astro';
-import { site, url, STAR_POINTS, STAR_VIEWBOX } from '../lib/site.js';
+import Close from '../components/Close.astro';
+import Icon from '../components/Icon.astro';
+import { site, url, imgUrl } from '../lib/site.js';
+import images from '../data/images.json';
 import monaUrl from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
-import monoUrl from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 
 const {
   title,
   description = site.description,
-  image = '/og.jpg',
+  image = 'show-poster', // Bildschlüssel für die Vorschau in sozialen Netzwerken
   page = 'page',
   type = 'website',
-  footerCta = true,
-  noindex = true,
+  close = true, // Abschluss mit Kontakt vor der Fusszeile
+  closeCue = 'outro',
+  noindex = true, // Vorschau: nicht in Suchmaschinen
 } = Astro.props;
 
 const fullTitle = title ? `${title} – effekte.ch` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(url(image), Astro.site).href;
-const starSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${STAR_VIEWBOX}'><polygon points='${STAR_POINTS}'/></svg>`;
-const starMask = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
+const pick = (key, want) => {
+  const m = images[key];
+  if (!m) return null;
+  const w = m.widths.filter((x) => x <= want).pop() ?? m.widths[0];
+  return imgUrl(key, w, m.formats.includes('webp') ? 'webp' : m.formats[0]);
+};
+const og = pick(image, 1200) ?? pick('show-poster', 1200);
+const still = pick('show-poster', 1600);
 ---
 
 <!doctype html>
-<html lang="de-CH" class="no-js" style={`--star-mask:${starMask}`}>
+<html lang="de-CH" class="no-js" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -37,7 +44,7 @@ const starMask = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#050608" />
+    <meta name="theme-color" content="#05070c" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
 
@@ -47,32 +54,25 @@ const starMask = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    {og && <meta property="og:image" content={new URL(og, Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <link rel="manifest" href={url('/site.webmanifest')} />
-
     <link rel="preload" href={monaUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin />
 
     <script is:inline>
-      // Läuft vor dem ersten Bild: merkt sich, dass JavaScript da ist, und zeigt beim allerersten Laden die Ladeanzeige.
+      // Läuft vor dem ersten Bild: merkt sich, dass JavaScript da ist.
       (function () {
         var h = document.documentElement;
         h.classList.remove('no-js');
         h.classList.add('js');
-        if (!window.__effekteBooted) {
-          window.__effekteBooted = true;
-          h.classList.add('is-loading');
-          // Sicherheitsnetz: Falls das Hauptskript nicht lädt, wird trotzdem alles sichtbar.
-          setTimeout(function () {
-            document.documentElement.classList.add('is-ready');
-            document.documentElement.classList.remove('is-loading');
-          }, 6000);
-        }
+        // Sicherheitsnetz: Lädt das Hauptskript nicht, wird nach kurzer Zeit trotzdem alles sichtbar.
+        setTimeout(function () {
+          if (!window.__effekteReady) document.documentElement.classList.add('reveal-all');
+        }, 3500);
       })();
     </script>
     <ClientRouter fallback="swap" />
@@ -84,32 +84,30 @@ const starMask = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
 
     <div class="stage" id="stage" transition:persist="stage" aria-hidden="true">
       <canvas class="stage__canvas" id="stage-canvas"></canvas>
-      <div class="stage__vignette"></div>
-    </div>
-
-    <div class="loader" id="loader" transition:persist="loader" aria-hidden="true">
-      <div class="loader__inner">
-        <Star class="loader__star" />
-        <p class="mono loader__text"><span data-loader-label>Licht aus</span><span class="num" data-loader-pct>000</span></p>
-        <div class="loader__bar"><i data-loader-bar></i></div>
+      <div class="stage__still">
+        {still && <img data-src={still} alt="" decoding="async" />}
+        <noscript>{still && <img src={still} alt="" />}</noscript>
       </div>
     </div>
 
     <Nav />
 
-    <div id="page" class="page">
+    <div id="page" class="page" style="view-transition-name: page">
       <main id="inhalt" tabindex="-1">
         <slot />
+        {close && <Close cue={closeCue} />}
       </main>
-      <Footer cta={footerCta} />
+      <Footer />
     </div>
 
-    <div class="hud" id="hud" transition:persist="hud" aria-hidden="true">
-      <p class="mono hud__cue"><span class="hud__dot"></span>Cue <span class="num" data-hud-no>00</span> <span class="hud__sep">/</span> <span data-hud-name>Blackout</span></p>
-      <p class="mono hud__hint" data-hud-hint>Klick = Fontäne</p>
+    <div class="hud" id="hud" transition:persist="hud">
+      <p class="cue hud__cue" aria-hidden="true"><span>Cue <b data-hud-no>01</b> · <span data-hud-name>Auftakt</span></span></p>
+      <button class="hud__pause" type="button" data-stage-pause aria-pressed="false">
+        <i data-when="playing"><Icon name="pause" /></i>
+        <i data-when="paused"><Icon name="play" /></i>
+        <span data-pause-label>Animation pausieren</span>
+      </button>
     </div>
-    <div class="progress" id="progress" transition:persist="progress" aria-hidden="true"><i></i></div>
-    <div class="cursor" id="cursor" transition:persist="cursor" aria-hidden="true"><i></i><span class="mono" data-cursor-label></span></div>
 
     <script>
       import '../scripts/app.js';

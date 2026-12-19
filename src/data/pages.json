@@ -1,0 +1,235 @@
+{
+  "blog": {
+    "seoTitle": "Blog",
+    "seoDescription": "Einblicke in Projekte, Events und Neuigkeiten von effekte.ch.",
+    "headerTitle": "Blog",
+    "headerImage": "header-blog",
+    "intro": "Im Effekte.ch Blog finden Sie spannende Artikel, inspirierende Ideen und wertvolle Tipps aus der faszinierenden Welt der Veranstaltungstechnik und Erlebnisgestaltung. Wir teilen gerne unsere Expertise und Leidenschaft mit Ihnen. Viel Spass beim Lesen!",
+    "listHeading": "Blog Einträge",
+    "readMore": null,
+    "back": "Alle Beiträge",
+    "empty": null,
+    "cardImageAlt": "blogEntry"
+  },
+  "post": {
+    "seoTitlePattern": "{title} – effekte.ch",
+    "headerTitle": null,
+    "headerImageFallback": "header-blog",
+    "back": "Alle Beiträge",
+    "backHref": "/blog",
+    "notFound": "Dieser Beitrag wurde nicht gefunden.",
+    "social": [
+      {
+        "network": "instagram",
+        "href": "https://www.instagram.com/effekte.ch/",
+        "image": "insta",
+        "alt": "instagram"
+      },
+      {
+        "network": "facebook",
+        "href": "https://www.facebook.com/profile.php?id=100064007169574",
+        "image": "fb",
+        "alt": "instagram"
+      }
+    ],
+    "galleryZoomLabel": "Bild {n} vergrössern",
+    "lightbox": {
+      "close": "Schliessen",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "imageAlt": "Bild {n} von {total}",
+      "counter": "{n} / {total}"
+    },
+    "ogType": "article",
+    "structuredData": {
+      "type": "BlogPosting",
+      "authorType": "Organization",
+      "authorName": "effekte.ch AG"
+    }
+  },
+  "jobs": {
+    "seoTitle": "Jobs",
+    "seoDescription": "Offene Stellen bei effekte.ch: Arbeiten, wo Bühnen, Licht und Ton entstehen.",
+    "headerTitle": "Jobs",
+    "headerImage": "header-team1",
+    "intro": "Licht, Ton, Wasser und Projektion: Bei effekte.ch entstehen Erlebnisse, die in Erinnerung bleiben. Dafür suchen wir Menschen, die mit anpacken, mitdenken und Freude an Technik haben.",
+    "listHeading": {
+      "one": "Offene Stelle",
+      "many": "Offene Stellen"
+    },
+    "empty": "Zurzeit ist keine Stelle ausgeschrieben",
+    "emptyText": "Das kann sich schnell ändern. Initiativbewerbungen sind jederzeit willkommen.",
+    "cardMore": "Mehr erfahren",
+    "initiative": {
+      "heading": "Nichts Passendes dabei?",
+      "text": "Wir lernen gerne neue Leute kennen, auch Freelancer und Aushilfen für einzelne Einsätze. Ein paar Zeilen und ein Lebenslauf genügen.",
+      "buttonLabel": "info@effekte.ch",
+      "buttonIcon": "mail",
+      "subject": "Initiativbewerbung",
+      "href": "mailto:info@effekte.ch?subject=Initiativbewerbung"
+    },
+    "applyLabel": "Jetzt bewerben",
+    "applySubject": "Bewerbung: {title}",
+    "applyHref": "mailto:{email}?subject={subject}",
+    "applyEmail": "info@effekte.ch",
+    "phone": "+41 43 455 00 11"
+  },
+  "job": {
+    "seoTitlePattern": "{title} – Jobs – effekte.ch",
+    "seoDescriptionPattern": "{employment} · {workload} · {location}. {summary}",
+    "seoDescriptionSummaryFallback": "content",
+    "headerTitle": null,
+    "headerImage": "header-team1",
+    "back": "Alle Stellen",
+    "backHref": "/jobs",
+    "facts": [
+      {
+        "field": "workload",
+        "label": "Pensum",
+        "icon": "schedule"
+      },
+      {
+        "field": "location",
+        "label": "Arbeitsort",
+        "icon": "place"
+      },
+      {
+        "field": "startDate",
+        "label": "Eintritt",
+        "icon": "event"
+      }
+    ],
+    "apply": {
+      "heading": "Interessiert?",
+      "text": "Wir freuen uns auf die Bewerbung mit Lebenslauf per E-Mail an {email}. Fragen beantworten wir gerne auch am Telefon: {phone}.",
+      "buttonLabel": "Jetzt bewerben",
+      "buttonIcon": "send",
+      "subject": "Bewerbung: {title}",
+      "href": "mailto:{email}?subject={subject}",
+      "email": "info@effekte.ch",
+      "phone": "+41 43 455 00 11"
+    },
+    "notFound": {
+      "heading": "Diese Stelle ist nicht mehr ausgeschrieben",
+      "text": "Unter «Alle Stellen» stehen die aktuellen Angebote."
+    },
+    "loadError": "Die Stelle konnte nicht geladen werden. Bitte später nochmals versuchen.",
+    "structuredData": {
+      "type": "JobPosting",
+      "hiringOrganizationType": "Organization",
+      "hiringOrganization": "effekte.ch AG",
+      "defaultLocality": "Schlieren",
+      "country": "CH",
+      "directApply": false,
+      "employmentTypes": {
+        "festanstellung": "FULL_TIME",
+        "teilzeit": "PART_TIME",
+        "praktikum": "INTERN",
+        "freelance": "CONTRACTOR",
+        "aushilfe": "TEMPORARY"
+      }
+    },
+    "fields": [
+      {
+        "name": "slug",
+        "type": "string",
+        "comment": null,
+        "shownOn": []
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "comment": null,
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "employment",
+        "type": "string",
+        "comment": "z.B. Festanstellung, Lehrstelle, Freelance",
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "workload",
+        "type": "string",
+        "comment": "Pensum, z.B. \"80–100 %\"",
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "comment": null,
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "startDate",
+        "type": "string",
+        "comment": "Eintritt als Text, z.B. \"per sofort\"",
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "comment": null,
+        "shownOn": [
+          "card",
+          "page"
+        ]
+      },
+      {
+        "name": "publishedAt",
+        "type": "string | null",
+        "comment": "In der Zukunft = geplant: erscheint an diesem Tag von selbst",
+        "shownOn": []
+      },
+      {
+        "name": "expiresAt",
+        "type": "string | null",
+        "comment": "Ab diesem Zeitpunkt verschwindet die Stelle von selbst, null = bleibt",
+        "shownOn": []
+      },
+      {
+        "name": "content",
+        "type": "string",
+        "comment": null,
+        "shownOn": [
+          "page"
+        ]
+      },
+      {
+        "name": "applyEmail",
+        "type": "string",
+        "comment": "Leer = allgemeine Adresse der Firma",
+        "shownOn": [
+          "page"
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "seoTitle": "Seite nicht gefunden",
+    "code": "404",
+    "text": "Hier befindet sich keine Seite ...",
+    "buttonLabel": "Zurück",
+    "buttonHref": "/",
+    "post": "Dieser Beitrag wurde nicht gefunden.",
+    "job": {
+      "heading": "Diese Stelle ist nicht mehr ausgeschrieben",
+      "text": "Unter «Alle Stellen» stehen die aktuellen Angebote."
+    }
+  }
+}

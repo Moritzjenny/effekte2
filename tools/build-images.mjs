@@ -17,6 +17,8 @@
 // Quellen (nur lesend). Jede Zeile der Konfiguration ist { key, src, kind } mit
 //   src  "portal:<pfad>"  Ordner ../effekte-portal  (Umgebungsvariable SRC_PORTAL)
 //        "old:<pfad>"     Ordner ../effektech       (Umgebungsvariable SRC_OLD)
+//        "live:<pfad>"    Bilder, die nur auf der bisherigen Website liegen (Blog-Uploads);
+//                         Ordner tools/.cache/live (Umgebungsvariable SRC_LIVE), nicht im Repository
 //        "local:<pfad>"   dieser Ordner (effekte2)
 //   kind "photo"   Foto oder Illustration ohne Durchsicht
 //        "cutout"  Freisteller mit echter Durchsicht (Teamporträts, 3D-Illustrationen)
@@ -62,6 +64,7 @@ const fromEnv = (name, fallback) => (process.env[name] ? path.resolve(process.cw
 const ROOTS = {
   portal: fromEnv('SRC_PORTAL', '../effekte-portal'),
   old: fromEnv('SRC_OLD', '../effektech'),
+  live: fromEnv('SRC_LIVE', 'tools/.cache/live'),
   local: ROOT,
 };
 
@@ -477,7 +480,7 @@ async function main() {
     if (seen.has(entry.key)) throw new Error(`${where}: doppelt`);
     seen.add(entry.key);
     if (!KINDS.includes(entry.kind)) throw new Error(`${where}: kind muss photo, cutout oder logo sein`);
-    if (typeof entry.src !== 'string' || !/^(portal|old|local):.+/.test(entry.src)) throw new Error(`${where}: src muss mit portal:, old: oder local: beginnen`);
+    if (typeof entry.src !== 'string' || !/^(portal|old|live|local):.+/.test(entry.src)) throw new Error(`${where}: src muss mit portal:, old:, live: oder local: beginnen`);
   }
   for (const key of FORCE_KEYS) if (!seen.has(key)) throw new Error(`--force: Schlüssel ${key} gibt es nicht`);
 

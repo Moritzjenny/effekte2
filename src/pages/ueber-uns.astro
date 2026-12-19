@@ -1,0 +1,94 @@
+---
+// Über uns: Geschichte der Firma, der Künstler dahinter (ArtUrs), Wege zu Team und Blog.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import content from '../data/site.json';
+import team from '../data/team.json';
+import images from '../data/images.json';
+import { url } from '../lib/site.js';
+import { altFor } from '../lib/alt.js';
+
+const a = content.about;
+const urs = team[0];
+const closing = a.other.find((o) => /paragraph/.test(o.what));
+const routes = { '/team': '/team/', '/blog': '/blog/' };
+---
+
+<Base title={content.seo['ueber-uns'].title} description={content.seo['ueber-uns'].description} image={a.headerImage} page="about">
+  <PageHead title={a.headerTitle} cue="page.about" label="Über uns" sub />
+
+  <section class="panel section" aria-label="Geschichte">
+    <div class="wrap">
+      <div class="lead measure" data-reveal set:html={a.html} />
+    </div>
+  </section>
+
+  <!-- Der Künstler und die Techniker: Urs Habegger und seine Kunst (ArtUrs) -->
+  <section class="panel panel--deep section" aria-labelledby="artist-title">
+    <div class="wrap">
+      <div class="people__grid">
+        <figure class="people__portrait" data-reveal="fade">
+          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" sizes="(min-width: 900px) 420px, 80vw" />
+          <figcaption>
+            <b>{urs.name}</b>
+            <span>{urs.role.replace(' | ', ', ')}</span>
+          </figcaption>
+        </figure>
+        <div>
+          <h2 class="h2" id="artist-title" data-reveal>Der Künstler und die Techniker</h2>
+          <blockquote class="artist" data-reveal>
+            <p class="people__quote">Kunst braucht Technik: Gemeinsam machen ArtUrs und effekte.ch aus Ideen spektakuläre Shows.</p>
+            <p>
+              Urs Habegger ist Herz und Hirn hinter ArtUrs. Schon als Kind tüftelte er mit Lampen, Kabeln und Motoren. Heute verbindet er Licht, Musik und Wasser zu Inszenierungen, die Menschen zum Staunen bringen – mit
+              Kreativität, Technik und viel Gefühl.
+            </p>
+            <footer class="people__source">Aus dem Auftritt von ArtUrs, der Kunst von Urs Habegger</footer>
+          </blockquote>
+          <div class="people__links" data-reveal>
+            <a class="link" href="https://www.arturs.ch" rel="noopener noreferrer" target="_blank"><span>ArtUrs besuchen: arturs.ch</span><Icon name="arrow-up-right" /></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    images[a.band.image] && (
+      <section class="panel" aria-labelledby="band-title">
+        <figure class="band">
+          <Img image={a.band.image} alt={altFor(a.band.image)} sizes="100vw" ratio="21/9" class="band__img" />
+          <figcaption class="band__title">
+            <div class="wrap">
+              <h2 class="h2" id="band-title" data-reveal>
+                {a.band.title}
+              </h2>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+    )
+  }
+
+  <section class="panel section" aria-label="Team und Blog">
+    <div class="wrap">
+      <div class="cards" data-reveal-group>
+        {
+          a.tiles.map((t) => (
+            <a class="card" href={url(routes[t.route] || t.route)} data-reveal>
+              {images[t.image] && <Img image={t.image} alt="" ratio="3/2" sizes="(min-width: 700px) 50vw, 100vw" class="zoom" />}
+              <div class="stack" style="--stack: 8px">
+                <h2 class="card__title">
+                  <span>{t.title}</span>
+                </h2>
+                <p class="card__text">{t.text}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      {closing && <p class="lead measure" style="margin-top: clamp(56px, 8vw, 112px)" data-reveal>{closing.text}</p>}
+    </div>
+  </section>
+</Base>

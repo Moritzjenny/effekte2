@@ -1,0 +1,71 @@
+---
+// Ablauf: von der Planung bis zum Abbau, dazu Miete, Verkauf und Wartung.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import content from '../../data/site.json';
+import images from '../../data/images.json';
+import { plain } from '../../lib/site.js';
+import { altFor } from '../../lib/alt.js';
+
+const a = content.ablauf;
+const picture = a.sections.find((s) => s.image && images[s.image]);
+const titled = a.sections.filter((s) => s.title && s.html);
+const process = titled.slice(0, 5);
+const extra = titled.slice(5);
+const bridge = a.sections.find((s) => !s.title && s.html);
+const clean = (t) => String(t || '').replace(/:\s*$/, '');
+---
+
+<Base title={content.seo.ablauf.title} description={content.seo.ablauf.description} image={a.headerImage} page="ablauf">
+  <PageHead title={a.headerTitle} cue="page.angebot" label="Ablauf" crumbs={[{ href: '/angebot/', label: 'Angebot' }]} sub />
+
+  <section class="panel section" aria-label="Ablauf">
+    <div class="wrap">
+      <div class="twocol">
+        <div class="twocol__side">
+          <div class="lead" data-reveal set:html={a.introHtml} />
+          {
+            picture && (
+              <figure style="margin-top: var(--s8)" data-reveal="fade">
+                <Img image={picture.image} alt={altFor(picture.image)} sizes="(min-width: 900px) 34vw, 100vw" />
+              </figure>
+            )
+          }
+        </div>
+        <ol class="steps" data-reveal-group>
+          {
+            process.map((s) => (
+              <li data-reveal>
+                <div>
+                  <h2 class="steps__title">{clean(s.title)}</h2>
+                  <p class="steps__text">{plain(s.html)}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  {
+    extra.length > 0 && (
+      <section class="panel panel--deep section" aria-label="Zusätzliche Services">
+        <div class="wrap">
+          <div class="twocol">
+            <div class="lead twocol__side" data-reveal set:html={bridge ? bridge.html : `<p>${content.angebot.extraTitle}</p>`} />
+            <div class="pairs" data-reveal>
+              {extra.map((s) => (
+                <div>
+                  <h2 class="steps__title">{clean(s.title)}</h2>
+                  <p class="steps__text">{plain(s.html)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
