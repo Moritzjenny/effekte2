@@ -5,7 +5,7 @@ import video from '../data/video.json';
 import images from '../data/images.json';
 import { url, imgUrl } from '../lib/site.js';
 
-const { name = 'show', label = 'Film: Wassershow bei Nacht, aus der Luft gefilmt' } = Astro.props;
+const { name = 'show', label = 'Film: Wassershow am Ländiweg in Olten. Leuchtende Wasserbögen entlang der Aare, bei Nacht aus der Luft gefilmt' } = Astro.props;
 const v = video[name];
 const pm = v && images[v.poster];
 const poster = pm ? imgUrl(v.poster, pm.widths.filter((w) => w <= 1600).pop() ?? pm.widths[0], 'webp') : undefined;

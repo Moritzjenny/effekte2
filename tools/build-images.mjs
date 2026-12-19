@@ -100,7 +100,7 @@ const OPAQUE_FROM = 250;
 const PLACEHOLDER_MAX_LIGHTNESS = 0.35;
 
 // Icons aus public/favicon.svg.
-const ICON_BACKGROUND = '#050608';
+const ICON_BACKGROUND = '#05070c';
 const BASE_PATH = `/${(process.env.BASE_PATH || '/effekte2').replace(/^\/+|\/+$/g, '')}/`.replace(/^\/\/$/, '/');
 const ICONS = [
   { file: 'favicon-32.png', size: 32, opaque: false },

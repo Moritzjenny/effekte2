@@ -2,7 +2,6 @@
 // Startseite: Die Bühne spielt beim Scrollen eine Show in sechs Cues (Auftakt, Wasser, Technik,
 // Erlebnis, Festinstallation, Finale). Danach folgen ruhige, deckende Abschnitte mit echten
 // Bildern, Blog, Ablauf und den Menschen dahinter.
-import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
@@ -153,7 +152,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
       <div class="scene__copy scene__copy--band">
         <h1 class="poster" id="hero-title" data-reveal="lines">Because it’s your show.</h1>
         <div class="hero__row">
-          <p class="lead" data-reveal>Erlebnistechnik für Ihren Event: Wassereffekte, Veranstaltungstechnik und Festinstallationen aus Schlieren bei Zürich.</p>
+          <p class="lead" data-reveal>Erlebnistechnik für Ihren Event: Wasser, Licht und Ton aus Schlieren bei Zürich.</p>
           <div class="cluster" data-reveal style="--i:1">
             <a class="btn" href={url('/kontakt/#anfrage')}>Anfrage stellen <Icon name="arrow" /></a>
             <a class="link" href="#show" data-scroll-to><span>Zur Show</span><Icon name="arrow-down" /></a>
@@ -223,7 +222,10 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
     <div class="wrap">
       <div class="sec-head">
         <h2 class="h2" id="real-title" data-reveal>Und so sieht es in echt aus</h2>
-        <p data-reveal>Oben läuft ein Modell. Hier ist die Wassershow «Dancing Fountains» bei Nacht, aus der Luft gefilmt.</p>
+        <p data-reveal>
+          Oben läuft ein Modell. Der Film zeigt unsere Wassershow zur Eröffnung des Ländiwegs in Olten, bei Nacht aus der Luft gefilmt.
+          <a class="link" href={url('/blog/laendiweg/')}><span>Zum Beitrag</span><Icon name="arrow" /></a>
+        </p>
       </div>
       <div class="real__film" data-reveal="fade">
         <Film />
@@ -293,7 +295,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
     <div class="wrap">
       <div class="people__grid">
         <figure class="people__portrait" data-reveal="fade">
-          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" sizes="(min-width: 900px) 420px, 80vw" />
+          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" ratio="4/5" sizes="(min-width: 900px) 420px, 80vw" />
           <figcaption>
             <b>{urs.name}</b>
             <span>{urs.role.replace(' | ', ', ')}</span>
@@ -315,7 +317,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
         {
           others.map((m) => (
             <li data-reveal>
-              <Img image={m.image} alt="" fit="contain" sizes="(min-width: 700px) 15vw, 30vw" maxWidth={800} />
+              <Img image={m.image} alt="" fit="contain" ratio="4/5" sizes="(min-width: 700px) 15vw, 30vw" maxWidth={800} />
               <p>{m.name}</p>
             </li>
           ))

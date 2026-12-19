@@ -146,11 +146,6 @@
     "kind": "photo"
   },
   {
-    "key": "example",
-    "src": "portal:frontend/public/example.jpg",
-    "kind": "photo"
-  },
-  {
     "key": "faebs",
     "src": "old:backend/static/faebs.png",
     "kind": "cutout"
@@ -246,11 +241,6 @@
     "kind": "photo"
   },
   {
-    "key": "header-team1",
-    "src": "old:backend/static/header_team1.png",
-    "kind": "photo"
-  },
-  {
     "key": "header-veranstaltungstechnik",
     "src": "old:backend/static/header_veranstaltungstechnik.png",
     "kind": "photo"
@@ -258,11 +248,6 @@
   {
     "key": "header-wassereffekte",
     "src": "old:backend/static/header_wassereffekte.png",
-    "kind": "photo"
-  },
-  {
-    "key": "header2",
-    "src": "portal:frontend/public/header2.JPG",
     "kind": "photo"
   },
   {
@@ -391,11 +376,6 @@
     "kind": "cutout"
   },
   {
-    "key": "mail",
-    "src": "old:backend/static/mail.jpg",
-    "kind": "photo"
-  },
-  {
     "key": "main-arrow2",
     "src": "portal:frontend/public/main_arrow2.png",
     "kind": "cutout"
@@ -414,12 +394,6 @@
     "key": "musikveranstaltung",
     "src": "old:backend/static/img/musikVeranstaltung.d0968f50.jpg",
     "kind": "photo"
-  },
-  {
-    "key": "og-default",
-    "src": "portal:frontend/public/og-default.jpg",
-    "kind": "photo",
-    "jpg": true
   },
   {
     "key": "portfolio",
@@ -581,20 +555,9 @@
     "kind": "cutout"
   },
   {
-    "key": "stage",
-    "src": "old:backend/static/stage.png",
-    "kind": "cutout",
-    "referenced": false
-  },
-  {
     "key": "stage-lights",
     "src": "old:backend/static/stage_lights.png",
     "kind": "cutout"
-  },
-  {
-    "key": "team",
-    "src": "portal:frontend/src/assets/team.jpg",
-    "kind": "photo"
   },
   {
     "key": "tivoli",
@@ -807,11 +770,6 @@
     "kind": "photo"
   },
   {
-    "key": "veranstaltungstechnikthumb1-2",
-    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
-    "kind": "photo"
-  },
-  {
     "key": "walkstage",
     "src": "old:backend/static/walkstage.jpeg",
     "kind": "photo"
@@ -823,11 +781,6 @@
   },
   {
     "key": "wassereffektethumb1",
-    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
-    "kind": "photo"
-  },
-  {
-    "key": "wassereffektethumb1-2",
     "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
     "kind": "photo"
   },

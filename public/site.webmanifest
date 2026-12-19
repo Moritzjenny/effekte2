@@ -3,8 +3,8 @@
   "short_name": "effekte.ch",
   "start_url": "/effekte2/",
   "display": "browser",
-  "background_color": "#050608",
-  "theme_color": "#050608",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
   "icons": [
     {
       "src": "/effekte2/icon-192.png",

@@ -114,9 +114,10 @@ export function bind(app) {
   const hud = document.getElementById('hud');
   const hudNo = hud?.querySelector('[data-hud-no]');
   const hudName = hud?.querySelector('[data-hud-name]');
+  const hudPrefix = hud?.querySelector('[data-hud-prefix]');
   const ac = new AbortController();
   const { signal } = ac;
-  const state = { marks: [], visible: false, hudKey: '', raf: 0, disposed: false, refresh: () => {} };
+  const state = { marks: [], runs: [], lift: -1, visible: false, hudKey: '', raf: 0, disposed: false, refresh: () => {} };
   current = state;
 
   const measure = () => {
@@ -131,6 +132,13 @@ export function bind(app) {
       const m = Math.min(vh * 0.42, h * 0.46);
       return { el, cue: el.dataset.cue, no: el.dataset.cueNo || '', label: el.dataset.cueLabel || '', top, bottom, a: top + m, b: bottom - m };
     });
+    // Zusammenhängende Bühnenabschnitte (ohne Lesefläche dazwischen) als ein Stück
+    state.runs = [];
+    for (const m of state.marks) {
+      const last = state.runs[state.runs.length - 1];
+      if (last && m.top - last.bottom < 2) last.bottom = Math.max(last.bottom, m.bottom);
+      else state.runs.push({ top: m.top, bottom: m.bottom });
+    }
   };
 
   const update = () => {
@@ -187,12 +195,39 @@ export function bind(app) {
       stage?.setActive(visible && !document.hidden);
     }
     if (hud) {
-      const near = marks.some((m) => m.bottom > top + vh * 0.35 && m.top < bottom - vh * 0.35);
-      hud.classList.toggle('is-on', Boolean(near && stage));
+      // Die Anzeige gehört zur Bühne: Sie steht am unteren Bildrand, solange dort die Bühne zu sehen ist.
+      // Schiebt sich eine Lesefläche von unten herein, wandert sie mit der Unterkante der Bühne nach oben
+      // und blendet aus, sobald von der Bühne nur noch wenig zu sehen ist. So liegt sie nie über Lesetext.
+      const line = bottom - 40;
+      let on = false;
+      let lift = 0;
+      if (stage) {
+        if (state.runs.some((r) => r.top < line - 28 && r.bottom > line + 28)) {
+          on = true;
+        } else {
+          let host = null;
+          for (const r of state.runs) {
+            if (r.bottom <= line + 28 && r.bottom > top && (!host || r.bottom > host.bottom)) host = r;
+          }
+          if (host) {
+            const seen = Math.min(host.bottom, bottom) - Math.max(host.top, top);
+            if (seen >= Math.min(vh * 0.34, (host.bottom - host.top) * 0.6)) {
+              on = true;
+              lift = Math.max(0, Math.round(bottom - host.bottom));
+            }
+          }
+        }
+      }
+      hud.classList.toggle('is-on', on);
+      if (on && lift !== state.lift) {
+        state.lift = lift;
+        hud.style.setProperty('--hud-lift', `${lift}px`);
+      }
       const key = `${active.no}|${active.label}`;
       if (key !== state.hudKey) {
         state.hudKey = key;
-        if (hudNo) hudNo.textContent = active.no || '–';
+        if (hudNo) hudNo.textContent = active.no;
+        if (hudPrefix) hudPrefix.hidden = !active.no;
         if (hudName) hudName.textContent = active.label || '';
       }
     }

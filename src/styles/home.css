@@ -37,7 +37,10 @@
 }
 
 /* ---------- Auftakt ---------- */
-.hero {
+/* Kleine Bildschirme: Titel und Text unten, die Show darüber.
+   Grosse Bildschirme: wie ein Plakat. Titel quer über den Himmel, die Show in der Mitte,
+   Text und Knopf unten über dem Wasser. */
+.scene.hero {
   min-height: 100svh;
   align-items: end;
   padding-bottom: clamp(88px, 13svh, 136px);
@@ -53,27 +56,58 @@
   background: linear-gradient(
     180deg,
     rgb(var(--rgb-ink) / 0) 0,
-    rgb(var(--rgb-ink) / 0.62) 120px,
-    rgb(var(--rgb-ink) / 0.72) calc(100% - 72px),
+    rgb(var(--rgb-ink) / 0.34) 110px,
+    rgb(var(--rgb-ink) / 0.74) 46%,
+    rgb(var(--rgb-ink) / 0.8) calc(100% - 72px),
     rgb(var(--rgb-ink) / 0) 100%
   );
-  inset-block: -120px -72px;
+  inset-block: -110px -72px;
 }
 .hero__row {
+  position: relative;
   display: grid;
   gap: var(--s6);
-  margin-top: var(--s6);
+  margin-top: var(--s5);
 }
 .hero__row .lead {
-  max-width: 34rem;
+  max-width: 30rem;
 }
 @media (min-width: 900px) {
   .hero__row {
-    grid-template-columns: minmax(0, 34rem) auto;
+    grid-template-columns: minmax(0, 30rem) auto;
     justify-content: space-between;
     align-items: end;
     gap: var(--s8);
-    margin-top: var(--s8);
+  }
+}
+@media (min-width: 1024px) and (min-height: 560px) {
+  .scene.hero {
+    align-items: stretch;
+    padding-top: calc(var(--nav-h) + clamp(12px, 3.4svh, 40px));
+    padding-bottom: clamp(84px, 12svh, 124px);
+  }
+  .hero .wrap {
+    display: grid;
+  }
+  .hero .scene__copy {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .hero .scene__copy::before {
+    content: none;
+  }
+  .hero__row {
+    align-self: end;
+    margin-top: 0;
+  }
+  .hero__row::before {
+    /* weicher Schatten nur hinter Text und Knopf, die Show bleibt frei */
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: -120px calc((100% - 100vw) / 2) -150px;
+    background: linear-gradient(180deg, rgb(var(--rgb-ink) / 0) 0, rgb(var(--rgb-ink) / 0.5) 44%, rgb(var(--rgb-ink) / 0.5) 62%, rgb(var(--rgb-ink) / 0) 100%);
   }
 }
 

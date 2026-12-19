@@ -531,23 +531,6 @@
     "src": "old:backend/static/eventTechnologie/5.JPG",
     "referenced": true
   },
-  "example": {
-    "w": 582,
-    "h": 333,
-    "widths": [
-      480,
-      582
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#1f1f20",
-    "alpha": false,
-    "kind": "photo",
-    "src": "portal:frontend/public/example.jpg",
-    "referenced": true
-  },
   "faebs": {
     "w": 700,
     "h": 794,
@@ -904,24 +887,6 @@
     "src": "old:backend/static/header_team.png",
     "referenced": true
   },
-  "header-team1": {
-    "w": 1024,
-    "h": 1024,
-    "widths": [
-      480,
-      800,
-      1024
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#1c2131",
-    "alpha": false,
-    "kind": "photo",
-    "src": "old:backend/static/header_team1.png",
-    "referenced": true
-  },
   "header-veranstaltungstechnik": {
     "w": 1456,
     "h": 832,
@@ -958,23 +923,6 @@
     "alpha": false,
     "kind": "photo",
     "src": "old:backend/static/header_wassereffekte.png",
-    "referenced": true
-  },
-  "header2": {
-    "w": 800,
-    "h": 600,
-    "widths": [
-      480,
-      800
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#1d0c2c",
-    "alpha": false,
-    "kind": "photo",
-    "src": "portal:frontend/public/header2.JPG",
     "referenced": true
   },
   "kelvin": {
@@ -1400,22 +1348,6 @@
     "src": "old:backend/static/mael.png",
     "referenced": true
   },
-  "mail": {
-    "w": 214,
-    "h": 31,
-    "widths": [
-      214
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#595959",
-    "alpha": false,
-    "kind": "photo",
-    "src": "old:backend/static/mail.jpg",
-    "referenced": true
-  },
   "main-arrow2": {
     "w": 684,
     "h": 638,
@@ -1482,25 +1414,6 @@
     "kind": "photo",
     "src": "old:backend/static/img/musikVeranstaltung.d0968f50.jpg",
     "referenced": true
-  },
-  "og-default": {
-    "w": 1200,
-    "h": 630,
-    "widths": [
-      480,
-      800,
-      1200
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#555c5e",
-    "alpha": false,
-    "kind": "photo",
-    "src": "portal:frontend/public/og-default.jpg",
-    "referenced": true,
-    "jpg": 1200
   },
   "portfolio": {
     "w": 1456,
@@ -2070,23 +1983,6 @@
     "src": "old:backend/static/sound_stage.png",
     "referenced": true
   },
-  "stage": {
-    "w": 784,
-    "h": 849,
-    "widths": [
-      480,
-      784
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#59595a",
-    "alpha": true,
-    "kind": "cutout",
-    "src": "old:backend/static/stage.png",
-    "referenced": false
-  },
   "stage-lights": {
     "w": 1344,
     "h": 756,
@@ -2104,24 +2000,6 @@
     "alpha": true,
     "kind": "cutout",
     "src": "old:backend/static/stage_lights.png",
-    "referenced": true
-  },
-  "team": {
-    "w": 995,
-    "h": 1147,
-    "widths": [
-      480,
-      800,
-      995
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#424242",
-    "alpha": false,
-    "kind": "photo",
-    "src": "portal:frontend/src/assets/team.jpg",
     "referenced": true
   },
   "tivoli": {
@@ -2950,23 +2828,6 @@
     "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
     "referenced": true
   },
-  "veranstaltungstechnikthumb1-2": {
-    "w": 593,
-    "h": 827,
-    "widths": [
-      480,
-      593
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#53367c",
-    "alpha": false,
-    "kind": "photo",
-    "src": "old:backend/static/img/veranstaltungsTechnikThumb1.23554160.png",
-    "referenced": true
-  },
   "walkstage": {
     "w": 700,
     "h": 1185,
@@ -3003,24 +2864,6 @@
     "referenced": true
   },
   "wassereffektethumb1": {
-    "w": 1128,
-    "h": 1433,
-    "widths": [
-      480,
-      800,
-      1128
-    ],
-    "formats": [
-      "avif",
-      "webp"
-    ],
-    "color": "#413a34",
-    "alpha": false,
-    "kind": "photo",
-    "src": "old:backend/static/img/wasserEffekteThumb1.1fa5ae8c.png",
-    "referenced": true
-  },
-  "wassereffektethumb1-2": {
     "w": 1128,
     "h": 1433,
     "widths": [

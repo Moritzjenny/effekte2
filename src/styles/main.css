@@ -1,0 +1,4 @@
+/* effekte.ch – alle Stilregeln in fester Reihenfolge (Grundlagen, Bausteine, Startseite). */
+@import './global.css';
+@import './components.css';
+@import './home.css';

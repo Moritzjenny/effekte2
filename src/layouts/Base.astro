@@ -1,8 +1,7 @@
 ---
 // Seitengerüst für alle Seiten: Kopfbereich, Bühne (3D, bleibt beim Seitenwechsel bestehen),
 // Navigation, Inhalt, Abschluss und Fusszeile.
-import '../styles/global.css';
-import '../styles/components.css';
+import '../styles/main.css';
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -101,7 +100,7 @@ const still = pick('show-poster', 1600);
     </div>
 
     <div class="hud" id="hud" transition:persist="hud">
-      <p class="cue hud__cue" aria-hidden="true"><span>Cue <b data-hud-no>01</b> · <span data-hud-name>Auftakt</span></span></p>
+      <p class="cue hud__cue" aria-hidden="true"><span><span data-hud-prefix>Cue <b data-hud-no>01</b> · </span><span data-hud-name>Auftakt</span></span></p>
       <button class="hud__pause" type="button" data-stage-pause aria-pressed="false">
         <i data-when="playing"><Icon name="pause" /></i>
         <i data-when="paused"><Icon name="play" /></i>

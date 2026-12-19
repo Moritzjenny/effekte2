@@ -20,7 +20,7 @@ const { post } = Astro.props;
 const p = pages.post;
 const i = posts.findIndex((x) => x.slug === post.slug);
 const more = [posts[(i + 1) % posts.length], posts[(i + 2) % posts.length], posts[(i + 3) % posts.length]].filter((x, n, all) => x.slug !== post.slug && all.findIndex((y) => y.slug === x.slug) === n);
-const gallery = post.gallery.filter((key) => images[key]).map((key, n, all) => ({ image: key, alt: p.lightbox.imageAlt.replace('{n}', n + 1).replace('{total}', all.length) }));
+const gallery = post.gallery.filter((key) => images[key]).map((key, n, all) => ({ image: key, alt: `${post.title}: ${p.lightbox.imageAlt.replace('{n}', n + 1).replace('{total}', all.length)}` }));
 const head = images[post.head] ? post.head : images[post.cover] ? post.cover : null;
 const html = post.blocks.filter((b) => b.type === 'html').map((b) => postHtml(b.html));
 const description = post.seoDescription || post.excerptWithoutDate || post.excerpt;

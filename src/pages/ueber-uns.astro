@@ -30,7 +30,7 @@ const routes = { '/team': '/team/', '/blog': '/blog/' };
     <div class="wrap">
       <div class="people__grid">
         <figure class="people__portrait" data-reveal="fade">
-          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" sizes="(min-width: 900px) 420px, 80vw" />
+          <Img image={urs.image} alt={`Porträt von ${urs.name}`} fit="contain" ratio="4/5" sizes="(min-width: 900px) 420px, 80vw" />
           <figcaption>
             <b>{urs.name}</b>
             <span>{urs.role.replace(' | ', ', ')}</span>
@@ -77,7 +77,15 @@ const routes = { '/team': '/team/', '/blog': '/blog/' };
         {
           a.tiles.map((t) => (
             <a class="card" href={url(routes[t.route] || t.route)} data-reveal>
-              {images[t.image] && <Img image={t.image} alt="" ratio="3/2" sizes="(min-width: 700px) 50vw, 100vw" class="zoom" />}
+              {t.route === '/team' ? (
+                <div class="faces" aria-hidden="true">
+                  {team.slice(1, 7).map((m) => (
+                    <Img image={m.image} alt="" sizes="(min-width: 700px) 17vw, 33vw" maxWidth={640} />
+                  ))}
+                </div>
+              ) : (
+                images[t.image] && <Img image={t.image} alt="" ratio="3/2" sizes="(min-width: 700px) 50vw, 100vw" class="zoom" />
+              )}
               <div class="stack" style="--stack: 8px">
                 <h2 class="card__title">
                   <span>{t.title}</span>

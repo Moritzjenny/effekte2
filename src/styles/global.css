@@ -155,7 +155,7 @@ address {
   font-weight: 800;
   /* Nie grösser, als dass das längste Wort (--n Buchstaben) in eine Zeile passt */
   font-size: min(clamp(3.1rem, 11vw, 9.5rem), calc(min(100vw - 2 * var(--gutter), var(--max)) / (var(--n, 8) * var(--k, 0.58))));
-  line-height: 0.9;
+  line-height: 0.98; /* Platz für Ä, Ö, Ü in Grossbuchstaben */
   letter-spacing: -0.012em;
   text-transform: uppercase;
   color: var(--text);
@@ -613,8 +613,8 @@ main:focus {
 [data-reveal='lines'] .line-mask {
   display: block;
   overflow: hidden;
-  padding-block: 0.06em;
-  margin-block: -0.06em;
+  padding-block: 0.14em 0.06em;
+  margin-block: -0.14em -0.06em;
 }
 [data-reveal='lines'] .line {
   display: block;

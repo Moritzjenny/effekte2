@@ -15,7 +15,7 @@ const pm = poster && images[poster];
 const pw = pm ? (pm.widths.find((w) => w >= 800) ?? pm.widths[pm.widths.length - 1]) : 0;
 ---
 
-<div class="embed" data-embed data-src={frame} data-title={title}>
+<div class:list={['embed', kind === 'map' && 'embed--map']} data-embed data-src={frame} data-title={title}>
   <button class="embed__cover" type="button" data-embed-load>
     {pm && <img src={imgUrl(poster, pw, 'webp')} alt="" loading="lazy" decoding="async" />}
     <span class="embed__play"><Icon name={kind === 'youtube' ? 'play' : 'pin'} /></span>
