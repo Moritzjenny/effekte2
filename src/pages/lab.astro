@@ -1,0 +1,151 @@
+---
+// Bühnen-Labor: die 3D-Bühne allein, zum Ausprobieren und Prüfen aller Bilder (Cues).
+// Adresse: /lab/?cue=hero&t=12&q=high   (cue = Bild, t = Sekunden vorspulen, q = Qualitätsstufe)
+// Mit &b=wasser&mix=0.5 wird zwischen zwei Bildern überblendet, mit &still=1 steht das Bild.
+import '../styles/global.css';
+import { url } from '../lib/site.js';
+---
+
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Bühnen-Labor – effekte.ch</title>
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <canvas id="lab-canvas"></canvas>
+    <div class="lab" id="lab-panel">
+      <p class="mono"><a href={url('/')}>← effekte.ch</a> · Bühnen-Labor</p>
+      <div class="lab__cues" id="lab-cues"></div>
+      <p class="mono lab__info" id="lab-info">lädt …</p>
+    </div>
+
+    <style is:global>
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+      #lab-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .lab {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        z-index: 2;
+        max-width: min(92vw, 560px);
+        display: grid;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(5, 6, 8, 0.6);
+        backdrop-filter: blur(10px);
+        font-size: 12px;
+      }
+      .lab.is-hidden {
+        display: none;
+      }
+      .lab__cues {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .lab__cues button {
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: none;
+        color: var(--paper);
+        font: 11px var(--font-mono);
+      }
+      .lab__cues button[aria-pressed='true'] {
+        background: var(--gold);
+        color: var(--ink);
+        border-color: var(--gold);
+      }
+      .lab__info {
+        color: var(--fog);
+      }
+    </style>
+
+    <script>
+      import { createStage } from '../stage/index.js';
+      import { cueNames } from '../stage/cues.js';
+
+      const q = new URLSearchParams(location.search);
+      const canvas = document.getElementById('lab-canvas');
+      const info = document.getElementById('lab-info');
+      const panel = document.getElementById('lab-panel');
+      const list = document.getElementById('lab-cues');
+      const still = q.has('still');
+      if (q.has('bare')) panel.classList.add('is-hidden');
+
+      const stage = await createStage(canvas, {
+        quality: q.get('q') || undefined,
+        motion: !q.has('static'),
+        debug: true,
+      });
+      window.__stage = stage;
+
+      if (!stage) {
+        info.textContent = 'WebGL 2 ist in diesem Browser nicht verfügbar.';
+        window.__ready = true;
+      } else {
+        let cue = q.get('cue') || 'hero';
+        const apply = (name) => {
+          cue = name;
+          const b = q.get('b');
+          stage.setCue(name, b || name, b ? parseFloat(q.get('mix') || '0.5') : 0, parseFloat(q.get('local') || '0.5'));
+          list.querySelectorAll('button').forEach((el) => el.setAttribute('aria-pressed', String(el.textContent === name)));
+        };
+        cueNames.forEach((name) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = name;
+          btn.addEventListener('click', () => apply(name));
+          list.append(btn);
+        });
+        apply(cue);
+
+        window.addEventListener('pointermove', (ev) => {
+          stage.setPointer((ev.clientX / innerWidth) * 2 - 1, -((ev.clientY / innerHeight) * 2 - 1));
+        });
+        canvas.addEventListener('pointerdown', (ev) => {
+          stage.burst((ev.clientX / innerWidth) * 2 - 1, -((ev.clientY / innerHeight) * 2 - 1));
+        });
+
+        if (still) {
+          // Standbild für Prüfungen: Zustand sofort übernehmen, Zeit vorspulen, ein Bild zeichnen.
+          stage.setActive(false);
+          stage.settle(parseFloat(q.get('t') || '12'));
+          if (q.has('px')) stage.setPointer(parseFloat(q.get('px')), parseFloat(q.get('py') || '0'));
+          if (q.has('burst')) {
+            stage.burst(parseFloat(q.get('burst')), -0.4);
+            stage.settle(1.1);
+          }
+          stage.renderOnce();
+          stage.renderOnce();
+          info.textContent = JSON.stringify(stage.info);
+          window.__ready = true;
+        } else {
+          if (q.has('t')) stage.settle(parseFloat(q.get('t')));
+          setInterval(() => {
+            const i = stage.info;
+            info.textContent = `${cue} · ${i.tier} · ${i.size.join('×')} · ${i.fps} fps · ${i.calls} Aufrufe · ${i.renderer}`;
+          }, 500);
+          window.__ready = true;
+        }
+      }
+    </script>
+  </body>
+</html>

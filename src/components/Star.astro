@@ -1,0 +1,20 @@
+---
+// Der Stern aus dem Logo, einzeln (z. B. als Markenzeichen, Ladeanzeige, Aufzählungszeichen).
+import { STAR_POINTS, STAR_VIEWBOX } from '../lib/site.js';
+
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['star', cls]} viewBox={STAR_VIEWBOX} aria-hidden="true" focusable="false">
+  <polygon points={STAR_POINTS} fill="currentColor"></polygon>
+</svg>
+
+<style is:global>
+  .star {
+    display: inline-block;
+    width: 0.72em;
+    height: 1em;
+    color: var(--gold);
+    flex: none;
+  }
+</style>

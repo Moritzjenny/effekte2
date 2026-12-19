@@ -1,0 +1,970 @@
+{
+  "seo": {
+    "home": {
+      "title": "effekte.ch – Erlebnistechnik für Ihren Event",
+      "description": "Erlebnistechnik für Ihren Event: Wassereffekte, Veranstaltungstechnik, Licht, Ton und Festinstallationen. effekte.ch AG, Schlieren bei Zürich."
+    },
+    "angebot": {
+      "title": "Angebot",
+      "description": "Unser Angebot: Erlebnistechnik, Wassereffekte, Veranstaltungstechnik und Festinstallationen aus einer Hand, von der Idee bis zum Abbau."
+    },
+    "wassereffekte": {
+      "title": "Wassereffekte",
+      "description": "Wasserspiele, Wasserwände und Fontänen für Events und Installationen: Wassereffekte von effekte.ch."
+    },
+    "veranstaltungstechnik": {
+      "title": "Veranstaltungstechnik",
+      "description": "Licht, Ton, Video und Bühne für Firmenanlässe, Konzerte und Feste: Veranstaltungstechnik von effekte.ch."
+    },
+    "erlebnistechnik": {
+      "title": "Erlebnistechnik",
+      "description": "Erlebnistechnik von effekte.ch: Inszenierungen mit Licht, Ton, Projektion und Spezialeffekten, die Ihren Event unvergesslich machen."
+    },
+    "festinstallationen": {
+      "title": "Festinstallationen",
+      "description": "Fest installierte Licht-, Ton- und Medientechnik sowie Fassadenbeleuchtungen, geplant und gebaut von effekte.ch."
+    },
+    "ablauf": {
+      "title": "Weitere Dienstleistungen",
+      "description": "Planung, Beratung, Vermietung und weitere Dienstleistungen rund um Ihren Event von effekte.ch."
+    },
+    "ueber-uns": {
+      "title": "Über uns",
+      "description": "Wer hinter effekte.ch steht: ein eingespieltes Team für Eventtechnik und Erlebnistechnik aus Schlieren bei Zürich."
+    },
+    "team": {
+      "title": "Unser Team",
+      "description": "Das Team von effekte.ch: die Menschen, die Ihre Veranstaltung planen, aufbauen und zum Leuchten bringen."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Einblicke in Projekte, Events und Neuigkeiten von effekte.ch."
+    },
+    "jobs": {
+      "title": "Jobs",
+      "description": "Offene Stellen bei effekte.ch: Arbeiten, wo Bühnen, Licht und Ton entstehen."
+    },
+    "kontakt": {
+      "title": "Kontakt",
+      "description": "Kontakt zu effekte.ch: Anfrage senden, anrufen oder vorbeikommen. Wir beraten Sie gern zu Ihrem Event."
+    },
+    "impressum": {
+      "title": "AGB und Datenschutz",
+      "description": "Allgemeine Geschäftsbedingungen, Impressum und Hinweise zum Datenschutz von effekte.ch."
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Eine Auswahl vergangener Projekte von effekte.ch."
+    }
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "route": "/"
+    },
+    {
+      "label": "Angebot",
+      "route": "/service"
+    },
+    {
+      "label": "Über Uns",
+      "route": "/aboutUs"
+    },
+    {
+      "label": "Unser Team",
+      "route": "/team"
+    },
+    {
+      "label": "Jobs",
+      "route": "/jobs"
+    },
+    {
+      "label": "Blog",
+      "route": "/blog"
+    },
+    {
+      "label": "Kontakt",
+      "route": "/contact"
+    },
+    {
+      "label": "Anfragen",
+      "route": null
+    }
+  ],
+  "home": {
+    "heroComment": "Erlebnistechnik für Ihren Event!",
+    "heroVideo": "header.mp4",
+    "heroImageMobile": "header2",
+    "tiles": [
+      {
+        "service": "erlebnistechnik",
+        "title": "Erlebnistechnik",
+        "image": "erlebnistechnikthumb1"
+      },
+      {
+        "service": "wassereffekte",
+        "title": "Wassereffekte",
+        "image": "wassereffektethumb1"
+      },
+      {
+        "service": "veranstaltungstechnik",
+        "title": "Veranstaltungstechnik",
+        "image": "veranstaltungstechnikthumb1"
+      },
+      {
+        "service": "festinstallationen",
+        "title": "Festinstallationen",
+        "image": "festinstallationthumb"
+      }
+    ],
+    "welcomeTitle": "Erlebnistechnik für Ihren Event!",
+    "welcomeHtml": "<p>Willkommen in der faszinierenden Welt der Erlebnistechnik! Wir bieten massgeschneiderte Lösungen für unvergessliche Events, von atemberaubenden Wasserspielen bis hin zu professioneller Lichttechnik und Sound. Kontaktieren Sie uns noch heute, um gemeinsam eine unvergleichliche Veranstaltung mit den besten Resultaten, optimalen Abläufen und kreativen Lösungen zu gestalten. Wir freuen uns darauf, von Ihnen zu hören!</p>",
+    "welcomeImages": [
+      {
+        "image": "example",
+        "alt": "welcome"
+      }
+    ],
+    "welcomeButton": "Anfragen",
+    "clientsTitle": null,
+    "other": []
+  },
+  "angebot": {
+    "headerTitle": "Ihre Event-Ideen werden bei uns Wirklichkeit!",
+    "headerImage": "header-service",
+    "title": null,
+    "introHtml": "<p>Unser vielfältiges Angebot umfasst eine breite Palette an technischen Lösungen, um Ihre Veranstaltung zu einem unvergesslichen Erlebnis zu machen. Wir sind spezialisiert auf vier Schlüsselbereiche, die die Grundlage für unvergleichliche Events bilden.</p>",
+    "carousel": [
+      {
+        "image": "urs1",
+        "alt": null
+      }
+    ],
+    "introButton": null,
+    "tilesTitle": null,
+    "tiles": [
+      {
+        "service": "erlebnistechnik",
+        "title": "Erlebnistechnik",
+        "text": "Tauchen Sie ein in die faszinierende Welt der interaktiven Erlebnisse. Mit innovativen Technologien wie interaktiven Displays, Virtual Reality und multisensorischen Erlebnissen schaffen wir unvergessliche Momente für Ihre Gäste.",
+        "image": "erlebnistechnikthumb1-2",
+        "button": "Mehr erfahren"
+      },
+      {
+        "service": "wassereffekte",
+        "title": "Wassereffekte",
+        "text": "Entdecken Sie die Magie des Wassers! Unsere beeindruckenden Wassereffekte, wie Fontänen, wassersynchrones Licht und Musikshows, verwandeln jeden Ort in eine faszinierende Kulisse und schaffen eine einzigartige Atmosphäre.",
+        "image": "wasserspiele2",
+        "button": "Mehr erfahren"
+      },
+      {
+        "service": "veranstaltungstechnik",
+        "title": "Veranstaltungstechnik",
+        "text": "Von Bühnenbeleuchtung über Tontechnik bis hin zur Visualisierungstechnik bieten wir Ihnen erstklassige technische Lösungen, die Ihre Veranstaltung in Szene setzen und für beeindruckende Effekte sorgen.",
+        "image": "atrium",
+        "button": "Mehr erfahren"
+      },
+      {
+        "service": "festinstallationen",
+        "title": "Festinstallationen",
+        "text": "Massgeschneiderte Festinstallationen setzen bleibende Akzente. Von architektonischen Illuminationen über Klanglandschaften bis hin zu interaktiven Kunstwerken bieten wir Ihnen eine Vielzahl von Installationen, die Ihren Veranstaltungsort dauerhaft mit Effekten schmücken.",
+        "image": "festinstallationthumb-2",
+        "button": "Mehr erfahren"
+      }
+    ],
+    "processTitle": "Optimale Abläufe",
+    "processIntroHtml": null,
+    "process": [
+      {
+        "title": "Planung",
+        "text": null,
+        "icon": "emoji_objects"
+      },
+      {
+        "title": "Lieferung",
+        "text": null,
+        "icon": "local_shipping"
+      },
+      {
+        "title": "Aufbau",
+        "text": null,
+        "icon": "build"
+      },
+      {
+        "title": "Show Support",
+        "text": null,
+        "icon": "grade"
+      },
+      {
+        "title": "Abbau",
+        "text": null,
+        "icon": "cleaning_services"
+      }
+    ],
+    "processButton": {
+      "label": null,
+      "route": "/additionalService"
+    },
+    "band": {
+      "title": "Kompetente Planung und Umsetzung",
+      "html": null,
+      "image": "buildup"
+    },
+    "extraTitle": "Zusätzliche Services",
+    "extra": [
+      {
+        "title": "Dry Hire",
+        "text": null,
+        "icon": "event_available"
+      },
+      {
+        "title": "Verkauf und Wartung",
+        "text": null,
+        "icon": "storefront"
+      }
+    ],
+    "closingTitle": null,
+    "closingHtml": "<p>Bei uns sind Ihrer Kreativität und Ihren Event-Ideen keine Grenzen gesetzt. Unsere erfahrenen Fachleute stehen Ihnen zur Seite, um massgeschneiderte Lösungen zu entwickeln und Ihre Visionen zum Leben zu erwecken.</p>",
+    "other": [
+      {
+        "what": "button below the closing text, last element of the page (opens the request dialog)",
+        "text": "Anfragen"
+      }
+    ]
+  },
+  "ablauf": {
+    "headerTitle": "Auf uns ist Verlass",
+    "headerImage": "prozess",
+    "title": null,
+    "introHtml": "<p>Verlassen Sie sich auf unseren optimalen Ablauf:</p>",
+    "sections": [
+      {
+        "title": null,
+        "html": null,
+        "image": "aufbau",
+        "alt": "welcome"
+      },
+      {
+        "title": "Planung:",
+        "html": "<p>Gemeinsam mit unseren Fachleuten entwickeln wir massgeschneiderte Lösungen für Ihre Visionen.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Lieferung:",
+        "html": "<p>Pünktlich und zuverlässig bringen wir die benötigte Technik an den Veranstaltungsort.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Aufbau:",
+        "html": "<p>Unser kompetentes Team sorgt für einen reibungslosen Technikaufbau, perfekt abgestimmt auf Ihre Veranstaltung.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Show Support:",
+        "html": "<p>Während der Veranstaltung stehen wir Ihnen mit unserem professionellen Support zur Seite, um sicherzustellen, dass alles reibungslos abläuft.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Abbau:",
+        "html": "<p>Nach dem Event kümmern wir uns um den Abbau der Technik und hinterlassen den Veranstaltungsort in seinem ursprünglichen Zustand.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": null,
+        "html": "<p>Profitieren Sie von unseren zusätzlichen Services:</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Dry Hire:",
+        "html": "<p>Mieten Sie die benötigte Technik für Ihre Veranstaltung.</p>",
+        "image": null,
+        "alt": null
+      },
+      {
+        "title": "Verkauf und Wartung:",
+        "html": "<p>Erwerben Sie bei uns Technik und nutzen Sie unseren erstklassigen Wartungsservice.</p>",
+        "image": null,
+        "alt": null
+      }
+    ],
+    "other": [
+      {
+        "what": "button at the end of the page, below the list (opens the request dialog)",
+        "text": "Anfragen"
+      }
+    ]
+  },
+  "services": {
+    "erlebnistechnik": {
+      "name": "Erlebnistechnik",
+      "headerTitle": "Erlebnistechnik",
+      "headerImage": "header-erlebnistechnik",
+      "introTitle": null,
+      "introHtml": "<p>Tauchen Sie ein in die faszinierende Welt der Erlebnistechnik. Unsere innovativen und interaktiven Lösungen schaffen unvergessliche Momente und begeistern Ihre Gäste. Ob interaktive Displays, Virtual Reality oder multisensorische Erlebnisse – wir bieten Ihnen ein breites Spektrum an Erlebnistechnologien, um Ihre Veranstaltung zu einem unvergesslichen Abenteuer zu machen.</p>",
+      "carousel": [
+        {
+          "image": "erlebnistechnikthumb1",
+          "alt": null
+        },
+        {
+          "image": "tivoli",
+          "alt": null
+        },
+        {
+          "image": "dinosaur",
+          "alt": null
+        },
+        {
+          "image": "dinner",
+          "alt": null
+        },
+        {
+          "image": "veranstaltungstechnik1",
+          "alt": null
+        }
+      ],
+      "requestButton": "Anfragen",
+      "featuresTitle": "Technische Vielfalt ohne Grenzen",
+      "features": [
+        {
+          "title": null,
+          "html": "<p>Ein vielseitiger Industrie-Roboter, der Kaffee serviert, individuell programmierbar ist und hochpräzise Aufgaben ausführt – die ideale Lösung für innovative Event-Catering-Ideen.</p>",
+          "image": "robot-yellow",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Projektionsmapping für grosse Gebäude und Objekte aller Art – eindrucksvolle visuelle Transformationen, die die Architektur <b>lebendig werden lassen </b>und die Sinne verzaubern.</p>",
+          "image": "grossmuenster2",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Ein amüsantes Rohrpostsystem, ideal für Messen und innovative Büroumgebungen – wo Informationen und Gegenstände auf eine <b>unkonventionelle Weise transportiert</b> werden können.</p>",
+          "image": "tube",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Massgeschneiderte <b>Tischbeleuchtung</b> für einzigartige Gastroerlebnisse – perfekte Atmosphären für jeden Tisch und jedes Dining-Erlebnis.</p>",
+          "image": "dinner2",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Und noch viele weitere Ideen warten darauf, entdeckt zu werden. Wir sind bereit für kreative Herausforderungen und stehen ausgefallenen Konzepten offen gegenüber. Die Möglichkeiten sind schier unbegrenzt.</p>",
+          "image": "dots",
+          "alt": "welcome"
+        }
+      ],
+      "checklistTitle": null,
+      "checklistIntroHtml": null,
+      "checklist": [
+        "Showeffekte",
+        "Spezialeffekte",
+        "Beleuchtungseffekte",
+        "Bühnen- und Setdesign",
+        "Live-Streaming",
+        "Projectionmapping",
+        "Animatronics Figuren",
+        "Robotik",
+        "Vieles mehr"
+      ],
+      "checklistImage": null,
+      "galleryTitle": "Eindrücke",
+      "gallery": [
+        {
+          "type": "image",
+          "image": "upscaledinner",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "setdesign",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "walllights",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "youtube",
+          "id": "Qi25CCSGseI",
+          "title": "Video auf YouTube ansehen"
+        },
+        {
+          "type": "youtube",
+          "id": "mxVY17tnUEo",
+          "title": "Video auf YouTube ansehen"
+        }
+      ],
+      "other": []
+    },
+    "wassereffekte": {
+      "name": "Wassereffekte",
+      "headerTitle": "Wassereffekte",
+      "headerImage": "header-wassereffekte",
+      "introTitle": null,
+      "introHtml": "<p>Unsere bewährte Wassershow setzt sich aus über 50 Düsen zusammen und bietet ein Zusammenspiel von atemberaubenden Fontänen bis hin zu wassersynchronen Licht- und Musikshows. Unsere massgeschneiderten Wassereffekte verwandeln jeden Ort in eine faszinierende Bühne und schaffen eine einzigartige Atmosphäre für Ihre Veranstaltung.</p>",
+      "carousel": [
+        {
+          "image": "wasserspiele",
+          "alt": null
+        },
+        {
+          "image": "wasserspiele3",
+          "alt": null
+        },
+        {
+          "image": "wassereffektethumb1",
+          "alt": null
+        },
+        {
+          "image": "wasserspiele2",
+          "alt": null
+        },
+        {
+          "image": "wasserspiele4",
+          "alt": null
+        }
+      ],
+      "requestButton": "Anfragen",
+      "featuresTitle": "Was unsere Show 'Dancing Fountains' auszeichnet",
+      "features": [
+        {
+          "title": null,
+          "html": "<p>Unsere <b>360</b>-Grad-bewegliche Druckdüse ist eine technische Meisterleistung. Sie ermöglicht die dynamische Steuerung komplexer Wasserspiele in Echtzeit. Diese Düse bietet grenzenlose kreative Möglichkeiten, um erstaunliche visuelle Effekte zu erzeugen.</p>",
+          "image": "render2nobackground",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Unsere 6 Hochdruck-Kanonen erzeugen mit einem beeindruckenden Druck von <b>30 bar </b>einen Wasserstrahl, der bis zu <b>60 Meter</b> in die Luft schiesst. Dieser Effekt ist nicht nur visuell beeindruckend, sondern erzeugt auch ein eindrucksvolles Knallgeräusch.</p>",
+          "image": "pressure2",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Unsere Wasserwand bietet eine beeindruckende <b>15x30</b> Meter grosse Leinwand für die Projektion von Licht und Bildern. Während unserer Wassershows können Sie Videos und Bilder auf diese Wasserleinwand projizieren. Dies schafft eine einzigartige visuelle Erfahrung und verbindet Technologie und Wasser auf faszinierende Weise.</p>",
+          "image": "watterwall-yellow-beamer",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Unsere Hauptdüse kann bis zu <b>40 Meter</b> in die Höhe schiessen und dabei Hunderte Liter Wasser ununterbrochen in die Luft schleudern. Die Düse ist dynamisch konfigurierbar und ermöglicht eine Anpassung der Spritzhöhe von 1 bis 40 Metern je nach Bedarf.</p>",
+          "image": "main-arrow2",
+          "alt": "welcome"
+        }
+      ],
+      "checklistTitle": null,
+      "checklistIntroHtml": null,
+      "checklist": [
+        "Moving-Head & LED-Beleuchtung.",
+        "Über 50 individuell ansteuerbare Düsen",
+        "Synchronisierbarkeit zu Musik",
+        "Aufbau in mobilem 20x20m Pool",
+        "In Gewässer installierbar",
+        "20 vorprogrammierte Songs",
+        "Frei konfigurierbar"
+      ],
+      "checklistImage": null,
+      "galleryTitle": "Eindrücke",
+      "gallery": [
+        {
+          "type": "youtube",
+          "id": "_QHGu3gmYfI",
+          "title": "Video auf YouTube ansehen"
+        },
+        {
+          "type": "image",
+          "image": "schliere2",
+          "alt": "welcome",
+          "credit": "© Daniel Santschi danielsa.ch"
+        },
+        {
+          "type": "image",
+          "image": "schliere3",
+          "alt": "welcome",
+          "credit": "© Daniel Santschi danielsa.ch"
+        },
+        {
+          "type": "image",
+          "image": "schliere1",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "earth",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "schliere6",
+          "alt": "welcome",
+          "credit": "© Annemarie Stemmler"
+        },
+        {
+          "type": "image",
+          "image": "schliere4",
+          "alt": "welcome",
+          "credit": "© Hans Peter Stemmler"
+        },
+        {
+          "type": "youtube",
+          "id": "zZYfaNizBDU",
+          "title": "Video auf YouTube ansehen"
+        }
+      ],
+      "other": []
+    },
+    "veranstaltungstechnik": {
+      "name": "Veranstaltungstechnik",
+      "headerTitle": "Veranstaltungstechnik",
+      "headerImage": "header-veranstaltungstechnik",
+      "introTitle": null,
+      "introHtml": "<p>Unsere professionelle Veranstaltungstechnik verwandelt jede Veranstaltung in ein unvergessliches Erlebnis. Von der Bühnenbeleuchtung über die Tontechnik bis hin zur Visualisierungstechnik bieten wir massgeschneiderte Lösungen, um Ihre Veranstaltung zum Strahlen zu bringen. Mit unserer technischen Expertise und unserem kreativen Ansatz sorgen wir dafür, dass Ihr Event ein voller Erfolg wird.</p>",
+      "carousel": [
+        {
+          "image": "atrium",
+          "alt": null
+        },
+        {
+          "image": "musikveranstaltung",
+          "alt": null
+        },
+        {
+          "image": "djpult",
+          "alt": null
+        },
+        {
+          "image": "veranstaltungstechnikthumb1",
+          "alt": null
+        },
+        {
+          "image": "veranstaltungstechnik2",
+          "alt": null
+        }
+      ],
+      "requestButton": "Anfragen",
+      "featuresTitle": "Unser vielseitiges Veranstaltungstechnik-Equipment",
+      "features": [
+        {
+          "title": null,
+          "html": "<p>Unsere Sound-Technik garantiert erstklassigen Klang und Akustik für Ihren Event. Mit professionellen Audio-Systemen und akustischer Optimierung schaffen wir die ideale Klangkulisse, egal ob für Konzerte, Theateraufführungen oder Konferenzen.</p>",
+          "image": "sound-stage",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Mit leistungsstarken Scheinwerfern und intelligenter Steuerungstechnologie erzeugen wir atemberaubende Lichteffekte, die Ihre Veranstaltung in ein visuelles Spektakel verwandeln. Von dynamischen Farbwechseln bis hin zu präzisen Beleuchtungsszenarien - unsere Lichttechnik setzt Ihre Bühne perfekt in Szene.</p>",
+          "image": "stage-lights",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Unser DJ-Equipment ist die perfekte Wahl, um Ihre Veranstaltung in Schwung zu bringen. Mit hochwertigen Mischpulten, Turntables und modernen DJ-Controllern bieten wir alles, was ein DJ für eine mitreissende Performance benötigt.</p>",
+          "image": "dj",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Mit unserem erstklassigen Livestreaming-Equipment können Sie Ihre Veranstaltung einem globalen Publikum zugänglich machen. Egal, ob Sie ein Konzert, eine Konferenz oder eine Präsentation streamen möchten, wir bieten die Technologie, um Ihre Botschaft weltweit zu verbreiten.</p>",
+          "image": "live",
+          "alt": "welcome"
+        }
+      ],
+      "checklistTitle": null,
+      "checklistIntroHtml": null,
+      "checklist": [
+        "Bühnentechnik",
+        "Showeffekte",
+        "Licht, Bild & Tontechnik",
+        "DJ Equipment",
+        "Bühnen- und Setdesign",
+        "Live-Streaming"
+      ],
+      "checklistImage": null,
+      "galleryTitle": "Eindrücke",
+      "gallery": [
+        {
+          "type": "image",
+          "image": "buehne",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "sechselaeuten",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "walkstage",
+          "alt": "welcome",
+          "credit": null
+        }
+      ],
+      "other": []
+    },
+    "festinstallationen": {
+      "name": "Festinstallationen",
+      "headerTitle": "Festinstallationen",
+      "headerImage": "header-festinstallationen",
+      "introTitle": null,
+      "introHtml": "<p>Unsere Festinstallationen bieten die perfekte Lösung, um Orte dauerhaft mit Musik, Licht und anderen faszinierenden Effekten zu schmücken. Von herkömmlichen Bühnenbeleuchtungen bis hin zu Sprachanlagen und architektonischen Beleuchtungen – unsere massgeschneiderten Festinstallationen zaubern den Wow-Effekt in jede Umgebung. Lassen Sie sich von unseren einzigartigen Installationen inspirieren und schaffen Sie eine unvergessliche Atmosphäre an Ihrem Veranstaltungsort.</p>",
+      "carousel": [
+        {
+          "image": "festinstallationthumb",
+          "alt": null
+        },
+        {
+          "image": "autodecke",
+          "alt": null
+        },
+        {
+          "image": "fassadenlicht",
+          "alt": null
+        },
+        {
+          "image": "veranstaltungstechnik3",
+          "alt": null
+        }
+      ],
+      "requestButton": "Anfragen",
+      "featuresTitle": "Dauerhafte technische Installationen",
+      "features": [
+        {
+          "title": null,
+          "html": "<p>Die Installation von <b>Beamer- und Multimedia-Setups </b> ermöglicht eine ansprechende visuelle Präsentation von Inhalten, die durch hochwertige Technologie und präzise Platzierung eine immersive Erfahrung schafft.</p>",
+          "image": "projector",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Durch die Integration von <b>Sound- und Lichtanlagen </b> wird die Atmosphäre intensiviert, und die präsentierten Inhalte gewinnen an Emotionalität, indem ein eindrucksvolles sensorisches Erlebnis geschaffen wird.</p>",
+          "image": "church-2",
+          "alt": "welcome"
+        },
+        {
+          "title": null,
+          "html": "<p>Die gekonnte Inszenierung von <b>Autos auf Messen oder in Garagen</b> betont nicht nur die technischen Aspekte, sondern hebt auch das ästhetische Potenzial der Fahrzeuge hervor, und schafft so eine einzigartige Verbindung zwischen Technologie und Design.</p>",
+          "image": "car",
+          "alt": "welcome"
+        }
+      ],
+      "checklistTitle": null,
+      "checklistIntroHtml": null,
+      "checklist": [
+        "Beleuchtungssysteme",
+        "Projectionmapping",
+        "Multimediale Einrichtungen",
+        "Audio- und Beschallungssysteme",
+        "Dekorationen aller Art",
+        "Kommunikationssysteme",
+        "Diverse Lösungen für spezifische Vorschläge"
+      ],
+      "checklistImage": null,
+      "galleryTitle": "Eindrücke",
+      "gallery": [
+        {
+          "type": "image",
+          "image": "car-presentation2",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "car-presentation",
+          "alt": "welcome",
+          "credit": null
+        },
+        {
+          "type": "image",
+          "image": "lightinstallation",
+          "alt": "welcome",
+          "credit": null
+        }
+      ],
+      "other": []
+    }
+  },
+  "about": {
+    "headerTitle": "Eventtechnik mit Leidenschaft",
+    "headerImage": "portfolio",
+    "title": null,
+    "html": "<p>Effekte.ch wurde im Jahr 2000 von Urs aus einem Hobby heraus gegründet. Seine Leidenschaft und Passion für Licht, Effekte, Bühnentechnik und Wasser trieben ihn an. Das Unternehmen ist stetig gewachsen und begann mit Urs als Ein-Mann-Team. Später stiess Fabian als Teamleader dazu. Heute beschäftigt Effekte.ch nun insgesamt 8 Personen mit Firmensitz in Schlieren ZH.</p>",
+    "images": [],
+    "button": null,
+    "tiles": [
+      {
+        "title": "Unser Team",
+        "text": "Unser eingespieltes Team vereint einzigartige Talente und Leidenschaften, um Ihre Veranstaltung zu einem unvergesslichen Erlebnis zu machen.",
+        "image": "team",
+        "route": "/team",
+        "button": "Mehr erfahren"
+      },
+      {
+        "title": "Unser Blog",
+        "text": "Unsere aktuellen Blogeinträge geben Ihnen einen Einblick in unseren Alltag. Erfahren Sie mehr über unsere bisherigen Projekte.",
+        "image": "effektethumb",
+        "route": "/blog",
+        "button": "Mehr erfahren"
+      }
+    ],
+    "band": {
+      "title": "Wir leben Ideen",
+      "html": null,
+      "image": "header-about-us"
+    },
+    "other": [
+      {
+        "what": "closing paragraph in its own section below the image band",
+        "text": "Kontaktieren Sie uns noch heute, um gemeinsam Ihre Vision zum Leben zu erwecken. Wir freuen uns darauf, von Ihnen zu hören und Ihnen bei der Gestaltung einer unvergleichlichen Veranstaltung zur Seite zu stehen."
+      },
+      {
+        "what": "button below the closing paragraph, last element of the page (opens the request dialog)",
+        "text": "Anfragen"
+      }
+    ]
+  },
+  "team": {
+    "headerTitle": "Ein starkes Team",
+    "headerImage": "header-team",
+    "title": null,
+    "introHtml": "<p>Unser eingespieltes Team vereint einzigartige Talente und Leidenschaften, um Ihre Veranstaltung zu einem unvergesslichen Erlebnis zu machen. Von der technischen Umsetzung bis hin zur Lebendigmachung Ihrer Vision stehen wir Ihnen zur Seite. Gemeinsam entwickeln wir massgeschneiderte Lösungen, die Ihre Erwartungen übertreffen.</p>",
+    "jobsTeaser": {
+      "title": "Wir suchen Verstärkung:",
+      "text": "eine offene Stelle",
+      "button": "Zu den Jobs"
+    },
+    "other": [
+      {
+        "what": "jobs teaser, wording for more than one open job: the number of jobs followed by this text (jobsTeaser.text is the wording for exactly one job)",
+        "text": "offene Stellen"
+      }
+    ]
+  },
+  "contact": {
+    "headerTitle": "Kontakt",
+    "headerImage": "header-contact",
+    "title": null,
+    "html": "<p>Kontaktieren Sie uns heute und lassen Sie uns gemeinsam Ihre Veranstaltungsträume verwirklichen. Wir freuen uns darauf, von Ihnen zu hören und Ihnen bei der Planung und Umsetzung Ihres unvergesslichen Events zu helfen.</p>",
+    "addressTiles": [
+      {
+        "title": "Firmen Adresse",
+        "lines": [
+          "effekte.ch AG",
+          "Wagistrasse 7",
+          "CH-8952 Schlieren"
+        ],
+        "mapLink": "https://www.google.com/maps/search/?api=1&query=effekte.ch%20AG%2C%20Wagistrasse%207%2C%208952%20Schlieren"
+      },
+      {
+        "title": "Lager Adresse",
+        "lines": [
+          "Steinhaldenstrasse 20",
+          "CH-8954 Geroldswil"
+        ],
+        "mapLink": null
+      },
+      {
+        "title": "Vertretungsberechtigte Person(en)",
+        "lines": [
+          "Urs Habegger, Inhaber und Geschäftsführer"
+        ],
+        "mapLink": null
+      }
+    ],
+    "mailLabel": "info@effekte.ch",
+    "mail": "info@effekte.ch",
+    "phoneLabel": "+41 43 455 00 11",
+    "phone": "+41 43 455 00 11",
+    "phoneHref": "tel:+41 43 455 00 11",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2700.6277678727215!2d8.453432312167738!3d47.3996952021219!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47900b89af4d3679%3A0x1b2bd28406428a23!2seffekte.ch!5e0!3m2!1sde!2sch!4v1688818985405!5m2!1sde!2sch",
+    "social": [
+      {
+        "name": "instagram",
+        "href": "https://www.instagram.com/effekte.ch/"
+      },
+      {
+        "name": "facebook",
+        "href": "https://www.facebook.com/profile.php?id=100064007169574"
+      }
+    ],
+    "other": [
+      {
+        "what": "label of the map: title attribute of the map iframe (a visible link text only in the preview build of the old site, where the map is replaced by a link)",
+        "text": "Karte in Google Maps öffnen"
+      }
+    ]
+  },
+  "request": {
+    "title": "Wir freuen uns darauf, von Ihnen zu hören!",
+    "introHtml": null,
+    "fields": [
+      {
+        "name": "type",
+        "label": "Ich habe Interesse an*",
+        "required": true,
+        "type": "select",
+        "options": [
+          "Erlebnistechnik",
+          "Wassereffekte",
+          "Veranstaltungstechnik",
+          "Festinstallationen",
+          "Andere"
+        ],
+        "errors": [
+          "Bitte wählen Sie eine Option aus"
+        ]
+      },
+      {
+        "name": "firstName",
+        "label": "Vorname*",
+        "required": true,
+        "type": "text",
+        "options": [],
+        "errors": [
+          "Bitte geben Sie einen Namen ein"
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name*",
+        "required": true,
+        "type": "text",
+        "options": [],
+        "errors": [
+          "Bitte geben Sie einen Namen ein"
+        ]
+      },
+      {
+        "name": "mail",
+        "label": "E-Mail*",
+        "required": true,
+        "type": "email",
+        "options": [],
+        "errors": [
+          "Bitte geben Sie E-Mail Adresse ein"
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Telefon*",
+        "required": true,
+        "type": "tel",
+        "options": [],
+        "errors": [
+          "Bitte geben Sie Telefonnummer ein"
+        ]
+      },
+      {
+        "name": "message",
+        "label": "Mitteilung",
+        "required": false,
+        "type": "textarea",
+        "options": [],
+        "errors": []
+      }
+    ],
+    "submit": "Absenden",
+    "cancel": null,
+    "messages": {
+      "success": "Anfrage gesendet!",
+      "error": "Anfrage fehlgeschlagen!",
+      "other": [
+        {
+          "what": "red line above the submit button after a click on it while a required field is empty",
+          "text": "Bitte füllen Sie alle Pflichtfelder aus."
+        },
+        {
+          "what": "answer of the server for an invalid e-mail address (HTTP 422), shown in place of the red line; the dialog stays open",
+          "text": "Bitte eine gültige E-Mail-Adresse angeben."
+        },
+        {
+          "what": "answer of the server after more than 5 requests per hour from one address (HTTP 429), shown in place of the red line; the dialog stays open",
+          "text": "Zu viele Anfragen. Bitte versuchen Sie es später nochmals oder rufen Sie uns an."
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "text": "Hier befindet sich keine Seite ...",
+    "button": "Zurück"
+  },
+  "footer": {
+    "claim": null,
+    "columns": [
+      {
+        "title": null,
+        "items": [
+          {
+            "label": null,
+            "route": null,
+            "href": "mailto:info@effekte.ch"
+          },
+          {
+            "label": null,
+            "route": null,
+            "href": "tel:+41 43 455 00 11"
+          },
+          {
+            "label": "Jobs",
+            "route": "/jobs",
+            "href": null
+          }
+        ]
+      }
+    ],
+    "legalLabel": "Impressum & Datenschutz",
+    "copyright": "© {{ currentYear }} effekte.ch AG",
+    "other": []
+  },
+  "portfolio": {
+    "note": "unfinished placeholder in the source, not to be published",
+    "slogan": "Because it's your show"
+  },
+  "notes": [
+    "SOURCE: built by a generator script from the extraction files pages-core.json and pages-services.json and checked against the Vue and PHP sources of effekte-portal (commit d78a3bf95e79918d331849a9319ff78ff6a32c9b). Texts are verbatim: only runs of whitespace and line breaks of the source formatting are collapsed to one space and the ends trimmed; HTML fields keep the <b> tags of the source, one <p> per paragraph.",
+    "CAPITALS: strings are as written in code. The old site prints button labels and menu entries in capitals through CSS («Anfragen», «Mehr erfahren», «Absenden», the menu ...); only «info@effekte.ch» on the contact page and «Zurück» on the 404 page keep their case.",
+    "NULL: null (or an empty list) means the old page has nothing for that field. None of the pages /service, /additionalService, /aboutUs, /team and /contact has a title of its own besides the title on the header picture (headerTitle): title is null there.",
+    "SEO: seo.*.title is the short title of api/src/Pages.php (const FIXED; the same titles are in frontend/src/helper/page-title.ts). The old site appends « – effekte.ch» to it for every page except the home page (e.g. «Angebot – effekte.ch»); the title of the home page is used as it is. Unknown addresses (404) get the browser title «Seite nicht gefunden – effekte.ch», the description of seo.home and noindex; this title has no field here. /portfolio and /jobs are left out of the old sitemap (/jobs is added while a job offer is published).",
+    "NAMES THAT DIFFER: menu entry «Über Uns» (capital U) but SEO title «Über uns»; /additionalService has the header «Auf uns ist Verlass» but the SEO title «Weitere Dienstleistungen», and its SEO description speaks of «Planung, Beratung, Vermietung und weitere Dienstleistungen» while the page lists Planung, Lieferung, Aufbau, Show Support, Abbau, Dry Hire, Verkauf und Wartung; the footer link reads «Impressum & Datenschutz», the SEO title of the page it opens (/agb) is «AGB und Datenschutz» and the header of that page «Impressum & AGB» (legal page: not part of this file).",
+    "NAV: the entry «Jobs» (/jobs) is conditional: the old site shows it only while at least one job offer is published (the same goes for the footer link «Jobs» and for team.jobsTeaser). The last entry «Anfragen» is a button that opens the request dialog, it has no route (null). The logo left of the menu (alt text «logo») opens the home page. The four service pages are not in the menu: they are reached through the home tiles and the tiles on /service.",
+    "HOME: the hero has no visible headline. heroComment exists only as an HTML comment in HeaderComponent.vue; the same sentence is the visible welcomeTitle below the hero. The video is shown from a window width of 900px, heroImageMobile below that. The hero tiles are clickable <div>/<img> elements, not links. The alt text of each tile picture equals its title, except the fourth: «Festinstallation» (singular) for the tile «Festinstallationen». The client logos below the welcome block come from the database (API), have no heading (clientsTitle null), are only rendered when there is at least one and are not part of this file.",
+    "ANGEBOT (/service) INTRO: no title and no button (introButton null). carousel holds the one picture of the intro, urs1.webp: a cut-out portrait, the same file as the team portrait of Urs Habegger; its alt attribute is empty in the source (null here).",
+    "ANGEBOT TILES: in the source every tile is a picture carousel, not a single picture. tiles[].image is the slide shown first (slide name 1). All slides as image keys in template order: Erlebnistechnik: erlebnistechnikthumb1-2 (slide name 1), tivoli (slide name 2), dinosaur (slide name 3), dinner (slide name 4), veranstaltungstechnik1 (slide name 5); Wassereffekte: wasserspiele (slide name 4), wasserspiele3 (slide name 2), wassereffektethumb1-2 (slide name 3), wasserspiele2 (slide name 1); Veranstaltungstechnik: atrium (slide name 1), musikveranstaltung (slide name 2), djpult (slide name 3), veranstaltungstechnikthumb1-2 (slide name 4), veranstaltungstechnik2 (slide name 5); Festinstallationen: festinstallationthumb-2 (slide name 1), autodecke (slide name 2), fassadenlicht (slide name 3), veranstaltungstechnik3 (slide name 4). The Wassereffekte slides are named 4, 2, 3, 1, so the carousel starts with the last one of the template. The slides are background pictures and carry inert alt attributes («Dinner», «Dinosaur», «ErlebnistechnikEvent», «Festinstallationen», «Tivoli», «Veranstaltungstechnik», «Wassereffekte»; not taken over). The motifs are the same as in the intro carousels of the four service pages. In the source each tile text ends with a <br> in front of the button (dropped); the tiles have no heading above them (tilesTitle null).",
+    "ANGEBOT STEPS: /service shows only the names and icons of the steps (process, extra); text is null because the descriptions are on /additionalService (ablauf.sections). icon is the Material icon name of the source. There is no button: every step box is clickable and opens /additionalService (processButton.label null). Between the steps the source shows the icon chevron_right (expand_more when the steps are stacked below 1250px), between the two extra services the icon add. The band picture buildup.jpg is a portrait format (914 x 1600px) used as a wide band.",
+    "ABLAUF (/additionalService): order in the source: header, the picture aufbau.jpg (sections[0]; an ImageTextComponent with empty title and empty text, no caption), introHtml, the five steps, a second lead-in line (the section without title), the two additional services, the button «Anfragen» (other). In the source the two lead-in lines and the seven entries are one <div>; every entry starts with a check mark (Material icon done, colour #C89C33) and a bold lead-in. sections[].title is that bold lead-in verbatim, including its colon. The five steps are separated by <br><br>, the two additional services by a single <br>. «<b>Dry Hire: </b>» has its space inside the bold tag.",
+    "SERVICE PAGES: all four have the same structure: intro (carousel, text, button), feature rows, check list, gallery. The intro and the check list have no title, the check list no intro text and no picture (null). Only the first feature row has a title; the old site prints it as a large centred heading above the rows, so it is given as featuresTitle and features[].title is null everywhere. galleryTitle is the title of the first gallery block. name is the name used for the service in the hero tiles, the header and the SEO title.",
+    "ALT TEXTS: ImageTextComponent.vue gives every single picture the fixed alt text «welcome» (welcome picture of the home page, picture of /additionalService, all feature and gallery pictures of the service pages). It is copied as it is; it does not describe the pictures. The slides of the intro carousels carry the fixed attribute alt=\"Festinstallationen\" on all four service pages; they are background pictures, the attribute has no effect and is wrong on three pages, so carousel[].alt is null. No picture has a caption. The header pictures are CSS backgrounds without alt text.",
+    "VIDEOS: 4 YouTube videos (Erlebnistechnik Qi25CCSGseI, Erlebnistechnik mxVY17tnUEo, Wassereffekte _QHGu3gmYfI, Wassereffekte zZYfaNizBDU), embedded from www.youtube-nocookie.com as plain iframes (no click-to-load). gallery[].title is the label prop of the source, which the old site only uses as title attribute of the iframe. Order: Wassereffekte = video, six pictures, video; Erlebnistechnik = three pictures, two videos. In the source the embed addresses of Qi25CCSGseI, mxVY17tnUEo, zZYfaNizBDU carry a «?si=» share parameter (not needed for playback) and the address of mxVY17tnUEo ends with two spaces.",
+    "PHOTO CREDITS: gallery[].credit is not in the code. It is the credit line visible inside the picture, taken from the extraction notes (read by eye): schliere2: «© Daniel Santschi danielsa.ch» (bottom left); schliere3: «© Daniel Santschi danielsa.ch» (bottom left); schliere6: «© Annemarie Stemmler» (bottom right); schliere4: «© Hans Peter Stemmler» (bottom left). Cropping these pictures would cut the credit off.",
+    "WHITESPACE ODDITIES kept as in the source: a space inside the bold tag in front of </b> («<b>30 bar </b>einen», «<b>Beamer- und Multimedia-Setups </b> ermöglicht», «<b>Sound- und Lichtanlagen </b> wird», «<b>lebendig werden lassen </b>und»); in the two Festinstallationen texts a second space follows the tag. Trimmed: the trailing space of two texts (Wassereffekte feature 4, Veranstaltungstechnik intro) and the line break at the start of Festinstallationen feature 2.",
+    "WORDING left unchanged: «Projectionmapping» in two check lists but «Projektionsmapping» in the Erlebnistechnik text; «Animatronics Figuren»; «DJ Equipment» in a list but «DJ-Equipment» in the text; «Live-Streaming» in the lists but «Livestreaming-Equipment» in the text; «Licht, Bild & Tontechnik»; «Diverse Lösungen für spezifische Vorschläge»; «Beleuchtungsszenarien - unsere» (hyphen instead of a dash) in one Veranstaltungstechnik text; only the first entry of the Wassereffekte list ends with a full stop («Moving-Head & LED-Beleuchtung.»); straight single quotes in «Was unsere Show 'Dancing Fountains' auszeichnet»; «Lebendigmachung» in the team intro; «Bitte geben Sie E-Mail Adresse ein» and «Bitte geben Sie Telefonnummer ein» without an article; the fields «Vorname*» and «Name*» share the message «Bitte geben Sie einen Namen ein». The Wassereffekte texts say «30 bar» and «15x30», the labels inside the pictures read 30 Bar and 15m x 30m (extraction notes).",
+    "ABOUT (/aboutUs): the intro has no title, no picture and no button. The header picture is portfolio.jpg (also the header of the placeholder page /portfolio); header_about_us.jpg is the picture of the band and is shown with the CSS filter saturate(0.5). The alt texts of the two tile pictures are «team» and «portfolio» (the latter on the tile «Unser Blog»). In the source each tile text ends with a <br> in front of the button (dropped). The closing paragraph and the button «Anfragen» below the band are in other. The text says «insgesamt 8 Personen»; the seed list of the team in the repo has 7 people (the live list is in the database).",
+    "TEAM: the member cards come from the database (API) and are not part of this file. jobsTeaser is only shown while at least one job offer is published. Its line in the source is «Wir suchen Verstärkung: {{ openJobs.length === 1 ? 'eine offene Stelle' : `${openJobs.length} offene Stellen` }}»: title is the fixed part, text the wording for exactly one job, other[0].text the wording that follows the number for several jobs. The button has the icon arrow_forward on its right and opens /jobs.",
+    "CONTACT: addressTiles are the three titled boxes of the source, in order; «Firmen Adresse» and «Lager Adresse» are written as two words, and the third box is the authorised representative, not an address. addressTiles[0].mapLink is the link prop of the map (EmbedFrame): the source attaches it to the map, not to the address box, and the old site uses it only in its preview build instead of the iframe. mailLabel and phoneLabel are the labels of two buttons (icons mail and phone) that call window.open('mailto:...') and window.open('tel:...'); phoneHref is built as in the source and contains spaces. social[].name is the alt text of the icon (frontend/src/assets/insta.png, frontend/src/assets/fb.png). Only Instagram and Facebook are linked anywhere in the source.",
+    "REQUEST DIALOG: opened by every button «Anfragen». fields[].name is the v-model name in RequestDialogComponent.vue (the inputs have no name attribute). The old site sends the form as JSON to POST /api/contact with the keys interest, firstName, lastName, email, phone, message, website; interest is the label of the chosen option and website is a hidden spam trap that has to stay empty. The asterisk is part of the label. In the source all inputs are plain text inputs except the select and the textarea: the types email and tel are assigned by meaning. errors[] is the message under a field that was left empty; the last field has none. There is no intro text and no cancel button.",
+    "REQUEST MESSAGES: messages.success and messages.error are notifications shown for 2 seconds at the top of the window after the dialog has closed. The e-mail format is checked on the server only. messages.other[1] and [2] are answers of the server (api/src/Contacts.php); further answers are built as label + « fehlt.» and label + « ist zu lang.» with the labels Interesse, Vorname, Name, E-Mail, Telefon (api/src/Http.php). The form needs the PHP API of the old site; a static site needs another way to send it.",
+    "404: in the source the page is rendered without header bar, menu and footer. title is the large number on the page. The button opens the home page (to=\"/\"), not the previous page.",
+    "FOOTER: the footer of the source is one centred line without claim and without columns: two icon-only buttons (icons mail and phone, empty labels: label null, href as opened by the source), the copyright, the conditional link «Jobs» and the legal link (legalLabel, opens /agb). columns[0] has no title and holds the three items that are not covered by copyright and legalLabel, in source order. copyright is the template of the source: «{{ currentYear }}» stands for the current year (new Date().getFullYear()).",
+    "PORTFOLIO (/portfolio): unfinished placeholder page, linked from nowhere and not in the sitemap, but it has a route, an SEO title and an SEO description. Only the slogan of its image band is taken over (the band picture is header2.JPG, the mobile hero picture). Not taken over: the header title «Portfolio», the intro «Unser Portfolio präsentiert eine Auswahl vergangener Projekte, die unsere Expertise und Vielseitigkeit verdeutlichen. Von glamourösen Galas und wegweisenden Konferenzen bis hin zu kreativen Wassershows bieten wir unvergessliche Eventlösungen. Entdecken Sie, wie wir Events in aussergewöhnliche Erlebnisse verwandeln können.», three cards that each read «hi there», the closing paragraph (identical to about.other[0].text) and the button «Anfragen».",
+    "IMAGE KEYS: 69 keys are used. A key does not say which folder the file is in. For these keys a file of the same name exists in frontend/public and in frontend/src/assets with different content (same motif, different size): dinosaur, festinstallationthumb, tivoli, veranstaltungstechnik1, veranstaltungstechnikthumb1, wassereffektethumb1, wasserspiele, wasserspiele2. The home tiles and the carousels of the /service tiles use the src/assets files, the four service pages the public files. Identical in both folders: atrium, autodecke, dinner, djpult, erlebnistechnikthumb1, erlebnistechnikthumb1-2, fassadenlicht, festinstallationthumb-2, musikveranstaltung, veranstaltungstechnik2, veranstaltungstechnik3, wasserspiele3.",
+    "NOT TAKEN OVER: aria-label=\"Menu\" on every button «Anfragen» and «Mehr erfahren» (14 occurrences; a wrong accessible name in the source); the texts of the preview build of the old site (DemoBanner and the hint «Wird in der Vorschau nicht eingebettet, auf der Website schon.»); team members, client logos, blog posts, job offers and the legal page (other data files)."
+  ]
+}

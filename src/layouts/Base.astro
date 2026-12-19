@@ -1,0 +1,118 @@
+---
+// Seitengerüst für alle Seiten: Kopfbereich, Bühne (3D, bleibt beim Seitenwechsel bestehen),
+// Navigation, Inhalt, Fusszeile.
+import '../styles/global.css';
+import '../styles/components.css';
+import { ClientRouter } from 'astro:transitions';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Star from '../components/Star.astro';
+import { site, url, STAR_POINTS, STAR_VIEWBOX } from '../lib/site.js';
+import monaUrl from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import monoUrl from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+
+const {
+  title,
+  description = site.description,
+  image = '/og.jpg',
+  page = 'page',
+  type = 'website',
+  footerCta = true,
+  noindex = true,
+} = Astro.props;
+
+const fullTitle = title ? `${title} – effekte.ch` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(url(image), Astro.site).href;
+const starSvg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${STAR_VIEWBOX}'><polygon points='${STAR_POINTS}'/></svg>`;
+const starMask = `url("data:image/svg+xml,${encodeURIComponent(starSvg)}")`;
+---
+
+<!doctype html>
+<html lang="de-CH" class="no-js" style={`--star-mask:${starMask}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#050608" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="effekte.ch" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+
+    <link rel="preload" href={monaUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoUrl} as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      // Läuft vor dem ersten Bild: merkt sich, dass JavaScript da ist, und zeigt beim allerersten Laden die Ladeanzeige.
+      (function () {
+        var h = document.documentElement;
+        h.classList.remove('no-js');
+        h.classList.add('js');
+        if (!window.__effekteBooted) {
+          window.__effekteBooted = true;
+          h.classList.add('is-loading');
+          // Sicherheitsnetz: Falls das Hauptskript nicht lädt, wird trotzdem alles sichtbar.
+          setTimeout(function () {
+            document.documentElement.classList.add('is-ready');
+            document.documentElement.classList.remove('is-loading');
+          }, 6000);
+        }
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+    <slot name="head" />
+  </head>
+
+  <body data-page={page}>
+    <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+    <div class="stage" id="stage" transition:persist="stage" aria-hidden="true">
+      <canvas class="stage__canvas" id="stage-canvas"></canvas>
+      <div class="stage__vignette"></div>
+    </div>
+
+    <div class="loader" id="loader" transition:persist="loader" aria-hidden="true">
+      <div class="loader__inner">
+        <Star class="loader__star" />
+        <p class="mono loader__text"><span data-loader-label>Licht aus</span><span class="num" data-loader-pct>000</span></p>
+        <div class="loader__bar"><i data-loader-bar></i></div>
+      </div>
+    </div>
+
+    <Nav />
+
+    <div id="page" class="page">
+      <main id="inhalt" tabindex="-1">
+        <slot />
+      </main>
+      <Footer cta={footerCta} />
+    </div>
+
+    <div class="hud" id="hud" transition:persist="hud" aria-hidden="true">
+      <p class="mono hud__cue"><span class="hud__dot"></span>Cue <span class="num" data-hud-no>00</span> <span class="hud__sep">/</span> <span data-hud-name>Blackout</span></p>
+      <p class="mono hud__hint" data-hud-hint>Klick = Fontäne</p>
+    </div>
+    <div class="progress" id="progress" transition:persist="progress" aria-hidden="true"><i></i></div>
+    <div class="cursor" id="cursor" transition:persist="cursor" aria-hidden="true"><i></i><span class="mono" data-cursor-label></span></div>
+
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,516 @@
+/* ==========================================================================
+   Feste Bausteine des Seitengerüsts: Bühne, Ladeanzeige, Cue-Anzeige, Zeiger
+   ========================================================================== */
+
+/* Bühne: 3D-Szene hinter dem Inhalt. Höhe = grosser Viewport, damit sie auf
+   dem Handy nicht springt, wenn die Adressleiste ein- und ausfährt. */
+.stage {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100lvh;
+  background: var(--ink);
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+.stage.is-live .stage__canvas {
+  opacity: 1;
+}
+.stage__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(5, 6, 8, 0.55) 100%);
+}
+/* Ohne 3D (kein WebGL, Datensparmodus): ruhiger Farbverlauf als Bühne. */
+.no-stage .stage {
+  background:
+    radial-gradient(70% 45% at 70% 62%, rgba(60, 214, 255, 0.14), transparent 70%),
+    radial-gradient(55% 40% at 22% 70%, rgba(255, 203, 8, 0.1), transparent 70%),
+    radial-gradient(60% 35% at 50% 100%, rgba(138, 92, 255, 0.14), transparent 75%),
+    linear-gradient(to bottom, #050608 0%, #070a12 60%, #0a0f1c 100%);
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+}
+#inhalt:focus {
+  outline: none;
+}
+
+/* Ladeanzeige: nur beim allerersten Aufruf und nur mit JavaScript. */
+.loader {
+  display: none;
+}
+.js.is-loading .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+}
+.loader__inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  width: min(72vw, 300px);
+}
+.loader__star {
+  width: 44px;
+  height: 61px;
+  animation: loader-star 1.8s var(--ease-in-out) infinite;
+  filter: drop-shadow(0 0 22px rgba(255, 203, 8, 0.55));
+}
+@keyframes loader-star {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: rotate(72deg) scale(1.06);
+    opacity: 1;
+  }
+}
+.loader__text {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--fog);
+}
+.loader__bar {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+.loader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Cue-Anzeige unten links, wie auf einem Lichtpult. */
+.hud {
+  position: fixed;
+  left: var(--gutter);
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  gap: 0.3rem;
+  color: var(--fog);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s,
+    transform 0.6s var(--ease-out);
+}
+.hud.is-on {
+  opacity: 1;
+  transform: none;
+}
+.hud__cue {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--paper);
+}
+.hud__dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: hud-blink 2.4s steps(2, jump-none) infinite;
+}
+@keyframes hud-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.hud__sep {
+  color: var(--fog-2);
+}
+.hud__hint {
+  color: var(--fog-2);
+  transition: opacity 0.4s;
+}
+@media (hover: none), (max-width: 719.98px) {
+  .hud__hint {
+    display: none;
+  }
+}
+@media (max-width: 559.98px) {
+  .hud {
+    display: none;
+  }
+}
+
+/* Lesefortschritt ganz oben */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  pointer-events: none;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+}
+
+/* Zeiger als Verfolgerscheinwerfer (nur mit Maus) */
+.cursor {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .js .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 90;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    will-change: transform;
+  }
+  .cursor.is-on {
+    opacity: 1;
+  }
+  .cursor i {
+    position: absolute;
+    left: -22px;
+    top: -22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(244, 241, 234, 0.55);
+    background: rgba(244, 241, 234, 0);
+    transform: scale(0.42);
+    transition:
+      transform 0.45s var(--ease-out),
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .cursor.is-link i {
+    transform: scale(1);
+    border-color: var(--gold);
+    background: rgba(255, 203, 8, 0.12);
+  }
+  .cursor.is-label i {
+    transform: scale(2.1);
+    border-color: transparent;
+    background: var(--gold);
+  }
+  .cursor.is-down i {
+    transform: scale(0.3);
+  }
+  .cursor span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      transform 0.45s var(--ease-out);
+  }
+  .cursor.is-label span {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Einblenden beim Scrollen: Ausgangszustand, bis das Skript übernimmt.
+   Ohne JavaScript bleibt alles sichtbar. */
+.js:not(.is-ready) [data-reveal] {
+  opacity: 0;
+}
+.js.is-swapping .page {
+  opacity: 0;
+}
+
+/* Zeilenmasken für Überschriften (von GSAP SplitText erzeugt) */
+.line-mask {
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ==========================================================================
+   Wiederkehrende Inhaltsbausteine
+   ========================================================================== */
+
+/* Seitenkopf der Unterseiten: Die Bühne ist das Bild. */
+.phero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(92vh, 920px);
+  min-height: min(92svh, 920px);
+  display: grid;
+  align-items: end;
+  padding-top: calc(var(--nav-h) + var(--space-4));
+  padding-bottom: var(--space-4);
+}
+.phero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 55%;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent, rgba(5, 6, 8, 0.6) 55%, var(--ink));
+  pointer-events: none;
+}
+.phero__inner {
+  display: grid;
+  gap: var(--space-2);
+}
+.phero__title {
+  max-width: 16ch;
+  text-shadow: 0 2px 50px rgba(5, 6, 8, 0.8);
+}
+.phero__lead {
+  max-width: 52ch;
+  color: #e4e1da;
+  text-shadow: 0 1px 24px rgba(5, 6, 8, 0.9);
+}
+.phero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: var(--space-1);
+}
+.phero--short {
+  min-height: min(64vh, 640px);
+  min-height: min(64svh, 640px);
+}
+/* Ersatzbild, wenn die 3D-Bühne nicht läuft */
+.phero__fallback {
+  display: none;
+}
+.no-stage .phero__fallback {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.no-stage .phero__fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+/* Abschnittskopf: kleine Zeile, grosse Überschrift */
+.shead {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+.shead--row {
+  grid-template-columns: 1fr;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .shead--row {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+.shead__title {
+  max-width: 18ch;
+}
+
+/* Bildrahmen mit Lichtkegel, der dem Zeiger folgt */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 221, 120, 0.16), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.spot:hover::after {
+  opacity: 1;
+}
+
+/* Karte */
+.card {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink-2);
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    border-color 0.4s,
+    transform 0.6s var(--ease-out);
+}
+.card:hover {
+  border-color: rgba(244, 241, 234, 0.3);
+}
+
+/* Bild, das beim Überfahren leicht heranzoomt */
+.zoom {
+  overflow: hidden;
+}
+.zoom img {
+  transition: transform 1.2s var(--ease-out);
+}
+a:hover .zoom img,
+.zoom:hover img {
+  transform: scale(1.045);
+}
+
+/* Laufband */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee__track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--marquee-gap, 4rem);
+  padding-right: var(--marquee-gap, 4rem);
+  min-width: 100%;
+  animation: marquee var(--marquee-time, 40s) linear infinite;
+}
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee__track {
+    animation: none;
+  }
+  .marquee__track[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* Kennzahl */
+.stat {
+  display: grid;
+  gap: 0.35rem;
+}
+.stat__num {
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.9;
+  color: var(--paper);
+}
+.stat__num small {
+  font-size: 0.42em;
+  font-weight: 700;
+  margin-left: 0.12em;
+  color: var(--gold);
+}
+.stat__label {
+  color: var(--fog);
+}
+
+/* Eingebettete Inhalte (YouTube, Karte): laden erst nach Klick */
+.embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+}
+.embed iframe,
+.embed__poster,
+.embed__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.embed__btn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem;
+  border: 0;
+  background: linear-gradient(to top, rgba(5, 6, 8, 0.82), rgba(5, 6, 8, 0.35));
+  color: var(--paper);
+  text-align: center;
+  transition: background-color 0.3s;
+}
+.embed__play {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 8vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  transition: transform 0.5s var(--ease-spring);
+}
+.embed__play .ico {
+  width: 38%;
+  height: 38%;
+  margin-left: 6%;
+}
+.embed__btn:hover .embed__play,
+.embed__btn:focus-visible .embed__play {
+  transform: scale(1.1);
+}
+.embed__note {
+  max-width: 46ch;
+  color: var(--fog);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.embed__note a {
+  color: var(--paper);
+}

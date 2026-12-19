@@ -1,0 +1,223 @@
+// Verbindet die Seite mit der 3D-Bühne (src/stage). Die Bühne wird einmal geladen und bleibt
+// beim Seitenwechsel bestehen. Jede Seite sagt über data-cue="name" an ihren Abschnitten,
+// welches Bild die Bühne dort zeigen soll; zwischen den Abschnitten wird überblendet.
+//
+//   <section data-cue="wasser" data-cue-no="02" data-cue-label="Wassereffekte">
+//
+// Abschnitte ohne data-cue decken die Bühne mit einem festen Hintergrund ab.
+
+let stage = null;
+let stagePromise = null;
+let unavailable = false;
+let current = null; // Bindung der aktuellen Seite
+
+const html = document.documentElement;
+
+export function isUnavailable() {
+  return unavailable;
+}
+
+export function getStage() {
+  return stage;
+}
+
+function markUnavailable() {
+  unavailable = true;
+  html.classList.add('no-stage');
+}
+
+function params() {
+  try {
+    return new URLSearchParams(window.location.search);
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+/** Bühne laden und starten. Gibt ein Versprechen zurück, das beim ersten Bild erfüllt ist. */
+export function start(app) {
+  if (stagePromise) return stagePromise;
+  const canvas = document.getElementById('stage-canvas');
+  const q = params();
+  const off = q.get('stage') === 'off' || navigator.connection?.saveData === true;
+  if (!canvas || off) {
+    markUnavailable();
+    stagePromise = Promise.resolve(null);
+    return stagePromise;
+  }
+  stagePromise = import('../stage/index.js')
+    .then(async (mod) => {
+      const s = await mod.createStage(canvas, {
+        quality: q.get('q') || undefined,
+        motion: !app.reduce,
+        debug: q.has('debug'),
+      });
+      if (!s) {
+        markUnavailable();
+        return null;
+      }
+      stage = s;
+      window.__stage = s;
+      document.getElementById('stage')?.classList.add('is-live');
+      return s;
+    })
+    .catch((err) => {
+      console.warn('[effekte] 3D-Bühne nicht verfügbar:', err);
+      markUnavailable();
+      return null;
+    });
+  return stagePromise;
+}
+
+function smoother(t) {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * x * (x * (x * 6 - 15) + 10);
+}
+
+/** Abschnitte der aktuellen Seite an die Bühne binden. Gibt die Aufräumfunktion zurück. */
+export function bind(app) {
+  const els = Array.from(document.querySelectorAll('[data-cue]'));
+  const hud = document.getElementById('hud');
+  const hudNo = hud?.querySelector('[data-hud-no]');
+  const hudName = hud?.querySelector('[data-hud-name]');
+  const ac = new AbortController();
+  const { signal } = ac;
+  const state = { marks: [], visible: false, hudKey: '', raf: 0, disposed: false };
+  current = state;
+
+  const measure = () => {
+    const vh = window.innerHeight;
+    const sy = window.scrollY;
+    state.marks = els.map((el) => {
+      const r = el.getBoundingClientRect();
+      const top = r.top + sy;
+      const bottom = r.bottom + sy;
+      const h = bottom - top;
+      // Haltebereich: Hier gilt der Cue voll. Davor und danach wird überblendet.
+      const m = Math.min(vh * 0.42, h * 0.46);
+      return {
+        el,
+        cue: el.dataset.cue,
+        no: el.dataset.cueNo || '',
+        label: el.dataset.cueLabel || '',
+        top,
+        bottom,
+        a: top + m,
+        b: bottom - m,
+      };
+    });
+  };
+
+  const update = () => {
+    state.raf = 0;
+    if (state.disposed || !state.marks.length) return;
+    const vh = window.innerHeight;
+    const mid = window.scrollY + vh * 0.5;
+    const marks = state.marks;
+    let from = marks[0];
+    let to = marks[0];
+    let t = 0;
+    if (mid <= marks[0].a) {
+      from = to = marks[0];
+    } else if (mid >= marks[marks.length - 1].b) {
+      from = to = marks[marks.length - 1];
+    } else {
+      for (let i = 0; i < marks.length; i++) {
+        const m = marks[i];
+        if (mid >= m.a && mid <= m.b) {
+          from = to = m;
+          break;
+        }
+        const n = marks[i + 1];
+        if (n && mid > m.b && mid < n.a) {
+          from = m;
+          to = n;
+          t = smoother((mid - m.b) / Math.max(1, n.a - m.b));
+          break;
+        }
+      }
+    }
+    // Anteil innerhalb des aktiven Abschnitts (0 = oben, 1 = unten) für feine Bewegungen.
+    const active = t < 0.5 ? from : to;
+    const local = Math.min(1, Math.max(0, (mid - active.top) / Math.max(1, active.bottom - active.top)));
+    stage?.setCue(from.cue, to.cue, t, local);
+
+    // Ist gerade ein Abschnitt mit Bühne im Bild?
+    const top = window.scrollY;
+    const bottom = top + vh;
+    const visible = marks.some((m) => m.bottom > top + 8 && m.top < bottom - 8);
+    if (visible !== state.visible) {
+      state.visible = visible;
+      stage?.setActive(visible);
+    }
+    if (hud) {
+      const showHud = visible && active.label !== '' && mid > active.top - vh * 0.2 && mid < active.bottom + vh * 0.2;
+      hud.classList.toggle('is-on', Boolean(showHud && stage));
+      const key = `${active.no}|${active.label}`;
+      if (key !== state.hudKey) {
+        state.hudKey = key;
+        if (hudNo) hudNo.textContent = active.no || '00';
+        if (hudName) hudName.textContent = active.label || '';
+      }
+    }
+  };
+
+  const request = () => {
+    if (!state.raf) state.raf = requestAnimationFrame(update);
+  };
+  const remeasure = () => {
+    measure();
+    request();
+  };
+
+  measure();
+  update();
+  // Beim Seitenwechsel sofort auf das neue Bild zielen (die Kamera fliegt weich hin).
+  if (stagePromise) stagePromise.then(() => !state.disposed && (measure(), update(), stage?.setActive(state.visible)));
+
+  window.addEventListener('scroll', request, { passive: true, signal });
+  window.addEventListener('resize', remeasure, { passive: true, signal });
+  app.ScrollTrigger?.addEventListener('refresh', remeasure);
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(remeasure) : null;
+  ro?.observe(document.body);
+
+  // Zeiger: Die Bühne reagiert (Fontänen neigen sich, Licht folgt). Klick = Wasserkanone.
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    window.addEventListener(
+      'pointermove',
+      (ev) => {
+        if (!stage || !state.visible) return;
+        stage.setPointer((ev.clientX / window.innerWidth) * 2 - 1, -((ev.clientY / window.innerHeight) * 2 - 1));
+      },
+      { passive: true, signal },
+    );
+  }
+  window.addEventListener(
+    'pointerdown',
+    (ev) => {
+      if (!stage || !state.visible || ev.button !== 0) return;
+      const target = ev.target instanceof Element ? ev.target : null;
+      if (!target || target.closest('a, button, input, select, textarea, summary, label, dialog, [data-no-burst], .embed, video')) return;
+      if (!target.closest('[data-cue]')) return;
+      stage.burst((ev.clientX / window.innerWidth) * 2 - 1, -((ev.clientY / window.innerHeight) * 2 - 1));
+    },
+    { passive: true, signal },
+  );
+
+  document.addEventListener(
+    'visibilitychange',
+    () => stage?.setActive(!document.hidden && state.visible),
+    { signal },
+  );
+
+  return () => {
+    state.disposed = true;
+    ac.abort();
+    ro?.disconnect();
+    app.ScrollTrigger?.removeEventListener('refresh', remeasure);
+    if (state.raf) cancelAnimationFrame(state.raf);
+    hud?.classList.remove('is-on');
+    if (current === state) current = null;
+  };
+}

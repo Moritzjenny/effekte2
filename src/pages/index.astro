@@ -1,25 +1,20 @@
 ---
-const base = import.meta.env.BASE_URL;
+import Base from '../layouts/Base.astro';
 ---
-<!doctype html>
-<html lang="de-CH">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>effekte.ch</title>
-    <style>
-      html, body { height: 100%; margin: 0; background: #050608; color: #f4f1ea; font: 16px/1.5 system-ui, sans-serif; }
-      main { min-height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; }
-      p { opacity: .7 }
-    </style>
-  </head>
-  <body>
-    <main>
-      <div>
-        <h1>effekte.ch</h1>
-        <p>Die neue Website wird gerade aufgebaut.</p>
-        <p data-base={base}></p>
-      </div>
-    </main>
-  </body>
-</html>
+
+<Base page="home">
+  <section class="phero" data-cue="hero" data-cue-no="01" data-cue-label="Showtime">
+    <div class="wrap phero__inner">
+      <p class="eyebrow" data-reveal>effekte.ch AG · Schlieren</p>
+      <h1 class="display d-hero phero__title" data-reveal="lines">Erlebnistechnik für Ihren Event!</h1>
+    </div>
+  </section>
+  <section class="section section--solid">
+    <div class="wrap">
+      <p class="lead" data-reveal="words">
+        Willkommen in der faszinierenden Welt der Erlebnistechnik! Wir bieten massgeschneiderte Lösungen für unvergessliche
+        Events, von atemberaubenden Wasserspielen bis hin zu professioneller Lichttechnik und Sound.
+      </p>
+    </div>
+  </section>
+</Base>

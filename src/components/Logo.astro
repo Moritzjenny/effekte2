@@ -1,0 +1,34 @@
+---
+// Schriftzug «effekte.ch» mit Stern, aus dem Original-Logo nachgezeichnet (Vektor, beliebig skalierbar).
+import logo from '../assets/logo-paths.json';
+
+const { class: cls, label = 'effekte.ch', decorative = false } = Astro.props;
+---
+
+<svg
+  class:list={['logo', cls]}
+  viewBox={logo.viewBox}
+  width={logo.width}
+  height={logo.height}
+  fill="currentColor"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  <path class="logo__word" fill-rule="evenodd" d={logo.word}></path>
+  <path class="logo__star" fill-rule="evenodd" d={logo.star}></path>
+</svg>
+
+<style is:global>
+  .logo {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .logo__star {
+    fill: var(--gold);
+    transform-box: fill-box;
+    transform-origin: 55% 52%;
+  }
+</style>
