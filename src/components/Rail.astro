@@ -6,7 +6,8 @@ import Icon from './Icon.astro';
 import images from '../data/images.json';
 import { imgUrl } from '../lib/site.js';
 
-const { items = [], group = 'reihe', caption = '', label = 'Bilder' } = Astro.props;
+//   natural: Fotos in ihrem eigenen Seitenverhältnis zeigen (gleiche Höhe, nichts wird beschnitten)
+const { items = [], group = 'reihe', caption = '', label = 'Bilder', natural = false } = Astro.props;
 const list = items.filter((it) => images[it.image]);
 const big = (key) => {
   const m = images[key];
@@ -15,7 +16,7 @@ const big = (key) => {
 };
 ---
 
-<figure class="rail" data-rail>
+<figure class:list={['rail', natural && 'rail--natural']} data-rail>
   <ul class="rail__track" data-rail-track tabindex="0" aria-label={label}>
     {
       list.map((it, i) => (
@@ -23,8 +24,8 @@ const big = (key) => {
           <Img
             image={it.image}
             alt={it.alt || ''}
-            ratio="4/3"
-            sizes="(min-width: 700px) 520px, 78vw"
+            ratio={natural ? undefined : '4/3'}
+            sizes={natural ? '(min-width: 700px) 640px, 92vw' : '(min-width: 700px) 520px, 78vw'}
             href={big(it.image)}
             data-lightbox={group}
             data-caption={it.credit || ''}

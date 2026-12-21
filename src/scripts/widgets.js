@@ -79,7 +79,7 @@ export function setupWidgets(app) {
         <button class="iconbtn lightbox__close" type="button" data-lb-close aria-label="Schliessen">${svg('close')}</button>
         <button class="iconbtn lightbox__prev" type="button" data-lb-prev aria-label="Vorheriges Bild">${svg('prev')}</button>
         <button class="iconbtn lightbox__next" type="button" data-lb-next aria-label="Nächstes Bild">${svg('next')}</button>
-        <p class="lightbox__bar"><span data-lb-text></span><span class="mono" data-lb-count></span></p>`;
+        <p class="lightbox__bar" aria-live="polite"><span data-lb-text></span><span class="mono" data-lb-count></span></p>`;
       document.body.append(dialog);
       dialog.querySelector('[data-lb-close]').addEventListener('click', () => dialog.close());
       dialog.querySelector('[data-lb-prev]').addEventListener('click', () => show(index - 1));
@@ -111,7 +111,13 @@ export function setupWidgets(app) {
       const link = group[index];
       const img = dialog.querySelector('img');
       const thumb = link.querySelector('img');
+      // Passende Grösse für den Bildschirm (die Vorschau kennt alle Breiten), sonst die grosse Datei
+      img.removeAttribute('srcset');
       img.src = link.href;
+      if (thumb?.srcset) {
+        img.sizes = '100vw';
+        img.srcset = thumb.srcset;
+      }
       img.alt = thumb?.alt || '';
       dialog.querySelector('[data-lb-text]').textContent = link.dataset.caption || '';
       dialog.querySelector('[data-lb-count]').textContent = `${index + 1} / ${group.length}`;
@@ -151,7 +157,7 @@ export function setupWidgets(app) {
     const sync = () => {
       if (wanted && inView) video.play().catch(() => {});
       else video.pause();
-      toggle?.setAttribute('aria-pressed', String(!wanted));
+      if (toggle) toggle.dataset.state = wanted ? 'playing' : 'paused';
     };
     toggle?.addEventListener(
       'click',
@@ -169,6 +175,19 @@ export function setupWidgets(app) {
       { threshold: 0.35 },
     );
     io.observe(video);
+    // Titelbild des Films erst laden, wenn der Film in die Nähe kommt
+    if (video.dataset.poster) {
+      const near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          video.poster = video.dataset.poster;
+          near.disconnect();
+        },
+        { rootMargin: '1200px 0px' },
+      );
+      near.observe(video);
+      undo.push(() => near.disconnect());
+    }
     sync();
     undo.push(() => {
       io.disconnect();
@@ -241,13 +260,12 @@ export function setupWidgets(app) {
         ev.preventDefault();
         const bad = fields.filter((wrap) => !check(wrap));
         if (bad.length) {
-          if (status) status.textContent = form.dataset.missing || 'Bitte füllen Sie alle Pflichtfelder aus.';
+          if (status) status.textContent = form.dataset.missing || 'Bitte prüfen Sie die markierten Felder.';
           bad[0].querySelector('input, select, textarea')?.focus();
           return;
         }
         if (status) status.textContent = '';
         const data = new FormData(form);
-        if (data.get('website')) return; // Falle für automatische Einträge
         const get = (name) => String(data.get(name) || '').trim();
         const lines = [
           `Interesse: ${get('type')}`,

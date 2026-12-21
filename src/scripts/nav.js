@@ -13,7 +13,8 @@ export function setupNav() {
     document.querySelectorAll('[data-menu-open]').forEach((btn) =>
       btn.addEventListener(
         'click',
-        () => {
+        (ev) => {
+          ev.preventDefault();
           if (!menu.open) menu.showModal();
         },
         { signal },

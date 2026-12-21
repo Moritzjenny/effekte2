@@ -14,6 +14,19 @@ let current = null; // Bindung der aktuellen Seite
 
 const html = document.documentElement;
 const PAUSE_KEY = 'effekte:pause';
+const reduceNow = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Kann dieses Gerät WebGL 2 überhaupt? (Sonst gar nicht erst das grosse 3D-Paket laden.) */
+function hasWebGL2() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 try {
   paused = sessionStorage.getItem(PAUSE_KEY) === '1';
@@ -31,6 +44,8 @@ export function getStage() {
 /** Standbild zeigen (ein echtes Foto der Show) und die Cue-Anzeige ausblenden. */
 function showStill() {
   html.classList.add('no-stage');
+  const tall = document.querySelector('.stage__still source[data-srcset]');
+  if (tall && !tall.srcset) tall.srcset = tall.dataset.srcset;
   const still = document.querySelector('.stage__still img[data-src]');
   if (still && !still.src) still.src = still.dataset.src;
 }
@@ -49,9 +64,11 @@ function params() {
 }
 
 function paintPause() {
+  // Ohne Bewegung feuern auch die Kanonen nicht: dann verschwindet der Hinweis dazu.
+  html.classList.toggle('no-burst', paused || reduceNow());
   const btn = document.querySelector('[data-stage-pause]');
   if (!btn) return;
-  btn.setAttribute('aria-pressed', String(paused));
+  btn.dataset.state = paused ? 'paused' : 'playing';
   const label = btn.querySelector('[data-pause-label]');
   if (label) label.textContent = paused ? 'Animation fortsetzen' : 'Animation pausieren';
 }
@@ -62,7 +79,7 @@ export function start(app) {
   const canvas = document.getElementById('stage-canvas');
   const q = params();
   const off = q.get('stage') === 'off' || navigator.connection?.saveData === true;
-  if (!canvas || off) {
+  if (!canvas || off || !hasWebGL2()) {
     markUnavailable();
     stagePromise = Promise.resolve(null);
     return stagePromise;
@@ -102,6 +119,8 @@ export function start(app) {
       }
       stage = s;
       window.__stage = s;
+      // Kam das Skript spät, zeigt die Seite schon das Standbild: jetzt übernimmt die Bühne.
+      html.classList.remove('no-stage');
       current?.refresh();
       document.getElementById('stage')?.classList.add('is-live');
       return s;
@@ -141,6 +160,8 @@ export function bind(app) {
   const hudNo = hud?.querySelector('[data-hud-no]');
   const hudName = hud?.querySelector('[data-hud-name]');
   const hudPrefix = hud?.querySelector('[data-hud-prefix]');
+  const hudCue = hud?.querySelector('.hud__cue');
+  const hudPause = hud?.querySelector('.hud__pause');
   const ac = new AbortController();
   const { signal } = ac;
   const state = { marks: [], runs: [], lift: -1, visible: false, hudKey: '', raf: 0, disposed: false, refresh: () => {} };
@@ -156,7 +177,8 @@ export function bind(app) {
       const h = bottom - top;
       // Haltebereich: Hier gilt der Cue voll. Davor und danach wird überblendet.
       const m = Math.min(vh * 0.42, h * 0.46);
-      return { el, cue: el.dataset.cue, no: el.dataset.cueNo || '', label: el.dataset.cueLabel || '', top, bottom, a: top + m, b: bottom - m };
+      const copy = el.querySelector('.scene__copy, .close__inner, :scope > .wrap');
+      return { el, copy, cue: el.dataset.cue, no: el.dataset.cueNo || '', label: el.dataset.cueLabel || '', top, bottom, a: top + m, b: bottom - m };
     });
     // Zusammenhängende Bühnenabschnitte (ohne Lesefläche dazwischen) als ein Stück
     state.runs = [];
@@ -244,6 +266,22 @@ export function bind(app) {
           }
         }
       }
+      // Läuft gerade Text einer Szene durch die Anzeige, tritt sie so lange zurück (kein Text auf Text).
+      let duckCue = false;
+      let duckPause = false;
+      if (on) {
+        const cueBox = hudCue?.getBoundingClientRect();
+        const pauseBox = hudPause?.getBoundingClientRect();
+        const hit = (r, b) => b && b.width > 0 && r.top < b.bottom + 6 && r.bottom > b.top - 6 && r.left < b.right + 6 && r.right > b.left - 6;
+        for (const m of marks) {
+          if (!m.copy || m.bottom < top || m.top > bottom) continue;
+          const r = m.copy.getBoundingClientRect();
+          if (hit(r, cueBox)) duckCue = true;
+          if (hit(r, pauseBox)) duckPause = true;
+        }
+      }
+      hud.classList.toggle('duck-cue', duckCue);
+      hud.classList.toggle('duck-pause', duckPause);
       hud.classList.toggle('is-on', on);
       if (on && lift !== state.lift) {
         state.lift = lift;

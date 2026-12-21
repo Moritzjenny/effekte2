@@ -22,8 +22,9 @@ const {
   noindex = true, // Vorschau: nicht in Suchmaschinen
 } = Astro.props;
 
-const fullTitle = title ? `${title} – effekte.ch` : site.title;
+const fullTitle = title ? (/effekte\.ch/i.test(title) ? title : `${title} – effekte.ch`) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isError = page === '404';
 const pick = (key, want) => {
   const m = images[key];
   if (!m) return null;
@@ -32,6 +33,8 @@ const pick = (key, want) => {
 };
 const og = pick(image, 1200) ?? pick('show-poster', 1200);
 const still = pick('show-poster', 1600);
+// Hochformat (Handy): ein scharfes Foto der Fontänen bei Nacht statt eines Ausschnitts aus dem Film
+const stillTall = pick('wasserspiele2', 1200);
 ---
 
 <!doctype html>
@@ -41,7 +44,7 @@ const still = pick('show-poster', 1600);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!isError && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#05070c" />
     <meta name="color-scheme" content="dark" />
@@ -52,7 +55,7 @@ const still = pick('show-poster', 1600);
     <meta property="og:locale" content="de_CH" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!isError && <meta property="og:url" content={canonical} />}
     {og && <meta property="og:image" content={new URL(og, Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -68,10 +71,16 @@ const still = pick('show-poster', 1600);
         var h = document.documentElement;
         h.classList.remove('no-js');
         h.classList.add('js');
-        // Sicherheitsnetz: Lädt das Hauptskript nicht, wird nach kurzer Zeit trotzdem alles sichtbar.
+        // Sicherheitsnetz: Lädt das Hauptskript nicht (oder sehr langsam), wird nach kurzer Zeit
+        // trotzdem alles sichtbar, und statt der Bühne erscheint das Standbild.
         setTimeout(function () {
-          if (!window.__effekteReady) document.documentElement.classList.add('reveal-all');
-        }, 3500);
+          if (window.__effekteReady) return;
+          h.classList.add('reveal-all', 'no-stage');
+          var s = document.querySelector('.stage__still source[data-srcset]');
+          if (s && !s.srcset) s.srcset = s.getAttribute('data-srcset');
+          var i = document.querySelector('.stage__still img[data-src]');
+          if (i && !i.src) i.src = i.getAttribute('data-src');
+        }, 2500);
       })();
     </script>
     <ClientRouter fallback="swap" />
@@ -84,12 +93,30 @@ const still = pick('show-poster', 1600);
     <div class="stage" id="stage" transition:persist="stage" aria-hidden="true">
       <canvas class="stage__canvas" id="stage-canvas"></canvas>
       <div class="stage__still">
-        {still && <img data-src={still} alt="" decoding="async" />}
-        <noscript>{still && <img src={still} alt="" />}</noscript>
+        <picture>
+          {stillTall && <source media="(orientation: portrait)" data-srcset={stillTall} />}
+          {still && <img data-src={still} alt="" decoding="async" />}
+        </picture>
+        <noscript>
+          <picture>
+            {stillTall && <source media="(orientation: portrait)" srcset={stillTall} />}
+            {still && <img src={still} alt="" />}
+          </picture>
+        </noscript>
       </div>
     </div>
 
     <Nav />
+
+    <!-- Cue-Anzeige und Pausenknopf: früh in der Tab-Reihenfolge, gleich nach der Navigation -->
+    <div class="hud" id="hud" transition:persist="hud">
+      <p class="cue hud__cue" aria-hidden="true"><span><span data-hud-prefix>Cue <b data-hud-no>01</b> · </span><span data-hud-name>Auftakt</span></span></p>
+      <button class="hud__pause" type="button" data-stage-pause data-state="playing">
+        <i data-when="playing"><Icon name="pause" /></i>
+        <i data-when="paused"><Icon name="play" /></i>
+        <span data-pause-label>Animation pausieren</span>
+      </button>
+    </div>
 
     <div id="page" class="page" style="view-transition-name: page">
       <main id="inhalt" tabindex="-1">
@@ -97,15 +124,6 @@ const still = pick('show-poster', 1600);
         {close && <Close cue={closeCue} />}
       </main>
       <Footer />
-    </div>
-
-    <div class="hud" id="hud" transition:persist="hud">
-      <p class="cue hud__cue" aria-hidden="true"><span><span data-hud-prefix>Cue <b data-hud-no>01</b> · </span><span data-hud-name>Auftakt</span></span></p>
-      <button class="hud__pause" type="button" data-stage-pause aria-pressed="false">
-        <i data-when="playing"><Icon name="pause" /></i>
-        <i data-when="paused"><Icon name="play" /></i>
-        <span data-pause-label>Animation pausieren</span>
-      </button>
     </div>
 
     <script>

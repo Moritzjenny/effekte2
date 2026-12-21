@@ -25,8 +25,8 @@
       "description": "Fest installierte Licht-, Ton- und Medientechnik sowie Fassadenbeleuchtungen, geplant und gebaut von effekte.ch."
     },
     "ablauf": {
-      "title": "Weitere Dienstleistungen",
-      "description": "Planung, Beratung, Vermietung und weitere Dienstleistungen rund um Ihren Event von effekte.ch."
+      "title": "Ablauf und Services",
+      "description": "Planung, Lieferung, Aufbau, Show Support und Abbau, dazu Dry Hire sowie Verkauf und Wartung von Eventtechnik: so arbeitet effekte.ch."
     },
     "ueber-uns": {
       "title": "Über uns",
@@ -371,8 +371,8 @@
         "Beleuchtungseffekte",
         "Bühnen- und Setdesign",
         "Live-Streaming",
-        "Projectionmapping",
-        "Animatronics Figuren",
+        "Projektionsmapping",
+        "Animatronik-Figuren",
         "Robotik",
         "Vieles mehr"
       ],
@@ -439,7 +439,7 @@
         }
       ],
       "requestButton": "Anfragen",
-      "featuresTitle": "Was unsere Show 'Dancing Fountains' auszeichnet",
+      "featuresTitle": "Was unsere Show «Dancing Fountains» auszeichnet",
       "features": [
         {
           "title": null,
@@ -469,10 +469,10 @@
       "checklistTitle": null,
       "checklistIntroHtml": null,
       "checklist": [
-        "Moving-Head & LED-Beleuchtung.",
+        "Moving-Head & LED-Beleuchtung",
         "Über 50 individuell ansteuerbare Düsen",
         "Synchronisierbarkeit zu Musik",
-        "Aufbau in mobilem 20x20m Pool",
+        "Aufbau in mobilem 20 x 20 m Pool",
         "In Gewässer installierbar",
         "20 vorprogrammierte Songs",
         "Frei konfigurierbar"
@@ -568,7 +568,7 @@
         },
         {
           "title": null,
-          "html": "<p>Mit leistungsstarken Scheinwerfern und intelligenter Steuerungstechnologie erzeugen wir atemberaubende Lichteffekte, die Ihre Veranstaltung in ein visuelles Spektakel verwandeln. Von dynamischen Farbwechseln bis hin zu präzisen Beleuchtungsszenarien - unsere Lichttechnik setzt Ihre Bühne perfekt in Szene.</p>",
+          "html": "<p>Mit leistungsstarken Scheinwerfern und intelligenter Steuerungstechnologie erzeugen wir atemberaubende Lichteffekte, die Ihre Veranstaltung in ein visuelles Spektakel verwandeln. Von dynamischen Farbwechseln bis hin zu präzisen Beleuchtungsszenarien – unsere Lichttechnik setzt Ihre Bühne perfekt in Szene.</p>",
           "image": "stage-lights",
           "alt": "welcome"
         },
@@ -591,7 +591,7 @@
         "Bühnentechnik",
         "Showeffekte",
         "Licht, Bild & Tontechnik",
-        "DJ Equipment",
+        "DJ-Equipment",
         "Bühnen- und Setdesign",
         "Live-Streaming"
       ],
@@ -669,7 +669,7 @@
       "checklistIntroHtml": null,
       "checklist": [
         "Beleuchtungssysteme",
-        "Projectionmapping",
+        "Projektionsmapping",
         "Multimediale Einrichtungen",
         "Audio- und Beschallungssysteme",
         "Dekorationen aller Art",
@@ -764,7 +764,7 @@
     "html": "<p>Kontaktieren Sie uns heute und lassen Sie uns gemeinsam Ihre Veranstaltungsträume verwirklichen. Wir freuen uns darauf, von Ihnen zu hören und Ihnen bei der Planung und Umsetzung Ihres unvergesslichen Events zu helfen.</p>",
     "addressTiles": [
       {
-        "title": "Firmen Adresse",
+        "title": "Firmenadresse",
         "lines": [
           "effekte.ch AG",
           "Wagistrasse 7",
@@ -773,7 +773,7 @@
         "mapLink": "https://www.google.com/maps/search/?api=1&query=effekte.ch%20AG%2C%20Wagistrasse%207%2C%208952%20Schlieren"
       },
       {
-        "title": "Lager Adresse",
+        "title": "Lageradresse",
         "lines": [
           "Steinhaldenstrasse 20",
           "CH-8954 Geroldswil"
@@ -838,7 +838,7 @@
         "type": "text",
         "options": [],
         "errors": [
-          "Bitte geben Sie einen Namen ein"
+          "Bitte geben Sie einen Vornamen ein"
         ]
       },
       {
@@ -858,7 +858,7 @@
         "type": "email",
         "options": [],
         "errors": [
-          "Bitte geben Sie E-Mail Adresse ein"
+          "Bitte geben Sie eine E-Mail-Adresse ein"
         ]
       },
       {
@@ -868,7 +868,7 @@
         "type": "tel",
         "options": [],
         "errors": [
-          "Bitte geben Sie Telefonnummer ein"
+          "Bitte geben Sie eine Telefonnummer ein"
         ]
       },
       {

@@ -13,7 +13,8 @@
     border-color var(--medium) var(--ease);
   border-bottom: 1px solid transparent;
 }
-.nav.is-solid {
+.nav.is-solid,
+.no-js .nav {
   background: rgb(var(--rgb-ink) / 0.82);
   border-bottom-color: var(--line);
 }
@@ -200,7 +201,9 @@
   background: rgb(var(--rgb-ink) / 0.55);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  transition: color var(--fast) var(--ease);
+  transition:
+    color var(--fast) var(--ease),
+    opacity var(--fast) var(--ease);
 }
 .hud__pause i {
   display: inline-flex;
@@ -208,6 +211,22 @@
 }
 .hud:not(.is-on) .hud__pause {
   visibility: hidden;
+}
+.hud__cue {
+  transition: opacity var(--fast) var(--ease);
+}
+.hud.duck-cue .hud__cue {
+  opacity: 0;
+}
+.hud.duck-pause .hud__pause:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Bei «Bewegung reduzieren» steht die Show ohnehin still: dann braucht es keinen Pausenknopf. */
+@media (prefers-reduced-motion: reduce) {
+  .hud__pause {
+    display: none;
+  }
 }
 .hud__pause:hover {
   color: var(--text);
@@ -217,10 +236,10 @@
   height: 16px;
 }
 .hud__pause [data-when='paused'],
-.hud__pause[aria-pressed='true'] [data-when='playing'] {
+.hud__pause[data-state='paused'] [data-when='playing'] {
   display: none;
 }
-.hud__pause[aria-pressed='true'] [data-when='paused'] {
+.hud__pause[data-state='paused'] [data-when='paused'] {
   display: inline-flex;
 }
 .no-stage .hud {
@@ -280,7 +299,7 @@
   color: var(--text-2);
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
 }
 .crumbs a:hover {
   color: var(--text);
@@ -377,6 +396,15 @@ a.media:hover img,
 .rail__item .media {
   aspect-ratio: 4 / 3;
 }
+.rail--natural .rail__item {
+  width: auto;
+}
+.rail--natural .rail__item .media {
+  aspect-ratio: var(--ratio);
+  width: auto;
+  height: clamp(220px, 44vw, 420px);
+  max-width: 92vw;
+}
 .rail__nav {
   display: none;
   gap: 8px;
@@ -446,13 +474,19 @@ a.media:hover img,
 .lightbox::backdrop {
   background: rgb(var(--rgb-ink) / 0.9);
 }
+.lightbox {
+  overflow: hidden;
+}
 .lightbox__stage {
   position: absolute;
   inset: 64px clamp(8px, 6vw, 88px) 72px;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
 }
 .lightbox__stage img {
+  min-width: 0;
+  min-height: 0;
   max-width: 100%;
   max-height: 100%;
   width: auto;
@@ -599,11 +633,14 @@ a.media:hover img,
   width: 16px;
   height: 16px;
 }
-.film__toggle [data-when='paused'],
-.film__toggle[aria-pressed='true'] [data-when='playing'] {
+.no-js .film__toggle {
   display: none;
 }
-.film__toggle[aria-pressed='true'] [data-when='paused'] {
+.film__toggle [data-when='paused'],
+.film__toggle[data-state='paused'] [data-when='playing'] {
+  display: none;
+}
+.film__toggle[data-state='paused'] [data-when='paused'] {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -912,6 +949,9 @@ a.media:hover img,
   gap: var(--s8);
   max-width: 60rem;
 }
+.close .poster {
+  text-shadow: 0 2px 28px rgb(var(--rgb-ink) / 0.6);
+}
 .close__ways {
   display: flex;
   flex-wrap: wrap;
@@ -973,7 +1013,7 @@ a.media:hover img,
 .footer__list a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   color: var(--text-2);
   transition: color var(--fast) var(--ease);
 }
@@ -994,7 +1034,7 @@ a.media:hover img,
 .footer__base a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   color: var(--text-2);
 }
 .footer__base a:hover {
@@ -1533,6 +1573,44 @@ a.media:hover img,
 .legal__body {
   overflow-wrap: anywhere;
 }
+.legal__note {
+  margin-bottom: clamp(32px, 4vw, 48px);
+  padding: var(--s5) var(--s6);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--gold);
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  color: var(--text-2);
+  max-width: 68ch;
+}
+.legal__note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.jobs__list {
+  display: grid;
+  gap: var(--s6);
+  margin-top: var(--s6);
+}
+.jobs__item {
+  padding-top: var(--s6);
+  border-top: 1px solid var(--line);
+}
+.jobs__facts {
+  margin: var(--s2) 0 var(--s3);
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+.jobs__ask {
+  padding: var(--s8) var(--s6);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--ink-2) 70%, transparent);
+}
+.jobs__ask p {
+  margin-top: var(--s3);
+  color: var(--text-2);
+}
 @media (min-width: 1000px) {
   .legal {
     grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
@@ -1549,7 +1627,7 @@ a.media:hover img,
 .legal__toc a {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   color: var(--text-2);
   font-size: 0.95rem;
   line-height: 1.3;

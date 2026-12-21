@@ -1,17 +1,17 @@
 {
   "title": "Impressum & Datenschutz",
   "seoTitle": "AGB und Datenschutz",
-  "seoDescription": "Allgemeine Geschäftsbedingungen, Impressum und Hinweise zum Datenschutz von effekte.ch.",
+  "seoDescription": "Impressum, Haftungsausschluss und Hinweise zum Datenschutz von effekte.ch.",
   "headerTitle": "Impressum & AGB",
   "headerImage": "agb",
   "sections": [
     {
       "id": "kontakt-adresse",
-      "heading": "Kontakt Adresse",
+      "heading": "Kontaktadresse",
       "level": 3,
       "html": "<address>effekte.ch AG<br>Wagistrasse 7<br>CH-8952 Schlieren</address>",
       "number": null,
-      "headingText": "Kontakt Adresse"
+      "headingText": "Kontaktadresse"
     },
     {
       "id": "e-mail",

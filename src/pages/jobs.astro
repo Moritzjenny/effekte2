@@ -1,0 +1,67 @@
+---
+// Jobs: offene Stellen. Die Seite bleibt auch ohne ausgeschriebene Stelle erreichbar, weil die
+// bisherige Website sie unter /jobs führt. Im Menü und im Fuss erscheint sie erst, wenn in
+// src/data/jobs.json mindestens eine Stelle steht (wie bisher).
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import content from '../data/site.json';
+import pages from '../data/pages.json';
+import jobs from '../data/jobs.json';
+import { company } from '../lib/site.js';
+
+const j = pages.jobs;
+const ask = j.initiative;
+const seo = content.seo.jobs;
+const heading = jobs.length === 1 ? j.listHeading.one : j.listHeading.many;
+const facts = pages.job.facts;
+const applyHref = (title) =>
+  j.applyHref
+    .replace('{email}', j.applyEmail)
+    .replace('{subject}', encodeURIComponent(j.applySubject.replace('{title}', title)));
+---
+
+<Base title={seo.title} description={seo.description} image="aufbau" page="jobs" closeCue="page.jobs">
+  <PageHead title={j.headerTitle} cue="page.jobs" label="Jobs" lead={j.intro} sub />
+
+  <section class="panel section" aria-labelledby="jobs-title">
+    <div class="wrap">
+      <div class="split split--text-wide jobs">
+        <div>
+          <h2 class="h2" id="jobs-title" data-reveal>{jobs.length ? heading : j.empty}</h2>
+          {
+            jobs.length ? (
+              <ul class="jobs__list" data-reveal-group>
+                {jobs.map((job) => (
+                  <li class="jobs__item" data-reveal>
+                    <h3 class="h3">{job.title}</h3>
+                    <p class="jobs__facts">
+                      {[job.employment, ...facts.map((f) => job[f.field])].filter(Boolean).join(' · ')}
+                    </p>
+                    {job.summary && <p>{job.summary}</p>}
+                    <a class="link" href={applyHref(job.title)}>
+                      <span>{j.applyLabel}</span>
+                      <Icon name="arrow" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="lead" style="margin-top: var(--s5)" data-reveal>
+                {j.emptyText}
+              </p>
+            )
+          }
+        </div>
+        <div class="jobs__ask" data-reveal>
+          <h3 class="h3">{ask.heading}</h3>
+          <p>{ask.text}</p>
+          <div class="cluster" style="margin-top: var(--s6)">
+            <a class="btn" href={ask.href}><Icon name="mail" /> {ask.buttonLabel}</a>
+            <a class="link" href={company.phoneHref}><span>{company.phone}</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

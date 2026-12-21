@@ -9,7 +9,7 @@ import PostCard from '../../components/PostCard.astro';
 import posts from '../../data/posts.json';
 import pages from '../../data/pages.json';
 import images from '../../data/images.json';
-import { url, formatDate, company } from '../../lib/site.js';
+import { url, formatDate, company, imgUrl } from '../../lib/site.js';
 import { postHtml } from '../../lib/html.js';
 
 export function getStaticPaths() {
@@ -20,17 +20,25 @@ const { post } = Astro.props;
 const p = pages.post;
 const i = posts.findIndex((x) => x.slug === post.slug);
 const more = [posts[(i + 1) % posts.length], posts[(i + 2) % posts.length], posts[(i + 3) % posts.length]].filter((x, n, all) => x.slug !== post.slug && all.findIndex((y) => y.slug === x.slug) === n);
-const gallery = post.gallery.filter((key) => images[key]).map((key, n, all) => ({ image: key, alt: `${post.title}: ${p.lightbox.imageAlt.replace('{n}', n + 1).replace('{total}', all.length)}` }));
+// Die Bilder sind Links mit Namen («Bild 2 von 6 vergrössern»); ein Alt-Text wie «Bild 2» brächte nichts dazu.
+const gallery = post.gallery.filter((key) => images[key]).map((key) => ({ image: key, alt: '' }));
 const head = images[post.head] ? post.head : images[post.cover] ? post.cover : null;
 const html = post.blocks.filter((b) => b.type === 'html').map((b) => postHtml(b.html));
-const description = post.seoDescription || post.excerptWithoutDate || post.excerpt;
+const description = (post.excerptWithoutDate || post.seoDescription || post.excerpt).replace(/^\d{2}\.\d{2}\.\d{4}\s*[-–]\s*/, '');
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const coverMeta = images[post.cover];
+const coverUrl = coverMeta ? new URL(imgUrl(post.cover, coverMeta.widths.filter((w) => w <= 1600).pop() ?? coverMeta.widths[0], 'webp'), Astro.site).href : undefined;
 const ld = {
   '@context': 'https://schema.org',
   '@type': p.structuredData.type,
   headline: post.title,
   datePublished: post.date,
   description,
+  inLanguage: 'de-CH',
+  mainEntityOfPage: pageUrl,
+  ...(coverUrl ? { image: coverUrl } : {}),
   author: { '@type': p.structuredData.authorType, name: p.structuredData.authorName },
+  publisher: { '@type': 'Organization', name: 'effekte.ch AG', url: 'https://www.effekte.ch/' },
 };
 ---
 
@@ -60,7 +68,7 @@ const ld = {
     {
       gallery.length > 0 && post.galleryPosition !== 'bottom' && (
         <div class="panel post__gallery">
-          <Rail items={gallery} group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
+          <Rail items={gallery} natural group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
         </div>
       )
     }
@@ -74,7 +82,7 @@ const ld = {
     {
       gallery.length > 0 && post.galleryPosition === 'bottom' && (
         <div class="panel post__gallery post__gallery--end">
-          <Rail items={gallery} group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
+          <Rail items={gallery} natural group="beitrag" caption={post.galleryCaption} label="Bilder zum Beitrag" />
         </div>
       )
     }

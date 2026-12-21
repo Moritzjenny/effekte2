@@ -30,9 +30,9 @@ const isCurrent = (href) => {
       }
     </nav>
     <a class="btn nav__cta" href={url('/kontakt/#anfrage')}>Anfrage</a>
-    <button class="nav__toggle" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu">
+    <a class="nav__toggle" href="#fuss" data-menu-open aria-haspopup="dialog" aria-controls="menu">
       Menü<i aria-hidden="true"></i>
-    </button>
+    </a>
   </div>
 </header>
 
@@ -42,7 +42,7 @@ const isCurrent = (href) => {
       <a class="nav__logo" href={url('/')} aria-label="effekte.ch, zur Startseite">
         <Logo decorative />
       </a>
-      <button class="nav__toggle" type="button" data-menu-close>
+      <button class="nav__toggle" type="button" data-menu-close autofocus>
         Schliessen<Icon name="close" size="20" />
       </button>
     </div>

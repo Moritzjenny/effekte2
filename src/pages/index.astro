@@ -41,7 +41,7 @@ const acts = [
     no: '02',
     label: 'Wasser',
     service: serviceBySlug.wassereffekte,
-    photo: { image: 'wasserspiele2', caption: 'In echt: Wasserspiele bei Nacht' },
+    photo: { image: 'wasserspiele2', caption: 'Im Einsatz: Wasserspiele bei Nacht' },
     steps: [
       {
         cue: 'wasser.duesen',
@@ -97,11 +97,11 @@ const acts = [
     no: '03',
     label: 'Technik',
     service: serviceBySlug.veranstaltungstechnik,
-    photo: { image: 'buehne', caption: 'In echt: Bühne mit Licht und Ton' },
+    photo: { image: 'buehne', caption: 'Im Einsatz: Bühne mit Licht und Ton' },
     steps: [
       { cue: 'technik.ton', no: '03.1', label: 'Ton', title: 'Ton', html: tech.features[0].html },
       { cue: 'technik.licht', no: '03.2', label: 'Licht', title: 'Licht', html: tech.features[1].html },
-      { cue: 'technik.video', no: '03.3', label: 'Bild', title: 'Bild und Live-Streaming', html: tech.features[3].html },
+      { cue: 'technik.video', no: '03.3', label: 'Video', title: 'Live-Streaming', html: tech.features[3].html },
     ],
   },
   {
@@ -110,7 +110,7 @@ const acts = [
     no: '04',
     label: 'Erlebnis',
     service: serviceBySlug.erlebnistechnik,
-    photo: { image: 'langenachtderkirche-2', caption: 'In echt: Rundumprojektion in einer Zürcher Kirche' },
+    photo: { image: 'langenachtderkirche-2', caption: 'Im Einsatz: Rundumprojektion in einer Zürcher Kirche' },
     steps: [],
   },
   {
@@ -119,7 +119,7 @@ const acts = [
     no: '05',
     label: 'Festinstallation',
     service: serviceBySlug.festinstallationen,
-    photo: { image: 'car-presentation2', caption: 'In echt: Lichtdecke in einem Ausstellungsraum' },
+    photo: { image: 'car-presentation2', caption: 'Im Einsatz: Lichtdecke in einem Ausstellungsraum' },
     steps: [],
   },
 ];
@@ -150,7 +150,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
   <section class="scene scene--flow hero" data-cue="hero" data-cue-no="01" data-cue-label="Auftakt" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="scene__copy scene__copy--band">
-        <h1 class="poster" id="hero-title" data-reveal="lines">Because it’s your show.</h1>
+        <h1 class="poster" id="hero-title" lang="en" data-reveal="lines">Because it’s your show.</h1>
         <div class="hero__row">
           <p class="lead" data-reveal>Erlebnistechnik für Ihren Event: Wasser, Licht und Ton aus Schlieren bei Zürich.</p>
           <div class="cluster" data-reveal style="--i:1">
@@ -217,11 +217,11 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
     ))
   }
 
-  <!-- 4 · In echt: Film und Fotos -->
+  <!-- 4 · Im Einsatz: Film und Fotos -->
   <section class="panel panel--lip section" id="in-echt" aria-labelledby="real-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="h2" id="real-title" data-reveal>Und so sieht es in echt aus</h2>
+        <h2 class="h2" id="real-title" data-reveal>So sieht es im Einsatz aus</h2>
         <p data-reveal>
           Oben läuft ein Modell. Der Film zeigt unsere Wassershow zur Eröffnung des Ländiwegs in Olten, bei Nacht aus der Luft gefilmt.
           <a class="link" href={url('/blog/laendiweg/')}><span>Zum Beitrag</span><Icon name="arrow" /></a>
@@ -232,7 +232,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
       </div>
     </div>
     <div class="real__rail" data-reveal="fade">
-      <Rail items={real} group="in-echt" label="Fotos von Einsätzen" caption="Fotos aus allen vier Bereichen. Ein Klick öffnet das Bild gross." />
+      <Rail items={real} group="in-echt" label="Fotos von Einsätzen" caption="Fotos aus allen vier Bereichen. Antippen oder klicken zeigt das Bild gross." />
     </div>
   </section>
 
@@ -258,7 +258,7 @@ const clean = (t) => String(t || '').replace(/:\s*$/, '');
     <div class="wrap">
       <div class="sec-head">
         <h2 class="h2" id="process-title" data-reveal>{content.angebot.processTitle}</h2>
-        <a class="link" href={url('/angebot/ablauf/')} data-reveal><span>So arbeiten wir</span><Icon name="arrow" /></a>
+        <a class="link" href={url('/angebot/ablauf/')} data-reveal><span>Ablauf und Services</span><Icon name="arrow" /></a>
       </div>
       <ol class="steps steps--row" style={`--n:${process.length}`} data-reveal-group>
         {

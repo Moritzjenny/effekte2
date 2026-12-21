@@ -51,6 +51,9 @@ export function setupReveals(app) {
       const split = SplitText.create(el, {
         type: 'words',
         wordsClass: 'word',
+        // Wörter bleiben für Vorleseprogramme normaler Text (kein aria-label, nichts versteckt)
+        aria: 'none',
+        tag: 'span',
         autoSplit: true,
         onSplit(self) {
           return gsap.fromTo(

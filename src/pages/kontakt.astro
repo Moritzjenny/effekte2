@@ -12,7 +12,8 @@ const c = content.contact;
 const r = content.request;
 const auto = { firstName: 'given-name', name: 'family-name', mail: 'email', phone: 'tel' };
 const mode = { mail: 'email', phone: 'tel' };
-const missing = r.messages.other?.[0]?.text || 'Bitte füllen Sie alle Pflichtfelder aus.';
+// Passt für leere wie für falsch ausgefüllte Felder (z. B. eine E-Mail-Adresse ohne @)
+const missing = 'Bitte prüfen Sie die markierten Felder.';
 const mapTitle = c.other?.[0]?.text || 'Karte in Google Maps öffnen';
 const label = (f) => f.label.replace(/\*$/, '');
 const pairs = [];
@@ -86,12 +87,6 @@ for (let i = 0; i < r.fields.length; i++) {
                 return group.length > 1 ? <div class="form__pair">{fields}</div> : fields;
               })
             }
-            <div class="hp" aria-hidden="true">
-              <label>
-                Website
-                <input name="website" type="text" tabindex="-1" autocomplete="off" />
-              </label>
-            </div>
             <p class="form__status" data-form-status role="alert"></p>
             <div class="cluster">
               <button class="btn" type="submit">{r.submit} <Icon name="arrow" /></button>

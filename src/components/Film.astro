@@ -17,11 +17,11 @@ const large = v ? v.sources.filter((s) => s.height > 720) : [];
 {
   v && (
     <div class="film" data-film>
-      <video muted loop playsinline preload="none" poster={poster} width={v.width} height={v.height} aria-label={label} data-inview-video>
+      <video muted loop playsinline preload="none" data-poster={poster} width={v.width} height={v.height} aria-label={label} data-inview-video>
         {large.map((s) => <source src={url('/' + s.src)} type={s.type} media="(min-width: 1000px)" />)}
         {small.map((s) => <source src={url('/' + s.src)} type={s.type} />)}
       </video>
-      <button class="film__toggle" type="button" data-film-toggle aria-pressed="false">
+      <button class="film__toggle" type="button" data-film-toggle data-state="playing">
         <span data-when="playing"><Icon name="pause" />Film anhalten</span>
         <span data-when="paused"><Icon name="play" />Film abspielen</span>
       </button>
